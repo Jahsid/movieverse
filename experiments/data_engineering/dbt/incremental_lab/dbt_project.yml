@@ -1,0 +1,14 @@
+name: movieverse_incremental_lab
+version: "1.0.0"
+config-version: 2
+profile: movieverse_incremental_lab
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  movieverse_incremental_lab:
+    +materialized: view
+    facts:
+      +materialized: incremental

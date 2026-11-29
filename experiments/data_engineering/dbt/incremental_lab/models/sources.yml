@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: incremental_lab
+    schema: main
+    tables:
+      - name: incoming_ratings
+        description: >-
+          Append-only experiment ledger. ingestion_batch_sequence and
+          synthetic_ingested_at_utc are generated lab metadata, not MovieLens fields.
+      - name: movie_reference
+        description: Movie identifiers used only to validate rating references.
