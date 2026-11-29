@@ -24,6 +24,7 @@ Content-based and hybrid recommendations are **not** live API features. There is
 | `data/raw/`, `migrations/`, `scripts/` | Inputs, schema repair, and operational checks |
 | `tests/` and root `test_*.py` | Automated tests and some manual checks |
 | `experiments/data_engineering/parquet_duckdb/` | Isolated CSV/Parquet conversion, DuckDB analytics, and reproducible performance experiments; see its README and [Stage 2A learning checkpoint](docs/learning/stage2a_checkpoint.md) |
+| `experiments/data_engineering/dbt/` | Isolated dbt OSS/DuckDB source, dimensional, quality/lineage, and incremental labs with disposable-path guards; see its README and the [Stage 2B learning checkpoint](docs/learning/stage2b_checkpoint.md) |
 
 Generate and inspect raw-file metadata without a database connection:
 
@@ -87,7 +88,7 @@ The recorded local matrix covered 2,439/5,000, 5,611/25,000, and 9,742/100,836 m
 - [ROADMAP.md](ROADMAP.md): objectives, acceptance gates, tools, and learning goals for Stages 0A–10.
 - [docs/architecture/](docs/architecture/ARCHITECTURE_OVERVIEW.md): current architecture, data flow, file audit, debt, and structural proposals.
 - [Stage 1 learning checkpoint](docs/learning/stage1_checkpoint.md): ETL flow, migration/transaction behavior, debugging exercises, interview prompts and measured resume evidence.
-- [Stage 2 assessment](docs/stage2_advanced_data_engineering.md): proposed isolated Airflow, Kafka, PySpark, dbt, Parquet and DuckDB labs; approval required before implementation.
+- [Stage 2 assessment](docs/stage2_advanced_data_engineering.md): completed Parquet/DuckDB and dbt analytical/incremental learning labs, the read-only Airflow assessment, and proposed Kafka/PySpark experiments. Stage 2C implementation awaits approval.
 - [docs/decisions.md](docs/decisions.md): architectural decisions and open decisions.
 - [docs/progress.md](docs/progress.md): implemented work and stage status.
 - [docs/benchmarks.md](docs/benchmarks.md): measurement method and verified results only.
