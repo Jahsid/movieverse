@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_movies
+    description: >-
+      One view row per validated source movie. IDs and source text are preserved;
+      release_year is extracted only from a trailing four-digit parenthesized
+      year. An unparseable or absent year becomes NULL. An empty genres string
+      from the CSV is normalized to NULL by the Stage 2A parser, and a source
+      NULL remains NULL.
+    columns:
+      - name: movie_id
+        description: INTEGER positive natural source movie key; non-null and unique.
+        data_tests:
+          - not_null
+          - unique
+      - name: title
+        description: VARCHAR original source title, unchanged and non-null.
+        data_tests:
+          - not_null
+      - name: genres
+        description: Nullable VARCHAR original source genres text; blank CSV fields follow Stage 2A and become NULL.
+      - name: release_year
+        description: Nullable INTEGER year extracted from a trailing (YYYY) title suffix.
+
+  - name: stg_ratings
+    description: >-
+      One view row per validated source rating. The epoch seconds are preserved;
+      rating_timestamp_utc is a timezone-naive DuckDB TIMESTAMP whose wall-clock
+      value is explicitly normalized to UTC.
+    columns:
+      - name: user_id
+        description: INTEGER positive natural source user key; non-null.
+        data_tests:
+          - not_null
+      - name: movie_id
+        description: INTEGER positive natural source movie key; non-null and references stg_movies.movie_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+      - name: rating
+        description: DOUBLE half-star value in the inclusive range 0.5 to 5.0; non-null.
+        data_tests:
+          - not_null
+      - name: rating_timestamp_epoch
+        description: BIGINT original Unix epoch timestamp in whole seconds; non-null.
+        data_tests:
+          - not_null
+      - name: rating_timestamp_utc
+        description: TIMESTAMP UTC wall time converted from epoch seconds; non-null.
+        data_tests:
+          - not_null

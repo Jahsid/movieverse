@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: dim_movies
+    description: >-
+      One row per MovieLens movie, including movies with no ratings. movie_id
+      is the natural source key; title, pipe-delimited genres, and nullable
+      release_year are sourced from staging.
+    columns:
+      - name: movie_id
+        description: INTEGER natural MovieLens movie identifier; non-null and unique.
+        data_tests:
+          - not_null
+          - unique
+      - name: title
+        description: VARCHAR original movie title; non-null by the source contract.
+        data_tests:
+          - not_null
+      - name: genres
+        description: Nullable VARCHAR raw pipe-delimited genre text; normalized assignments are in bridge_movie_genres.
+      - name: release_year
+        description: Nullable INTEGER year parsed from a trailing parenthesized title year.
+
+  - name: dim_users
+    description: >-
+      One row per distinct observed MovieLens user identifier. MovieLens provides
+      no user attributes in these files, so this dimension contains only its key.
+    columns:
+      - name: user_id
+        description: INTEGER natural MovieLens user identifier observed in ratings; non-null and unique.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_date
+    description: >-
+      One row per calendar date from the minimum through maximum observed UTC
+      rating date, inclusive. date_key is the deterministic YYYYMMDD integer.
+    columns:
+      - name: date_key
+        description: INTEGER deterministic calendar key formatted YYYYMMDD; non-null and unique.
+        data_tests:
+          - not_null
+          - unique
+      - name: calendar_date
+        description: DATE calendar day represented in UTC.
+        data_tests:
+          - not_null
+          - unique
+      - name: calendar_year
+        description: INTEGER Gregorian calendar year.
+        data_tests:
+          - not_null
+      - name: calendar_quarter
+        description: INTEGER calendar quarter from 1 through 4.
+        data_tests:
+          - not_null
+      - name: month_number
+        description: INTEGER calendar month from 1 through 12.
+        data_tests:
+          - not_null
+      - name: month_name
+        description: VARCHAR English month name.
+        data_tests:
+          - not_null
+      - name: day_of_month
+        description: INTEGER day number within the calendar month.
+        data_tests:
+          - not_null
+      - name: iso_day_of_week
+        description: INTEGER ISO weekday number, Monday 1 through Sunday 7.
+        data_tests:
+          - not_null
+      - name: day_name
+        description: VARCHAR English weekday name.
+        data_tests:
+          - not_null
+      - name: iso_week_number
+        description: INTEGER ISO week number.
+        data_tests:
+          - not_null
+      - name: is_weekend
+        description: BOOLEAN true for Saturday or Sunday.
+        data_tests:
+          - not_null
+
+  - name: dim_genres
+    description: >-
+      Distinct genre labels parsed from MovieLens movie records. The
+      `(no genres listed)` sentinel is retained as one unclassified category.
+    columns:
+      - name: genre_name
+        description: VARCHAR natural genre label used by the movie genre bridge.
+        data_tests:
+          - not_null
+          - unique
+      - name: is_unclassified
+        description: BOOLEAN true only for the MovieLens no-genre sentinel.
+        data_tests:
+          - not_null

@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: movielens
+    schema: main
+    description: >-
+      Validated, full MovieLens source tables prepared from the canonical Stage 1
+      CSV files. Source columns use the explicit Stage 2A DuckDB schema.
+    tables:
+      - name: source_movies
+        description: One source row per movie, including unrated movies.
+        columns:
+          - name: movieId
+            description: Positive INTEGER MovieLens movie identifier.
+            data_tests:
+              - not_null
+              - unique
+          - name: title
+            description: Non-null original movie title; text is preserved verbatim.
+            data_tests:
+              - not_null
+          - name: genres
+            description: >-
+              Original pipe-delimited genres. As in the Stage 2A CSV contract,
+              an empty CSV field is read as NULL; non-empty text is preserved.
+      - name: source_ratings
+        description: One source row per unique user and movie rating.
+        columns:
+          - name: userId
+            description: Positive INTEGER MovieLens user identifier.
+            data_tests:
+              - not_null
+          - name: movieId
+            description: Positive INTEGER movie identifier referencing source_movies.
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('movielens', 'source_movies')
+                    field: movieId
+          - name: rating
+            description: DOUBLE half-star rating from 0.5 through 5.0.
+            data_tests:
+              - not_null
+          - name: timestamp
+            description: BIGINT Unix epoch timestamp in seconds, preserved exactly.
+            data_tests:
+              - not_null

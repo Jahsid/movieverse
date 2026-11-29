@@ -3,6 +3,13 @@
 .venv-watchlist/
 experiments/data_engineering/parquet_duckdb/.venv/
 experiments/data_engineering/parquet_duckdb/output/
+experiments/data_engineering/dbt/.venv/
+experiments/data_engineering/dbt/.uv-cache/
+experiments/data_engineering/dbt/output/
+experiments/data_engineering/dbt/target/
+experiments/data_engineering/dbt/logs/
+experiments/data_engineering/dbt/dbt_packages/
+experiments/data_engineering/dbt/.user.yml
 
 # Python cache
 __pycache__/

@@ -1,0 +1,5 @@
+dbt-oss==2.0.11
+duckdb==2.0.0
+mashumaro==3.23
+msgpack==1.2.4
+typing-extensions==4.16.0

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: bridge_movie_genres
+    description: >-
+      Movie-to-genre many-to-many bridge. The key is the natural pair
+      (movie_id, genre_name); no rating measures are stored here.
+    columns:
+      - name: movie_id
+        description: INTEGER natural movie key, non-null; references dim_movies.movie_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movies')
+                field: movie_id
+      - name: genre_name
+        description: VARCHAR natural genre label, non-null; references dim_genres.genre_name.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_genres')
+                field: genre_name

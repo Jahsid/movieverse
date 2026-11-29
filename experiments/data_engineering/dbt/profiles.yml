@@ -1,0 +1,8 @@
+movieverse_dbt_lab:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ./output/movieverse_movielens_sources.duckdb
+      schema: main
+      threads: 1

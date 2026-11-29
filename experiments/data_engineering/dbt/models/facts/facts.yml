@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_ratings
+    description: >-
+      Transaction fact at one row per natural user_id/movie_id pair. It contains
+      the observed rating, original epoch seconds, UTC timestamp, and date
+      dimension key. The model intentionally does not join through the multi-row
+      movie genre bridge.
+    columns:
+      - name: user_id
+        description: INTEGER natural user key; non-null, joins to dim_users.user_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: movie_id
+        description: INTEGER natural movie key; non-null, joins to dim_movies.movie_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movies')
+                field: movie_id
+      - name: date_key
+        description: INTEGER deterministic UTC date key; non-null, joins to dim_date.date_key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: rating
+        description: DOUBLE source rating measure, preserved exactly.
+        data_tests:
+          - not_null
+      - name: rating_timestamp_epoch
+        description: BIGINT original source epoch in seconds.
+        data_tests:
+          - not_null
+      - name: rating_timestamp_utc
+        description: TIMESTAMP UTC-normalized rating timestamp; timezone-naive UTC wall time.
+        data_tests:
+          - not_null

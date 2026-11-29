@@ -1,0 +1,15 @@
+name: movieverse_dbt_lab
+version: "1.0.0"
+config-version: 2
+profile: movieverse_dbt_lab
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  movieverse_dbt_lab:
+    +materialized: view

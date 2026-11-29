@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_movie_ratings
+    description: >-
+      One row per valid source rating after an inner join to the unique staged
+      movie key. The source relationship test and movie key uniqueness ensure
+      this join preserves rating grain without multiplication.
+    columns:
+      - name: user_id
+        description: INTEGER natural MovieLens user key; non-null by source contract.
+        data_tests:
+          - not_null
+      - name: movie_id
+        description: INTEGER natural MovieLens movie key; non-null and references stg_movies.movie_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+      - name: rating
+        description: DOUBLE source half-star rating, preserved without aggregation.
+        data_tests:
+          - not_null
+      - name: rating_timestamp_epoch
+        description: BIGINT original Unix epoch seconds, preserved exactly.
+        data_tests:
+          - not_null
+      - name: rating_timestamp_utc
+        description: TIMESTAMP, UTC-normalized from epoch seconds; timezone-naive UTC wall time.
+        data_tests:
+          - not_null
+      - name: movie_title
+        description: VARCHAR source title joined from the unique movie key.
+      - name: source_genres
+        description: Nullable VARCHAR pipe-delimited source genre text; retained for lineage.
+      - name: release_year
+        description: Nullable INTEGER year extracted by stg_movies from the title suffix.
+
+  - name: int_movie_genre_tokens
+    description: >-
+      One row per distinct movie and parsed genre. The MovieLens no-genre
+      sentinel and blank/null genre fields map to the explicit unclassified
+      member `(no genres listed)`.
+    columns:
+      - name: movie_id
+        description: INTEGER natural MovieLens movie key; one row per distinct movie/genre assignment.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+      - name: genre_name
+        description: VARCHAR trimmed genre token or explicit unclassified sentinel.
+        data_tests:
+          - not_null
