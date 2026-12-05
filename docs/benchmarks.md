@@ -172,3 +172,131 @@ Peak working set measures only the dbt CLI process (medians 5.145/5.148 MiB), ex
 ### Stage 2B-7 isolated rebuild verification
 
 The final validation rebuilt the ten canonical analytical views from independently prepared CSV-derived sources, in a copied dbt project and a separately resolved temporary DuckDB file. `dbt debug` confirmed the disposable path; `dbt build` passed 90/90 nodes (10 models and 80 tests). Read-only comparisons confirmed equal source schemas and logical values, exact model schemas/rows/counts, and normalized view definitions. The canonical file's recorded SHA-256 (`D273ED0E91A14391D72AFB007595ABE909CC13510E35839C96B10FFFA9B44FBD`) was unchanged through this verification; raw hashes also matched. This is correctness/isolation evidence, not a performance sample. It does not recover or prove byte-level preservation from the earlier incident, for which no prior hash exists.
+
+## Stage 2C-3 Codespaces Airflow smoke
+
+Measured 2026-12-05 on Ubuntu 24.04.5 x86-64, two logical CPUs and 7.8 GiB total RAM. Airflow 3.4.0, Python 3.12.3, SQLite 3.45.1, and one fixture task. These are single smoke observations.
+
+| Measurement | Observed |
+|---|---:|
+| Available memory before and immediately after install (Linux MemAvailable) | 5,343,908 and 5,333,220 KiB |
+| Available memory after smoke testing | 5,256,624 KiB |
+| Install wall time (successful attempt, Bash time) | 44.314 s |
+| Local DAG test wall time and recorded DAG duration | 10.90 s and 6.010 s |
+| Scheduler harness wall time and recorded DAG duration | 24.87 s and 7.009 s |
+| Peak sampled process-group RSS, successful local and scheduler tests | 229.1 and 780.7 MiB |
+| Highest sampled process-group RSS across scheduler attempts | 815.6 MiB |
+| Peak sampled cgroup memory, successful local and scheduler tests | 4,489.2 and 4,564.6 MiB |
+| Virtual environment and total scratch allocation | 285,962,240 and 288,206,848 bytes |
+| SQLite main file size | 847,872 bytes per database, two scratch databases |
+| Log file logical sizes, summed | 105,345 bytes |
+| Free disk after verification | 14 GiB workspace, 39 GiB scratch mount |
+
+Sampled Linux process-group RSS and cgroup memory.current every 200 ms. Summed RSS can double-count shared pages. Cgroup readings include other Codespaces activity and cache. Disk allocation came from du; the metadata figure measures the main file separately from sidecars. No cgroup OOM or OOM-kill events were reported. Observed scratch and sampled process-group usage were within the initial 2 GiB disk and 3 GiB RAM targets. [Reproduction and smoke outcomes](../experiments/data_engineering/airflow/README.md).
+
+## Stage 2C-4 TaskFlow fixture runs
+
+Measured 2026-12-05 on the existing two-core Ubuntu Codespace with Airflow 3.4.0 and Python 3.12.3. Each DAG processed three synthetic ratings and produced a 53-byte CSV and a 169-byte JSON report.
+
+| Execution | CLI or harness wall time | DAG duration | Peak sampled group RSS | Peak sampled cgroup memory |
+|---|---:|---:|---:|---:|
+| Extraction with tasks test | 10.89 s | — | 223.1 MiB | 4,195.7 MiB |
+| First local DAG test | 17.29 s | 9.192 s | 233.0 MiB | 4,336.3 MiB |
+| Repeat local DAG test | 12.79 s | 7.111 s | 233.0 MiB | 4,204.7 MiB |
+| Scheduler-driven run | 33.50 s | 15.183 s | 781.8 MiB | 4,543.1 MiB |
+
+The scheduler trigger command to observed success took 19.52 s. Individual task durations came from the disposable SQLite task-instance records.
+
+| Task | First local | Repeat local | Scheduler |
+|---|---:|---:|---:|
+| extract_ratings | 6.997 s | 5.548 s | 6.498 s |
+| validate_ratings | 0.179 s | 0.099 s | 0.164 s |
+| aggregate_ratings | 0.091 s | 0.070 s | 0.138 s |
+| check_quality | 0.100 s | 0.072 s | 0.132 s |
+| generate_report | 0.140 s | 0.088 s | 0.163 s |
+
+Process-group RSS and cgroup memory.current were sampled every 200 ms using the Stage 2C-3 approach. Summed RSS can count shared pages more than once and sampling can miss short peaks. Cgroup memory includes wider Codespaces activity and cache. These timings include Airflow overhead and describe one small-fixture exercise. Disk allocation after shutdown was 1,159,168 bytes for the local scratch root and 1,216,512 bytes for the scheduler root, excluding the existing venv linked from both. The scheduler root measured 2,809,856 bytes immediately before its children finished shutting down. SQLite main files were 868,352 and 851,968 bytes, respectively. [Reproduction and test results](../experiments/data_engineering/airflow/README.md#stage-2c-4-taskflow-basics)
+
+## Stage 2C-5 MovieVerse pipeline
+
+Single-session measurements on the two-core Ubuntu Codespace, Python 3.12.3, Airflow 3.4.0, DuckDB 2.0.0, and dbt OSS 2.0.11. The two isolated dependency installs took 2.516 s for Parquet and 14.609 s for dbt. This was a bounded lab run with a warmed dbt driver from independent smoke testing.
+
+| Run | Harness wall time | Recorded DAG duration | Peak sampled process-tree RSS | Peak cgroup memory |
+|---|---:|---:|---:|---:|
+| First fixture pass, 3 movies and 3 ratings | 16.43 s | 11.349 s | 444.9 MiB | 4,614.0 MiB |
+| Fixture replay | 17.95 s | 12.939 s | 458.3 MiB | 4,623.9 MiB |
+| Full scheduler pass, 9,742 movies and 100,836 ratings | 42.23 s | 27.272 s | 1,081.4 MiB | 4,667.6 MiB |
+| Expected failing fixture run | 15.17 s | — | 334.3 MiB | 4,254.1 MiB |
+
+The full scheduler trigger to observed success took 31.87 s. Task durations came from Airflow SQLite metadata. Subprocess durations came from monotonic wall-clock timing around each command.
+
+| Task | First fixture | Fixture replay | Full scheduler |
+|---|---:|---:|---:|
+| Source integrity | 4.945 s | 5.014 s | 6.291 s |
+| Validate source | 0.365 s | 0.322 s | 0.970 s |
+| Convert to Parquet | 0.329 s | 0.353 s | 0.706 s |
+| Prepare DuckDB | 0.358 s | 0.364 s | 1.471 s |
+| dbt models | 2.220 s | 3.017 s | 2.277 s |
+| dbt tests | 1.531 s | 2.390 s | 2.996 s |
+| Generate report | 0.396 s | 0.382 s | 2.883 s |
+
+Full-run subprocess wall times were 0.815 s for temporary validation, 0.572 s for retained conversion, 1.260 s for source preparation, 0.270 s for each dbt debug check, 0.551 s for dbt parse, 1.328 s for dbt run, 2.598 s for dbt test, and 2.726 s for readback. The harness sampled process groups and descendants every 200 ms to include Airflow, workers, DuckDB, and dbt child processes. Summed RSS can count shared pages more than once and miss short peaks. Cgroup memory.current includes other Codespaces activity and cache.
+
+The full run retained 667,517 bytes of Parquet, a 1,585,152-byte DuckDB file, and a 1,926-byte report. Each successful fixture run retained 1,369 bytes of Parquet and a 1,060,864-byte DuckDB file. Total post-run scratch allocation was 463,888,384 bytes including both transformation venvs, driver cache, independent smoke run, and failure diagnostics. The linked Airflow venv was outside this total. Free disk was about 14 GiB in the workspace and 38 GiB on the scratch mount. Available RAM was 5,223,356 KiB after verification. Cgroup OOM counters were zero. The measured process-tree RSS and scratch use were below the 3 GiB and 2 GiB investigation thresholds. [Runbook and correctness evidence](../experiments/data_engineering/airflow/README.md#stage-2c-5-movieverse-pipeline)
+
+## Stage 2C-6 scheduled synthetic batches
+
+Measured on 2026-12-05 with two logical CPUs, Airflow 3.4.0, Python 3.12.3, LocalExecutor parallelism 1, and fresh local SQLite metadata. The three UTC fixture dates contain 2, 2, and 3 ratings with sums 8, 3, and 12. The recreated Airflow venv installed in 44.554 s and occupied 285,962,240 allocated bytes.
+
+| Execution | Harness wall time | Peak sampled process-tree RSS | Peak sampled cgroup memory |
+|---|---:|---:|---:|
+| Direct fixture DAG test | 4.33 s | 156.9 MiB | 4,032.8 MiB |
+| Main scheduler sequence through three-interval backfill | 184.85 s | 1,018.0 MiB | 4,536.1 MiB |
+
+The three-interval backfill took 28.80 s from submission to observing all three terminal runs. The main harness also attempted the completed replay immediately after the run records became terminal. The CLI refused because the scheduler had yet to mark the backfill record complete. This elapsed time includes shutdown and is separate from the DAG durations below.
+
+| Scheduler scenario | DAG wall time | Sensor | Transform | Publish | Diagnostic |
+|---|---:|---|---|---|---|
+| File already ready | 10.333 s | success, 0.129 s | success, 0.149 s, 1 try | success, 0.135 s | skipped |
+| File published after reschedule | 8.027 s | success, 1 reschedule, 2.956 s from first poke to completion | success, 0.136 s, 1 try | success, 0.143 s | skipped |
+| Missing input | 18.785 s | failed, 6 reschedules, 17.315 s from first poke to failure | upstream_failed | upstream_failed | success, 0.127 s |
+| Transient transform failure | 6.982 s | success, 0.143 s | success, 0.163 s final try, 2 tries | success, 0.144 s | skipped |
+| Permanent transform failure | 12.043 s | success, 0.245 s | failed, 0.291 s final try, 2 tries | upstream_failed | success, 0.163 s |
+| Execution timeout | 14.214 s | success, 0.209 s | failed, 3.128 s final try, 2 tries | upstream_failed | success, 0.101 s |
+
+The observed UTC attempt log times were 16:36:35.019 and 16:36:38.236 for transient failure, 16:36:49.108 and 16:36:52.416 for permanent failure, and 16:37:01.302 and 16:37:07.314 for execution timeout. The retry delay was configured at two seconds. The observed gap also includes scheduler and worker overhead. Manual scenario runs had no logical date or interval in metadata and selected an explicitly supplied batch date.
+
+| Logical date (UTC midnight) | Data interval (UTC, end exclusive) | Scheduled catchup DAG duration | Backfill DAG duration |
+|---|---|---:|---:|
+| 2026-01-01 | 2026-01-01 to 2026-01-02 | 16.754 s | 9.030 s |
+| 2026-01-02 | 2026-01-02 to 2026-01-03 | 9.007 s | 5.067 s |
+| 2026-01-03 | 2026-01-03 to 2026-01-04 | 5.041 s | 9.062 s |
+
+Each historical run finished with sensor, transform, and publish successful on try one and diagnostic skipped. The catchup and backfill columns come from distinct run types in the scheduler's SQLite metadata. The catchup-disabled DAG created zero automatic runs during the bounded comparison.
+
+The January 2 replay finished in **10.157 s**. Airflow associated the same DAG run ID with the second backfill and executed the sensor, transform, and publication at try two (6.245 s, 0.153 s and 0.197 s). Publication returned `created=false`. The replay harness took 84.05 s, including completion polling and the wait for a new DAG run ID that Airflow did not create. It peaked at 943.9 MiB sampled process-tree RSS and 4,425.1 MiB cgroup memory. The conflict harness took 29.67 s and peaked at 948.7 MiB sampled process-tree RSS and 4,474.1 MiB cgroup memory. Its DAG took 11.017 s, with sensor and transform successful (6.285 s and 0.154 s), publication failing on its first try (0.169 s), and the diagnostic skipped. Both replay and conflict preserved the three published files.
+
+The sampler read process groups and descendants every 200 ms, so summed RSS can count shared pages more than once and miss short peaks. Cgroup memory includes the wider Codespace and filesystem cache. Across both scratch roots the final allocated size was **289,980,416 bytes** including the venv and diagnostics. The three JSON files had 502 bytes of logical content. After shutdown the workspace and scratch mounts had about 14 GiB and 39 GiB free. Linux reported 4,911,112 KiB available memory, and cgroup OOM counters were zero. Measurements stayed within the 3 GiB incremental RSS and 2 GiB scratch investigation thresholds. [Runbook](../experiments/data_engineering/airflow/README.md#stage-2c-6-scheduling-and-recovery-lab)
+
+## Stage 2C-7 monitoring and recovery
+
+Measured 2026-12-05 on the existing two-core Ubuntu Codespace with Airflow 3.4.0, Python 3.12.3, LocalExecutor parallelism 1, and fresh SQLite metadata. The existing Airflow venv was reused. All eight runs used a three-rating synthetic fixture or a controlled missing/invalid input.
+
+| Scenario | DAG state | DAG duration | Validation final try | Transform final try | Publish final try |
+|---|---|---:|---:|---:|---:|
+| Success | success | 10.844 s | 6.311 s | 0.151 s | 0.221 s |
+| Transient failure | success | 11.156 s | 0.117 s | 0.128 s, try 2 | 0.164 s |
+| Permanent failure | failed | 6.279 s | 0.146 s | 0.121 s, try 2 failed | blocked |
+| Missing input | failed | 7.958 s | 0.205 s, failed | blocked | blocked |
+| Invalid input | failed | 8.271 s | 0.129 s, failed | blocked | blocked |
+| Execution timeout | failed | 17.103 s | 0.145 s | 3.150 s, try 2 failed | blocked |
+| Interrupted publication | failed | 15.099 s | 0.126 s | 0.139 s | 0.126 s, failed |
+| Corrected recovery | success | 8.020 s | 0.122 s | 0.170 s | 0.182 s |
+
+The local report matched documented CLI results and a separate read-only cross-check of the disposable SQLite metadata: **8 DAG runs** (3 successful, 5 expected failures), **24 task instances** (13 successful, 5 failed, 6 upstream-blocked), and **21 attempts** (18 terminal task outcomes and 3 retry attempts). Each of the 21 attempts had a corresponding local notification. Mean DAG duration was 10.591 s across all eight runs. Mean final-attempt task duration was 0.658 s across the 18 executed instances. The time from the interrupted run's end to the corrected run's end was **13.073 s**, one controlled recovery observation.
+
+The scheduler harness took 164.09 s. Report collection and reconciliation took 28.058 s, including nine CLI invocations. This measures inspection cost. Per-callback overhead was not isolated. The process-tree and cgroup sampler ran every 200 ms. Peak sampled tree RSS was 1,130.0 MiB, which can count shared pages more than once and miss short peaks. Peak cgroup memory was 4,470.8 MiB, including other Codespaces activity and cache. Final scratch allocation was 2,134,016 bytes excluding the linked venv. The report was 924 bytes, the SQLite main file 892,928 bytes, and the recovered report 30 bytes. After shutdown about 14 GiB remained on the workspace mount and 39 GiB on the scratch mount. Cgroup OOM counters were zero. Observed usage was below the 3 GiB process-tree RSS and 2 GiB scratch investigation thresholds. [Monitoring runbook](../experiments/data_engineering/airflow/README.md#stage-2c-7-monitoring-and-recovery)
+
+## Stage 2C-8 evidence retention
+
+The [evidence index](benchmark_results/stage2c_evidence.md) records provenance and limits for all Airflow stages. The [sanitized JSON](benchmark_results/stage2c_runtime_evidence.json) preserves selected 2C-6 scheduling and 2C-7 monitoring observations. Earlier scratch roots had cleared, so their original per-run logs, SQLite state and individual model fingerprints were unavailable. This closeout reused the existing Airflow venv and focused on regression checks and report reconciliation. No historical measurement is presented as a new runtime result.

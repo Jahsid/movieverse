@@ -88,9 +88,10 @@ The recorded local matrix covered 2,439/5,000, 5,611/25,000, and 9,742/100,836 m
 - [ROADMAP.md](ROADMAP.md): objectives, acceptance gates, tools, and learning goals for Stages 0A–10.
 - [docs/architecture/](docs/architecture/ARCHITECTURE_OVERVIEW.md): current architecture, data flow, file audit, debt, and structural proposals.
 - [Stage 1 learning checkpoint](docs/learning/stage1_checkpoint.md): ETL flow, migration/transaction behavior, debugging exercises, interview prompts and measured resume evidence.
-- [Stage 2 assessment](docs/stage2_advanced_data_engineering.md): completed Parquet/DuckDB and dbt analytical/incremental learning labs, the read-only Airflow assessment, and proposed Kafka/PySpark experiments. Stage 2C implementation awaits approval.
+- [Stage 2 assessment](docs/stage2_advanced_data_engineering.md): completed Parquet/DuckDB, dbt, and Airflow learning labs, the read-only Kafka assessment, and the proposed PySpark experiment.
 - [docs/decisions.md](docs/decisions.md): architectural decisions and open decisions.
 - [docs/progress.md](docs/progress.md): implemented work and stage status.
+- [Stage 2C Airflow checkpoint](docs/learning/stage2c_checkpoint.md) covers orchestration, scheduling, and recovery. The [Airflow runbook](experiments/data_engineering/airflow/README.md) documents the isolated setup and verification.
 - [docs/benchmarks.md](docs/benchmarks.md): measurement method and verified results only.
 - [AGENTS.md](AGENTS.md): persistent contribution and safety instructions.
 

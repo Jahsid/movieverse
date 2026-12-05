@@ -1,0 +1,526 @@
+{
+  "monitoring_report": {
+    "attempts_observed": 21,
+    "dag_id": "movieverse_monitoring_lab",
+    "data_quality": {
+      "quality_fail": 2,
+      "quality_pass": 6
+    },
+    "final_executed_task_duration": {
+      "max_seconds": 6.3104,
+      "mean_seconds": 0.6584218333333333,
+      "min_seconds": 0.117282,
+      "samples": 18
+    },
+    "missing_input_incidents": 1,
+    "notifications": 21,
+    "recovery": {
+      "interrupted_runs": 1,
+      "output_records": 3,
+      "output_sha256": "687eff72f3c71db342bb70500a65c4ef3fdfcfcc70a22dd9196801b025456bc8",
+      "successful_recoveries": 1
+    },
+    "retries_requested": 3,
+    "run_duration": {
+      "max_seconds": 17.103027,
+      "mean_seconds": 10.59126,
+      "min_seconds": 6.279209,
+      "samples": 8
+    },
+    "run_states": {
+      "failed": 5,
+      "success": 3
+    },
+    "runs_observed": 8,
+    "task_instances_observed": 24,
+    "task_states": {
+      "failed": 5,
+      "success": 13,
+      "upstream_failed": 6
+    },
+    "timeout_incidents": 1
+  },
+  "provenance": {
+    "date": "2026-12-05",
+    "monitoring": "Stage 2C-7 local operational JSON built by reconciling supportable CLI snapshots with callback evidence, then cross-checked read-only against disposable SQLite.",
+    "scheduling": "Selected fields from the Stage 2C-6 scratch harness evidence.jsonl. A completed replay can share a run ID with its first backfill execution."
+  },
+  "scheduling_and_backfill_runs": [
+    {
+      "backfill_id": null,
+      "data_interval_end": "2026-01-02 00:00:00.000000",
+      "data_interval_start": "2026-01-01 00:00:00.000000",
+      "end_date": "2026-12-05 16:35:19.344033",
+      "logical_date": "2026-01-01 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "scheduled__2026-01-02T00:00:00+00:00",
+      "run_type": "scheduled",
+      "start_date": "2026-12-05 16:35:02.590435",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.155,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.191,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 6.552,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": "2026-01-03 00:00:00.000000",
+      "data_interval_start": "2026-01-02 00:00:00.000000",
+      "end_date": "2026-12-05 16:35:29.383287",
+      "logical_date": "2026-01-02 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "scheduled__2026-01-03T00:00:00+00:00",
+      "run_type": "scheduled",
+      "start_date": "2026-12-05 16:35:20.376182",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.153,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.136,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.136,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": "2026-01-04 00:00:00.000000",
+      "data_interval_start": "2026-01-03 00:00:00.000000",
+      "end_date": "2026-12-05 16:35:35.465217",
+      "logical_date": "2026-01-03 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "scheduled__2026-01-04T00:00:00+00:00",
+      "run_type": "scheduled",
+      "start_date": "2026-12-05 16:35:30.423779",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.135,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.14,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.139,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:35:53.499646",
+      "logical_date": null,
+      "reschedule_count": 0,
+      "run_id": "manual__ready",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:35:43.166614",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.135,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.149,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.129,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:36:05.655258",
+      "logical_date": null,
+      "reschedule_count": 1,
+      "run_id": "manual__late",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:35:57.628615",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.143,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.136,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.121,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:36:28.456182",
+      "logical_date": null,
+      "reschedule_count": 6,
+      "run_id": "manual__missing",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:36:09.670698",
+      "state": "failed",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.0,
+          "state": "upstream_failed",
+          "try_number": 0
+        },
+        "record_failure": {
+          "duration": 0.127,
+          "state": "success",
+          "try_number": 1
+        },
+        "summarize_batch": {
+          "duration": 0.0,
+          "state": "upstream_failed",
+          "try_number": 0
+        },
+        "wait_for_batch": {
+          "duration": 0.214,
+          "state": "failed",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:36:39.932538",
+      "logical_date": null,
+      "reschedule_count": 0,
+      "run_id": "manual__transient",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:36:32.950938",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.144,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.163,
+          "state": "success",
+          "try_number": 2
+        },
+        "wait_for_batch": {
+          "duration": 0.143,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:36:55.101482",
+      "logical_date": null,
+      "reschedule_count": 0,
+      "run_id": "manual__permanent",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:36:43.058844",
+      "state": "failed",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.0,
+          "state": "upstream_failed",
+          "try_number": 0
+        },
+        "record_failure": {
+          "duration": 0.163,
+          "state": "success",
+          "try_number": 1
+        },
+        "summarize_batch": {
+          "duration": 0.291,
+          "state": "failed",
+          "try_number": 2
+        },
+        "wait_for_batch": {
+          "duration": 0.245,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:37:13.237339",
+      "logical_date": null,
+      "reschedule_count": 0,
+      "run_id": "manual__execution_timeout",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:36:59.023090",
+      "state": "failed",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.0,
+          "state": "upstream_failed",
+          "try_number": 0
+        },
+        "record_failure": {
+          "duration": 0.101,
+          "state": "success",
+          "try_number": 1
+        },
+        "summarize_batch": {
+          "duration": 3.128,
+          "state": "failed",
+          "try_number": 2
+        },
+        "wait_for_batch": {
+          "duration": 0.209,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": 1,
+      "data_interval_end": "2026-01-02 00:00:00.000000",
+      "data_interval_start": "2026-01-01 00:00:00.000000",
+      "end_date": "2026-12-05 16:37:29.230186",
+      "logical_date": "2026-01-01 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "backfill__2026-01-02T00:00:00+00:00",
+      "run_type": "backfill",
+      "start_date": "2026-12-05 16:37:20.200056",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.142,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.129,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.114,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": 1,
+      "data_interval_end": "2026-01-03 00:00:00.000000",
+      "data_interval_start": "2026-01-02 00:00:00.000000",
+      "end_date": "2026-12-05 16:37:35.317918",
+      "logical_date": "2026-01-02 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "backfill__2026-01-03T00:00:00+00:00",
+      "run_type": "backfill",
+      "start_date": "2026-12-05 16:37:30.251351",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.125,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.212,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.119,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": 1,
+      "data_interval_end": "2026-01-04 00:00:00.000000",
+      "data_interval_start": "2026-01-03 00:00:00.000000",
+      "end_date": "2026-12-05 16:37:45.399079",
+      "logical_date": "2026-01-03 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "backfill__2026-01-04T00:00:00+00:00",
+      "run_type": "backfill",
+      "start_date": "2026-12-05 16:37:36.337059",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.172,
+          "state": "success",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.142,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 0.12,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    {
+      "backfill_id": 2,
+      "data_interval_end": "2026-01-03 00:00:00.000000",
+      "data_interval_start": "2026-01-02 00:00:00.000000",
+      "end_date": "2026-12-05 16:39:30.990043",
+      "logical_date": "2026-01-02 00:00:00.000000",
+      "reschedule_count": 0,
+      "run_id": "backfill__2026-01-03T00:00:00+00:00",
+      "run_type": "backfill",
+      "start_date": "2026-12-05 16:39:20.832866",
+      "state": "success",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.197,
+          "state": "success",
+          "try_number": 2
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 1
+        },
+        "summarize_batch": {
+          "duration": 0.153,
+          "state": "success",
+          "try_number": 2
+        },
+        "wait_for_batch": {
+          "duration": 6.245,
+          "state": "success",
+          "try_number": 2
+        }
+      }
+    },
+    {
+      "backfill_id": null,
+      "data_interval_end": null,
+      "data_interval_start": null,
+      "end_date": "2026-12-05 16:40:45.465193",
+      "logical_date": null,
+      "reschedule_count": 0,
+      "run_id": "manual__conflict",
+      "run_type": "manual",
+      "start_date": "2026-12-05 16:40:34.448216",
+      "state": "failed",
+      "tasks": {
+        "publish_batch": {
+          "duration": 0.169,
+          "state": "failed",
+          "try_number": 1
+        },
+        "record_failure": {
+          "duration": 0.0,
+          "state": "skipped",
+          "try_number": 0
+        },
+        "summarize_batch": {
+          "duration": 0.154,
+          "state": "success",
+          "try_number": 1
+        },
+        "wait_for_batch": {
+          "duration": 6.285,
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    }
+  ]
+}
