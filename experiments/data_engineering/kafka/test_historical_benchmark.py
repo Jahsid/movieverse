@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from benchmark_offsets import CommitBatch
-from historical_benchmark import consume, logical_fingerprint, verify_database
+from historical_benchmark import consume, logical_fingerprint, positions, verify_database
 from historical_ratings import event, scan, workload
 from rating_events import decode
 from streaming_sink import SQLiteSink
@@ -151,3 +151,24 @@ class ConsumerLoopTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "SQLite write failed"):
                     consume(sink, "movieverse-lab-test", 11, 10, records, 1)
             client.commit.assert_not_called()
+
+
+class CoordinatorLookupTests(unittest.TestCase):
+    def test_initial_coordinator_race_retries_read_only_lookup(self):
+        class LookupErrorFromKafka(Exception):
+            pass
+
+        kafka_error = SimpleNamespace(NOT_COORDINATOR=16, COORDINATOR_LOAD_IN_PROGRESS=14,
+                                      COORDINATOR_NOT_AVAILABLE=15)
+        kafka = SimpleNamespace(KafkaError=kafka_error, KafkaException=LookupErrorFromKafka)
+        topic = "movieverse.ratings.test"
+        client = Mock()
+        client.committed.side_effect = [
+            LookupErrorFromKafka(SimpleNamespace(code=lambda: kafka_error.NOT_COORDINATOR)),
+            [partition(topic, 0, -1001)],
+        ]
+        client.get_watermark_offsets.return_value = (0, 9)
+        with patch.dict(sys.modules, {"confluent_kafka": kafka}), patch("historical_benchmark.sleep"):
+            self.assertEqual(positions(client, topic, 1, partition), {0: [0, 9, None]})
+        self.assertEqual(client.committed.call_count, 2)
+        client.commit.assert_not_called()

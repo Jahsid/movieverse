@@ -1,0 +1,1087 @@
+{
+  "dataset": {
+    "max_rating": 5.0,
+    "min_rating": 0.5,
+    "movies": 9742,
+    "rated_movies": 9724,
+    "rating_sum": 353083.0,
+    "ratings": 100836,
+    "selected": {
+      "10": {
+        "rating_sum": 44.0,
+        "source_fingerprint": "0b44da0112ed33465c3f4f56d17992cb62228eb24b63bb5df84704699352b9da"
+      },
+      "100": {
+        "rating_sum": 434.0,
+        "source_fingerprint": "05c5dcca879862f4c6fb79a0704887f7022b67533a5de7f2dda1e074df3d14e5"
+      },
+      "1000": {
+        "rating_sum": 3669.0,
+        "source_fingerprint": "f381f9592ea75790462814baf8216ce06e9b2343e96e59e937b1b885b48d4fd2"
+      },
+      "10000": {
+        "rating_sum": 35312.0,
+        "source_fingerprint": "c0298f9ac388291ced4e1ced6dff0e3f8a2fa3d792fe96b3867f50dbd2bd7b03"
+      }
+    },
+    "source_fingerprint": "5262626b44e203bef380f58b0c57c77c928858ad98819303a6afbbf8c5356131",
+    "unique_keys": 100836,
+    "users": 610,
+    "valid_ratings": 100836
+  },
+  "final_storage": {
+    "broker-data": 6692864,
+    "metadata": 90112
+  },
+  "idle_storage": {
+    "broker-data": 8192,
+    "metadata": 32768
+  },
+  "launcher_seconds": 203.95054422700014,
+  "measurement_notes": {
+    "correctness": "The runner independently reopened SQLite read-only, verified exact acknowledged bytes and coordinates, checked integrity and rating sum, and compared the accepted logical fingerprint and whole SQLite file before/after replay.",
+    "provenance": "Sanitized historical benchmark launcher output. No copied Kafka payloads, broker IDs, runtime paths or database files.",
+    "recovery": "The dedicated child exits after the fifth SQLite persistence before committing that record. Primary seconds in recovery rows starts at consumer reopen and includes restart/group wait.",
+    "rss": "Combined sampled process groups for broker and CLI or Python workloads. Cgroup peak includes other activity and cache.",
+    "units": "Durations in seconds, sizes in bytes, throughput in records per second, and offsets are next record positions."
+  },
+  "peak_cgroup_bytes": 2912903168,
+  "peak_rss_bytes": 597364736,
+  "runs": [
+    {
+      "acknowledged": 100,
+      "acknowledged_per_second": 1631.7266134655845,
+      "database_bytes": 106496,
+      "distribution": {
+        "0": 35,
+        "1": 35,
+        "2": 30
+      },
+      "durably_handled_per_second": 18.157648222637327,
+      "end_to_end_seconds": 5.637695849998636,
+      "generation_seconds": 0.05223152699909406,
+      "logical_fingerprint": "86e446a96ae8d1ad732b6440910c01445e0e1bc822b7fa9f2548901082d78b4f",
+      "policy": 1,
+      "primary": {
+        "attempts": 100,
+        "commit_seconds": 0.2414513230069133,
+        "commits": 100,
+        "db_seconds": 0.19543878598597075,
+        "final": {
+          "0": [
+            0,
+            35,
+            35
+          ],
+          "1": [
+            0,
+            35,
+            35
+          ],
+          "2": [
+            0,
+            30,
+            30
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            35,
+            null
+          ],
+          "1": [
+            0,
+            35,
+            null
+          ],
+          "2": [
+            0,
+            30,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 100
+        },
+        "replays": 0,
+        "seconds": 5.507321144999878
+      },
+      "processing_seconds": 5.524179546999221,
+      "publish_seconds": 0.06128477600032056,
+      "rating_sum": 434.0,
+      "records": 100,
+      "recovery": false,
+      "repeat": 1,
+      "replay": {
+        "attempts": 100,
+        "commit_seconds": 0.1493770799952472,
+        "commits": 100,
+        "db_seconds": 0.01423289400372596,
+        "final": {
+          "0": [
+            0,
+            35,
+            35
+          ],
+          "1": [
+            0,
+            35,
+            35
+          ],
+          "2": [
+            0,
+            30,
+            30
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            35,
+            null
+          ],
+          "1": [
+            0,
+            35,
+            null
+          ],
+          "2": [
+            0,
+            30,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 100
+        },
+        "replays": 100,
+        "seconds": 4.691219234000528
+      }
+    },
+    {
+      "acknowledged": 1000,
+      "acknowledged_per_second": 44173.0354980108,
+      "database_bytes": 737280,
+      "distribution": {
+        "0": 310,
+        "1": 335,
+        "2": 355
+      },
+      "durably_handled_per_second": 138.83471814644852,
+      "end_to_end_seconds": 7.3239277330012555,
+      "generation_seconds": 0.08605952700054331,
+      "logical_fingerprint": "35b5576e1c4a6323e03c60fd55278193b9dc07c13a1b642b8306747a1b38df14",
+      "policy": 1,
+      "primary": {
+        "attempts": 1000,
+        "commit_seconds": 1.1186957330010046,
+        "commits": 1000,
+        "db_seconds": 1.65677970903198,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 0,
+        "seconds": 7.20280930700028
+      },
+      "processing_seconds": 7.215229961000659,
+      "publish_seconds": 0.022638245000052848,
+      "rating_sum": 3669.0,
+      "records": 1000,
+      "recovery": false,
+      "repeat": 1,
+      "replay": {
+        "attempts": 1000,
+        "commit_seconds": 0.7797684160104836,
+        "commits": 1000,
+        "db_seconds": 0.1324900429299305,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 1000,
+        "seconds": 5.20042525899953
+      }
+    },
+    {
+      "acknowledged": 1000,
+      "acknowledged_per_second": 55776.4582170149,
+      "database_bytes": 737280,
+      "distribution": {
+        "0": 310,
+        "1": 335,
+        "2": 355
+      },
+      "durably_handled_per_second": 175.919475711272,
+      "end_to_end_seconds": 5.782370128999901,
+      "generation_seconds": 0.07102437899993674,
+      "logical_fingerprint": "35b5576e1c4a6323e03c60fd55278193b9dc07c13a1b642b8306747a1b38df14",
+      "policy": 10,
+      "primary": {
+        "attempts": 1000,
+        "commit_seconds": 0.07693369599110156,
+        "commits": 100,
+        "db_seconds": 1.3392314049960987,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 0,
+        "seconds": 5.684418942000775
+      },
+      "processing_seconds": 5.6934170389995415,
+      "publish_seconds": 0.01792871100042248,
+      "rating_sum": 3669.0,
+      "records": 1000,
+      "recovery": false,
+      "repeat": 1,
+      "replay": {
+        "attempts": 1000,
+        "commit_seconds": 0.0879062670028361,
+        "commits": 100,
+        "db_seconds": 0.10927535201699357,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 1000,
+        "seconds": 4.701926761999857
+      }
+    },
+    {
+      "acknowledged": 1000,
+      "acknowledged_per_second": 67756.98956315697,
+      "database_bytes": 737280,
+      "distribution": {
+        "0": 310,
+        "1": 335,
+        "2": 355
+      },
+      "durably_handled_per_second": 175.44332909042947,
+      "end_to_end_seconds": 5.796410601000389,
+      "generation_seconds": 0.07211268700120854,
+      "logical_fingerprint": "35b5576e1c4a6323e03c60fd55278193b9dc07c13a1b642b8306747a1b38df14",
+      "policy": 100,
+      "primary": {
+        "attempts": 1000,
+        "commit_seconds": 0.012565734998133848,
+        "commits": 10,
+        "db_seconds": 1.406804791007744,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 0,
+        "seconds": 5.699846241999694
+      },
+      "processing_seconds": 5.709539289000531,
+      "publish_seconds": 0.014758624998648884,
+      "rating_sum": 3669.0,
+      "records": 1000,
+      "recovery": false,
+      "repeat": 1,
+      "replay": {
+        "attempts": 1000,
+        "commit_seconds": 0.00773198399838293,
+        "commits": 10,
+        "db_seconds": 0.07940787001280114,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 1000,
+        "seconds": 4.677434866000112
+      }
+    },
+    {
+      "acknowledged": 1000,
+      "acknowledged_per_second": 42568.88400948908,
+      "database_bytes": 737280,
+      "distribution": {
+        "0": 310,
+        "1": 335,
+        "2": 355
+      },
+      "durably_handled_per_second": 149.5105495193265,
+      "end_to_end_seconds": 6.7945801120004035,
+      "generation_seconds": 0.07442332000027818,
+      "logical_fingerprint": "35b5576e1c4a6323e03c60fd55278193b9dc07c13a1b642b8306747a1b38df14",
+      "policy": 1,
+      "primary": {
+        "attempts": 1000,
+        "commit_seconds": 0.8084731410053791,
+        "commits": 1000,
+        "db_seconds": 1.4888637959757034,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 0,
+        "seconds": 6.688491234999674
+      },
+      "processing_seconds": 6.696665454999675,
+      "publish_seconds": 0.023491337000450585,
+      "rating_sum": 3669.0,
+      "records": 1000,
+      "recovery": false,
+      "repeat": 2,
+      "replay": {
+        "attempts": 1000,
+        "commit_seconds": 0.6847565929583652,
+        "commits": 1000,
+        "db_seconds": 0.1127133419704478,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 1000,
+        "seconds": 5.177883310001562
+      }
+    },
+    {
+      "acknowledged": 1000,
+      "acknowledged_per_second": 52838.32418808271,
+      "database_bytes": 737280,
+      "distribution": {
+        "0": 310,
+        "1": 335,
+        "2": 355
+      },
+      "durably_handled_per_second": 175.84932550872094,
+      "end_to_end_seconds": 5.78504475599766,
+      "generation_seconds": 0.0698109739987558,
+      "logical_fingerprint": "35b5576e1c4a6323e03c60fd55278193b9dc07c13a1b642b8306747a1b38df14",
+      "policy": 10,
+      "primary": {
+        "attempts": 1000,
+        "commit_seconds": 0.07663733699337172,
+        "commits": 100,
+        "db_seconds": 1.4087851619660796,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 0,
+        "seconds": 5.686686582999755
+      },
+      "processing_seconds": 5.696308124999632,
+      "publish_seconds": 0.018925656999272178,
+      "rating_sum": 3669.0,
+      "records": 1000,
+      "recovery": false,
+      "repeat": 2,
+      "replay": {
+        "attempts": 1000,
+        "commit_seconds": 0.07655104699188087,
+        "commits": 100,
+        "db_seconds": 0.1104096669714636,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 1000,
+        "seconds": 4.679911437999181
+      }
+    },
+    {
+      "acknowledged": 1000,
+      "acknowledged_per_second": 51221.31068422825,
+      "database_bytes": 737280,
+      "distribution": {
+        "0": 310,
+        "1": 335,
+        "2": 355
+      },
+      "durably_handled_per_second": 175.64363809807466,
+      "end_to_end_seconds": 5.794305004001217,
+      "generation_seconds": 0.07199313599994639,
+      "logical_fingerprint": "35b5576e1c4a6323e03c60fd55278193b9dc07c13a1b642b8306747a1b38df14",
+      "policy": 100,
+      "primary": {
+        "attempts": 1000,
+        "commit_seconds": 0.0111995229999593,
+        "commits": 10,
+        "db_seconds": 1.3208909579971078,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 0,
+        "seconds": 5.693345974999829
+      },
+      "processing_seconds": 5.702788743999918,
+      "publish_seconds": 0.0195231240013527,
+      "rating_sum": 3669.0,
+      "records": 1000,
+      "recovery": false,
+      "repeat": 2,
+      "replay": {
+        "attempts": 1000,
+        "commit_seconds": 0.010543902999415877,
+        "commits": 10,
+        "db_seconds": 0.1169388629768946,
+        "final": {
+          "0": [
+            0,
+            310,
+            310
+          ],
+          "1": [
+            0,
+            335,
+            335
+          ],
+          "2": [
+            0,
+            355,
+            355
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            310,
+            null
+          ],
+          "1": [
+            0,
+            335,
+            null
+          ],
+          "2": [
+            0,
+            355,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 1000
+        },
+        "replays": 1000,
+        "seconds": 4.714193317999161
+      }
+    },
+    {
+      "acknowledged": 10000,
+      "acknowledged_per_second": 55135.591127178464,
+      "database_bytes": 7327744,
+      "distribution": {
+        "0": 3257,
+        "1": 3264,
+        "2": 3479
+      },
+      "durably_handled_per_second": 548.0301711162472,
+      "end_to_end_seconds": 19.052615559001424,
+      "generation_seconds": 0.6063003899998876,
+      "logical_fingerprint": "eb9c62115a849e6a552840204ef9e2c5d0e84d000b7538acdde5e24476d2efe9",
+      "policy": 100,
+      "primary": {
+        "attempts": 10000,
+        "commit_seconds": 0.12072966199048096,
+        "commits": 100,
+        "db_seconds": 13.558033486024215,
+        "final": {
+          "0": [
+            0,
+            3257,
+            3257
+          ],
+          "1": [
+            0,
+            3264,
+            3264
+          ],
+          "2": [
+            0,
+            3479,
+            3479
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            3257,
+            null
+          ],
+          "1": [
+            0,
+            3264,
+            null
+          ],
+          "2": [
+            0,
+            3479,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 10000
+        },
+        "replays": 0,
+        "seconds": 18.24717055200017
+      },
+      "processing_seconds": 18.26494412000102,
+      "publish_seconds": 0.18137104900051781,
+      "rating_sum": 35312.0,
+      "records": 10000,
+      "recovery": false,
+      "repeat": 1,
+      "replay": {
+        "attempts": 10000,
+        "commit_seconds": 0.07804952100377704,
+        "commits": 100,
+        "db_seconds": 0.8665358549296798,
+        "final": {
+          "0": [
+            0,
+            3257,
+            3257
+          ],
+          "1": [
+            0,
+            3264,
+            3264
+          ],
+          "2": [
+            0,
+            3479,
+            3479
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            3257,
+            null
+          ],
+          "1": [
+            0,
+            3264,
+            null
+          ],
+          "2": [
+            0,
+            3479,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 10000
+        },
+        "replays": 10000,
+        "seconds": 5.704202789998817
+      }
+    },
+    {
+      "acknowledged": 10,
+      "acknowledged_per_second": 772.699894615756,
+      "database_bytes": 36864,
+      "distribution": {
+        "0": 10
+      },
+      "durably_handled_per_second": null,
+      "end_to_end_seconds": 9.866377989999819,
+      "generation_seconds": 0.028721063999910257,
+      "logical_fingerprint": "f9de14982ebee5e27a8b09e353525a0c135fbb9491880c2d4719a32e15c5e4dd",
+      "policy": 1,
+      "primary": {
+        "attempts": 6,
+        "commit_seconds": 0.0034769869980664225,
+        "commits": 6,
+        "db_seconds": 0.005821812999784015,
+        "final": {
+          "0": [
+            0,
+            10,
+            10
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            10,
+            4
+          ]
+        },
+        "outcomes": {
+          "accepted": 6
+        },
+        "replays": 1,
+        "seconds": 6.4799362890007615
+      },
+      "processing_seconds": 9.824715291000757,
+      "publish_seconds": 0.012941634999151574,
+      "rating_sum": 44.0,
+      "records": 10,
+      "recovery": true,
+      "repeat": 1,
+      "replay": {
+        "attempts": 10,
+        "commit_seconds": 0.007781267002428649,
+        "commits": 10,
+        "db_seconds": 0.0016112450011860346,
+        "final": {
+          "0": [
+            0,
+            10,
+            10
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            10,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 10
+        },
+        "replays": 10,
+        "seconds": 3.669310985998891
+      }
+    },
+    {
+      "acknowledged": 10,
+      "acknowledged_per_second": 1039.4644096914067,
+      "database_bytes": 36864,
+      "distribution": {
+        "0": 10
+      },
+      "durably_handled_per_second": null,
+      "end_to_end_seconds": 9.843469612002082,
+      "generation_seconds": 0.021475466000993038,
+      "logical_fingerprint": "f9de14982ebee5e27a8b09e353525a0c135fbb9491880c2d4719a32e15c5e4dd",
+      "policy": 10,
+      "primary": {
+        "attempts": 10,
+        "commit_seconds": 0.0009963190004782518,
+        "commits": 1,
+        "db_seconds": 0.006132471999080735,
+        "final": {
+          "0": [
+            0,
+            10,
+            10
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            10,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 10
+        },
+        "replays": 5,
+        "seconds": 6.477307012000892
+      },
+      "processing_seconds": 9.812373807000768,
+      "publish_seconds": 0.00962033900032111,
+      "rating_sum": 44.0,
+      "records": 10,
+      "recovery": true,
+      "repeat": 1,
+      "replay": {
+        "attempts": 10,
+        "commit_seconds": 0.0008904509995772969,
+        "commits": 1,
+        "db_seconds": 0.0009647469996707514,
+        "final": {
+          "0": [
+            0,
+            10,
+            10
+          ]
+        },
+        "initial": {
+          "0": [
+            0,
+            10,
+            null
+          ]
+        },
+        "outcomes": {
+          "accepted": 10
+        },
+        "replays": 10,
+        "seconds": 3.684002984999097
+      }
+    }
+  ],
+  "scratch_bytes": 19906560,
+  "source_scan_seconds": 0.692127475000234,
+  "startup": {
+    "configured_heap_mib": 512,
+    "idle_broker_peak_rss_bytes": 342704128,
+    "kafka_version": "4.4.0",
+    "listeners_bound_seconds": 4.598,
+    "verified_readiness_seconds": 10.857
+  }
+}

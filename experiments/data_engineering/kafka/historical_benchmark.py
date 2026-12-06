@@ -42,7 +42,23 @@ def read_message(client, topic):
 
 
 def positions(client, topic, partitions, factory):
-    offsets = client.committed([factory(topic, p) for p in range(partitions)], timeout=5)
+    requested = [factory(topic, p) for p in range(partitions)]
+    deadline = monotonic() + 15
+    while True:
+        try:
+            offsets = client.committed(requested, timeout=min(5, max(0.1, deadline - monotonic())))
+            break
+        except Exception as error:
+            from confluent_kafka import KafkaError, KafkaException
+
+            # The first offset lookup can race internal topic initialization.
+            if (not isinstance(error, KafkaException) or not error.args
+                    or error.args[0].code() not in {KafkaError.NOT_COORDINATOR,
+                                                   KafkaError.COORDINATOR_LOAD_IN_PROGRESS,
+                                                   KafkaError.COORDINATOR_NOT_AVAILABLE}
+                    or monotonic() >= deadline):
+                raise
+            sleep(0.2)
     result = {}
     for row in offsets:
         if row.error is not None:
