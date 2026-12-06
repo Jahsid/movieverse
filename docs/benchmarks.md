@@ -300,3 +300,112 @@ The scheduler harness took 164.09 s. Report collection and reconciliation took 2
 ## Stage 2C-8 evidence retention
 
 The [evidence index](benchmark_results/stage2c_evidence.md) records provenance and limits for all Airflow stages. The [sanitized JSON](benchmark_results/stage2c_runtime_evidence.json) preserves selected 2C-6 scheduling and 2C-7 monitoring observations. Earlier scratch roots had cleared, so their original per-run logs, SQLite state and individual model fingerprints were unavailable. This closeout reused the existing Airflow venv and focused on regression checks and report reconciliation. No historical measurement is presented as a new runtime result.
+
+## Stage 2D-2 KRaft broker smoke
+
+Measured 2026-12-05 on two logical CPUs with Ubuntu 24.04.5, OpenJDK 25.0.5.0.2, and Apache Kafka 4.4.0. Single combined broker/controller, three synthetic rating messages, one partition and one replica.
+
+| Measurement | Observed |
+|---|---:|
+| Download archive (logical size) | 135,295,923 bytes |
+| Extracted binary tree (allocated) | 141,111,296 bytes |
+| Download, checksum verification, and extraction wall time | 9.984 s |
+| Fresh KRaft storage format command | 4.185 s |
+| Both listeners bound after broker launch | 6.294 s |
+| Broker API and controller quorum readiness verified after launch | 13.980 s |
+| Configured broker JVM heap | 512 MiB initial and max |
+| Idle broker RSS after readiness | 354,897,920 bytes, about 338 MiB |
+| Peak sampled broker plus CLI RSS | 505,954,304 bytes, about 483 MiB |
+| Peak sampled cgroup memory | 4,167,593,984 bytes, about 3.88 GiB |
+| Topic creation and description | 3.639 s and 3.520 s |
+| Publish and consume CLI wall time | 3.799 s and 4.268 s |
+| Records published and consumed | 3 and 3, exact ordered byte match |
+| Broker and metadata storage, after format | 8,192 and 16,384 bytes allocated |
+| Broker and metadata storage, before topic creation | 8,192 and 32,768 bytes allocated |
+| Broker and metadata storage, after message checks | 28,672 and 45,056 bytes allocated |
+| Broker and metadata storage, after shutdown | 49,152 and 49,152 bytes allocated |
+| Total scratch allocation | 276,975,616 bytes, about 264 MiB |
+| Free disk after verification | 14 GiB workspace, 39 GiB scratch mount |
+
+Combined RSS was sampled from the broker and active CLI process groups at roughly 150 ms intervals. Group RSS sums can count shared pages more than once and miss short peaks. The cgroup reading includes wider Codespaces activity and filesystem cache. Disk allocation came from `du` and includes filesystem blocks; the archive size is its logical byte length. The storage grew by 32,768 allocated bytes from the idle pre-topic measurement to message reconciliation, and by a further 24,576 bytes through shutdown. These deltas include topic metadata, log allocation, indexes, and shutdown state. The smoke run stayed below 1.5 GiB combined RSS and 2 GiB scratch, with no cgroup OOM events. [Kafka runbook](../experiments/data_engineering/kafka/README.md#verified-stage-2d-2-results--2026-12-05)
+
+## Stage 2D-3 keyed topic experiment
+
+Measured 2026-12-06 on the two-core Codespace using Apache Kafka 4.4.0 and the existing OpenJDK 25.0.5.0.2. Two fresh topics, four total partitions, replication factor one, and 12 synthetic events per topic. Payload size was 187–189 bytes, totaling 2,254 payload bytes per topic before Kafka overhead.
+
+| Measurement | Observed |
+|---|---:|
+| Restore archive, verify SHA-512 and extract | 9.805 s |
+| Format fresh KRaft storage | 2.548 s |
+| Loopback bind / broker and controller readiness | 5.042 s / 10.325 s |
+| End-to-end launcher | 87.656 s |
+| Synchronous producer wall time, single / partitioned | 14.944 s / 14.661 s |
+| Broker JVM heap | 512 MiB initial and maximum |
+| Peak idle broker RSS | 349,675,520 bytes (333 MiB) |
+| Peak combined broker and CLI RSS | 515,715,072 bytes (492 MiB) |
+| Peak cgroup memory | 3,882,835,968 bytes (3.62 GiB) |
+| Broker data and metadata at idle | 8,192 and 32,768 allocated bytes |
+| Broker data and metadata after reconciliation | 86,016 and 53,248 allocated bytes |
+| Broker data and metadata after shutdown | 122,880 and 57,344 allocated bytes |
+| Runtime scratch allocation | 659,456 bytes |
+| Distribution scratch allocation | 276,418,560 bytes, archive and extracted tree |
+
+Data and metadata allocation grew by 98,304 bytes from idle to reconciliation. Runtime plus distribution occupied about 264 MiB. Sampling covered the active broker and CLI process groups at roughly 150 ms intervals. Summed RSS can double-count shared pages and miss brief peaks. Cgroup memory includes other Codespaces activity and cache. Neither the 1.5 GiB RSS threshold nor the 2 GiB scratch threshold was approached. These are small-fixture timings, including JVM startup per CLI, with no throughput or retention-expiry claim. [Topic descriptions and assignments](../experiments/data_engineering/kafka/README.md#verified-stage-2d-3-results--2026-12-06)
+
+## Stage 2D-4 Python producer and consumer
+
+Measured on 2026-12-06 in the two-core Ubuntu Codespace, using the existing Kafka 4.4.0 distribution and OpenJDK 25, Python 3.12.3, confluent-kafka 2.16.2, and bundled librdkafka 2.16.0. Kafka had a 512 MiB configured heap, one combined broker/controller, and a fresh three-partition valid topic plus a single-partition malformed topic.
+
+| Measurement | Observed |
+|---|---:|
+| Client wheel installation and resolution | 3.114 s |
+| Allocated ignored Python venv | 16,736,256 bytes |
+| Both listeners bound / verified readiness | 6.626 s / 12.398 s |
+| Valid producer execution through close | 0.070 s |
+| Valid consumer execution through close | 4.221 s |
+| End-to-end launcher | 50.678 s |
+| Valid deliveries acknowledged / records consumed | 12 / 12 |
+| Malformed deliveries acknowledged / records rejected | 2 / 2 |
+| Unavailable broker delivery timeout / empty poll timeout | 2.002 s / 0.500 s |
+| Idle broker peak sampled RSS | 360,161,280 bytes (343 MiB) |
+| Combined broker, CLI and Python worker peak sampled RSS | 506,363,904 bytes (483 MiB) |
+| Peak sampled cgroup memory | 2,886,557,696 bytes (2.69 GiB) |
+| Broker data / metadata allocation after shutdown | 761,856 / 57,344 bytes |
+| Runtime scratch allocation | 1,540,096 bytes (1.47 MiB) |
+
+Sampled active process groups every roughly 150 ms. Summed RSS can count shared pages more than once and miss short peaks. Cgroup usage includes unrelated Codespaces activity and cache. Scratch allocation excludes the reused binary distribution and ignored client venv. Producer time covers validation, acknowledgements, and close on an already running broker. Consumer time includes group startup and close. These single-run fixture observations do not establish throughput or delivery guarantees. [Runtime evidence and reproduction](../experiments/data_engineering/kafka/README.md#verified-stage-2d-4-results--2026-12-06)
+
+## Stage 2D-5 consumer groups and replay
+
+Measured on 2026-12-06 using the existing two-core Codespace, Kafka 4.4.0, OpenJDK 25, confluent-kafka 2.16.2 and librdkafka 2.16.0. One fresh three-partition topic carried 12 acknowledged synthetic events.
+
+| Measurement | Observed |
+|---|---:|
+| Verified broker and controller readiness | 12.249 s |
+| End-to-end launcher | 84.268 s |
+| Stable membership at one, two, three and four members | 5.492 s, 1.109 s, 1.215 s, 1.209 s |
+| Group A join / graceful leave and reassignment | 0.504 s / 0.917 s |
+| Group A partial / final synchronous commit | 0.049 s / 0.021 s |
+| Group B synchronous commit | 0.004 s |
+| Restarts after premature commit, no commit, successful commit | 4.176 s, 4.170 s, 4.180 s |
+| Manual replay of three records | 0.015 s |
+| Broker heap | 512 MiB initial and maximum |
+| Peak sampled combined process-group RSS | 521,850,880 bytes (498 MiB) |
+| Peak sampled cgroup memory | 2,560,057,344 bytes (2.38 GiB) |
+| Runtime scratch allocation | 1,638,400 bytes (1.56 MiB) |
+| Broker data / metadata allocation after shutdown | 786,432 / 65,536 bytes |
+
+Stabilization includes polling and the lab's stability check. Restart timings include group coordination and consumption. Process groups include the broker, Python worker and active Kafka CLI JVMs, sampled about every 150 ms. Summed RSS can count shared pages more than once and miss brief peaks. Cgroup usage includes wider Codespaces processes and filesystem cache. The scratch figure excludes the reused distribution and venv. Neither investigation threshold was exceeded. These measurements describe the small fixture and do not establish production performance. [Assignments, lag and replay results](../experiments/data_engineering/kafka/README.md#verified-stage-2d-5-results--2026-12-06)
+
+## Stage 2D-6 SQLite sink and live Kafka recovery
+
+- Pinned Python 3.12.3 environment with confluent-kafka 2.16.2 and librdkafka 2.16.0. The Kafka unit-test discovery command passed all 37 tests, including the 30 existing tests. System Python passed 36 tests and skipped one optional client test.
+- Local fixture readback reconciled 14 unique coordinates to three accepted events totaling 12 stars, two logical duplicate outcomes, eight invalid records and one conflict. Replaying the fixture left the SQLite dump unchanged. The subprocess test reopened SQLite after abrupt exit and verified integrity and one accepted row.
+- Kafka 4.4.0 on OpenJDK 25 with a 512 MiB broker heap. Readiness took 11.560 s. The producer acknowledged 14 records carrying 2,527 value bytes in 0.051 s. The primary run and historical replay group each ended at next offset 14 with watermarks 0 and 14. There were 32 processing attempts, including 17 deliveries of durably handled coordinates.
+- Processing through the primary run took 27.390 s, including polling and recovery. Post-crash restart through completion took 6.003 s. Full historical replay took 3.699 s. Total wall time through shutdown was 57.100 s.
+- Across 28 attempts that returned both timings, SQLite persistence took a median 0.267 ms and a maximum 2.890 ms. This covers validation and the transaction. Synchronous Kafka commits took a median 2.096 ms and a maximum 19.538 ms. The timing sample excludes the four interrupted attempts.
+- Peak sampled broker and client process-group RSS was 468.0 MiB, with a sampled idle broker peak of 342.2 MiB. Peak observed cgroup memory was 2,729.6 MiB for the entire cgroup, including other workloads and cache. SQLite occupied 36 KiB, scratch allocated 1.43 MiB, and about 38.2 GiB of disk remained free on the scratch filesystem. RSS sampling can miss brief spikes. These results describe only this synthetic fixture.
+
+## Stage 2D-7 historical MovieLens streaming
+
+The Python source scan and independent aggregate reconciled the raw snapshot. See the [source counts, expected workload sums, and fingerprints](benchmark_results/stage2d7_source.md). The 46 focused tests passed. Live throughput, lag, crash replay windows and broker resource measurements await the bounded broker runs.

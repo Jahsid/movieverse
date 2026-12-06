@@ -161,3 +161,29 @@ Reuse the existing scratch venv while it is available. A persistent experiment `
 ## Stage 2C-8 closeout
 
 Retain Airflow as a learning experiment. Use the measured single-host evidence for fixture correctness and bounded resource trade-offs, and keep application startup independent of the lab. Persist selected task and monitoring fields from available scratch evidence. Earlier runs whose scratch directories cleared retain their contemporary benchmark summaries. Keep generated SQLite, logs, and credentials out of Git. Prefer the existing ignored experiment venv location for repeated sessions only after a separate migration decision. Kafka Stage 2D remains a separately approved read-only assessment at closeout. [Checkpoint](learning/stage2c_checkpoint.md) · [Preserved evidence](benchmark_results/stage2c_evidence.md)
+
+## Stage 2D-2 standalone KRaft broker (2026-12-05)
+
+Use the SHA-512-verified Apache Kafka 4.4.0 binary distribution with the existing OpenJDK 25. A single loopback combined node keeps the development exercise independent from the application. Keep distinct disposable broker and metadata directories. A 512 MiB broker heap and smaller CLI heaps met the observed synthetic smoke requirements. Use the bundled tools and direct partition consumption for the first verification. Client-library integration, group behavior, and replay require later approval. An archive-only persistent cache could avoid repeat downloads, subject to a separate Git ignore and storage decision. No migration was performed. [Broker runbook](../experiments/data_engineering/kafka/README.md)
+
+## Stage 2D-3 keyed event fixture (2026-12-06)
+
+Use an application-validated, closed JSON v1 contract with the composite user/movie entity key. In the bounded CLI experiment, use synchronous publication and direct partition reads, then reconcile initial and final offsets, keys, exact payload bytes, and each partition's publication subsequence. Keep the fresh one-node broker isolated. Evaluate an archive-only verified cache separately, with an explicit Git ignore rule and storage allowance, to avoid restoring a cleared scratch distribution. No cache was created. [Event contract and observed assignments](../experiments/data_engineering/kafka/README.md#stage-2d-3-topics-partitions-and-synthetic-event-contract)
+
+## Stage 2D-4 pinned Python Kafka client (2026-12-06)
+
+Use `confluent-kafka==2.16.2` only in the ignored Kafka lab venv. Its CPython 3.12 Linux wheel bundles librdkafka, and the live broker experiment verified the delivery callback and polling APIs. Validate the full outgoing batch before creating the producer and distinguish local enqueue from broker acknowledgement. Use unique group IDs with auto-commit and auto-store disabled. Keep the commit and replay experiments separate. If repeated stops make Kafka restoration costly, prefer a separately approved archive-only ignored cache at about 0.135 GB-month over retaining both archive and extracted files. No binary cache was created. [Client comparison and cache assessment](../experiments/data_engineering/kafka/README.md#stage-2d-4-python-producers-and-consumers)
+
+## Stage 2D-5 classic group coordination and explicit offsets (2026-12-06)
+
+Use the classic group protocol and eager range assignor in this isolated lab so stable assignments and callback transitions can be compared with native CLI output. Disable automatic commits and storage. Advance explicit synchronous commits only after contiguous successful fixture processing, with one deliberately premature commit in a separate group. Calculate committed lag from watermarks and committed positions, and preserve missing commits as unknown. Keep the processing journal in memory and leave durable idempotent sinks and transactional recovery out of this stage. [Group and replay runbook](../experiments/data_engineering/kafka/README.md#stage-2d-5-consumer-groups-offsets-and-replay)
+
+## Stage 2D-6 SQLite transaction and offset boundary (2026-12-06)
+
+Bind one private SQLite database to a Kafka cluster and topic generation. Store accepted events by event ID and outcomes by partition and offset. Persist the outcome, any local rejection, and the contiguous partition frontier in one SQLite transaction. Then synchronously commit the Kafka next offset. A failure after the SQLite commit can cause redelivery, so repeat delivery checks preserve the original event and local rejection evidence. Separate event identity from the user/movie pair to retain legitimate rating updates. Use normalized event content excluding production time for duplicate detection and exact key/payload fingerprints for source-coordinate replay. [Runbook](../experiments/data_engineering/kafka/README.md#stage-2d-6--durable-sqlite-sink-and-recovery)
+
+The live recovery run confirmed the boundary. After the abrupt exit, SQLite held offset 3's accepted outcome and Kafka still recorded next offset 3. Restart redelivered the event, preserved the existing accepted row and advanced the offset. The independent historical replay preserved the full SQLite dump. Keep the stop-on-error rule so a transient failure cannot skip an unresolved record. [Measured evidence](benchmarks.md#stage-2d-6-sqlite-sink-and-live-kafka-recovery)
+
+## Stage 2D-7 historical identity and comparison design
+
+Use source-order prefixes with stable event IDs derived from normalized MovieLens rows and a dataset identifier. Keep the historical UTC event time separate from the simulated production timestamp. Change only the Kafka offset commit threshold during the two-repetition comparison. Keep one SQLite transaction per record and use fresh topics, groups and sinks. An alternate policy that batches SQLite transactions would change durability and recovery behavior and needs its own comparison. [Runbook](../experiments/data_engineering/kafka/README.md#stage-2d-7--historical-movielens-streaming-benchmark)
