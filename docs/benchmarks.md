@@ -431,3 +431,74 @@ The abrupt-exit scenarios each persisted five records before the child exited. T
 Peak sampled combined process-group RSS was 569.7 MiB with the broker heap fixed at 512 MiB. Peak cgroup memory was 2,777.9 MiB, including other workloads and cache. Broker data plus metadata allocation grew by 6.43 MiB, and total scratch allocation was 18.98 MiB. The sampler can miss short-lived peaks. This was a prefix sample, single node and single sink writer. The 100,836-record dataset was scanned for validation only.
 
 Stage 2D-8 recalculated the policy medians from the preserved per-run records. Batch 10 increased median durable throughput 22.0% and reduced median consumer time by 1.260 s (18.1%) relative to batch 1. Batch 100 reduced synchronous commit time further, with nearly the same median consumer time as batch 10. [Evidence index](benchmark_results/stage2d_evidence.md)
+
+## Stage 2E-2 PySpark installation and live smoke
+
+The Codespace had two logical CPUs, 7,942 MiB total RAM, 5,307 MiB available RAM, 13,389 MiB free in the workspace, and 40,372 MiB free in scratch. Python 3.12.3 and OpenJDK 25.0.5.0.2 were present. Both MovieLens hashes matched the Linux baseline. These filesystem figures do not establish billing allowance. Five offline tests passed, with one optional live test skipped during preflight. All six tests passed after installation using the live opt-in. [Runbook](../experiments/data_engineering/pyspark/README.md)
+
+| Measurement | Observed |
+|---|---:|
+| PySpark source and Py4J wheel download | 455,910,862 and 203,008 bytes |
+| Local wheel build | Approximately 30.35 s by file timestamps |
+| Installation into workspace venv | 11.394 s |
+| pip dependency check | 0.890 s |
+| Sampled build scratch | Approximately 2.01 GiB observed |
+| Sampled installation phase scratch plus venv | 2,113,904,640 bytes, about 1.97 GiB |
+| Retained venv | 515,391,488 bytes, about 492 MiB or 0.515 GB-month |
+| SparkSession startup / workload / stop | 10.638 / 10.901 / 0.984 s |
+| Launcher wall time | 23.880 s |
+| Effective maximum JVM heap | 805,306,368 bytes, 768 MiB |
+| Idle JVM / combined process-group peak RSS | 312.2 / 500.2 MiB |
+| Peak sampled Python worker and daemon RSS | 48.2 MiB |
+| Peak sampled cgroup memory | 4.52 GiB |
+| Runtime scratch allocation before evidence write | 28 KiB |
+| Available disk after install artifact cleanup | 12,890 MiB workspace, 40,197 MiB scratch |
+
+Build time uses the elapsed filesystem timestamps from venv creation to the completed wheel because the initial sampler exited during pip cleanup when files disappeared during `du`. The completed, hash-checked local wheel was reused for installation. The build allocation is an observed sample, not an exact peak. The separately sampled installation phase includes residual build scratch and the newly populated venv. Download duration was not separately recorded. RSS sums cover the launcher's owned child process group and can double-count shared pages or miss short peaks. The worker figure includes the Python daemon and its workers. Cgroup memory includes other Codespaces processes and filesystem cache. This was one successful three-record local smoke, with no MovieLens processing or production throughput measurement.
+
+## Stage 2E-3 MovieLens DataFrame verification
+
+Independent read-only CSV preflight found 9,742 movies, 100,836 ratings, 610 users, 9,724 rated movies and 18 unrated movies. Ratings sum to 353,083 with mean 3.501556983616962, minimum 0.5 and maximum 5. There were 48,580 ratings of at least four stars and no duplicate rating keys or missing movie references. Spark matched these counts and aggregates exactly, apart from the mean comparison which allowed floating-point rounding. It also matched the independently computed rating categories, top-ten grouped counts and bounded UTC preview.
+
+| Measurement | Observed |
+|---|---:|
+| SparkSession startup | 11.612 s |
+| Independent CSV validation | 0.736 s |
+| DataFrame setup and logical plan inspection | 0.507 s |
+| Movie validation / rating validation / reference check actions | 2.125 / 4.183 / 1.672 s |
+| High-rating count / repeated count | 0.722 / 0.402 s |
+| Per-user / per-movie grouped previews | 0.973 / 0.658 s |
+| Movie and rating display / distinct ID / UTC previews | 0.816 / 1.085 / 0.952 s |
+| Rating categories / synthetic quality actions | 0.841 / 2.936 s |
+| Total MovieLens exercise | 19.149 s |
+| SparkSession stop / launcher elapsed | 0.608 / 45.308 s |
+| Idle JVM peak sampled RSS | 303.7 MiB |
+| Combined JVM and Python peak sampled RSS | 694.7 MiB |
+| Runtime scratch allocation before evidence write | 48 KiB |
+
+The launcher elapsed time includes startup, the original synthetic smoke, the MovieLens exercise and process/listener teardown. Setup time includes schema access and plan generation. Action timings include source loading and parsing as Spark executes the queries. The process-group sampler can miss brief peaks and double-count shared pages. Sampled cgroup memory peaked at 3.29 GiB, including other Codespaces processes and cache. The two count timings are individual observations without caching controls. No full MovieLens table was collected into Python. The source files were unchanged.
+
+## Stage 2E-4 MovieLens analytical verification
+
+Independent CSV reference: 100,836 rating-level inner rows, 9,724 rated movies, 18 unrated movies, 100,854 raw left rows, 22,084 movie/genre relationships, and 274,480 genre-expanded rating rows. Ratings at least four stars account for 48,580 of 100,836 records (48.177%). Stage 2A's documented movie ranking and Action genre leader agree with the reference under the same minimum rating count of 50 and tie-breaking. Its runbook has a distinct-rated-movie typo of 97,424 alongside 9,742 available and 18 unrated movies. The CSV reference verifies 9,724 rated movies. Stage 2B recorded the same 22,084 and 274,480 bridge and fan-out counts. These are historical DuckDB comparisons. No existing runnable DuckDB environment was found, and none was restored. The live Spark DataFrame and SQL runs matched the independent Python results for all fourteen workloads. [Stage 2A results](../experiments/data_engineering/parquet_duckdb/README.md) · [Stage 2B genre semantics](../experiments/data_engineering/dbt/README.md#genre-bridge-semantics-and-fanout)
+
+| Query | Result rows | DataFrame seconds | SQL seconds |
+|---|---:|---:|---:|
+| Dataset overview | 1 | 1.860 | 1.103 |
+| Rating distribution | 10 | 0.698 | 0.461 |
+| Most-rated movies | 10 | 1.373 | 0.668 |
+| Highest-rated movies (50+ ratings) | 10 | 0.803 | 1.569 |
+| Unrated movies | 18 | 0.689 | 1.052 |
+| Most-active users | 10 | 0.662 | 0.423 |
+| Average rating by user | 610 | 0.637 | 0.527 |
+| Positive-rating count and percentage | 1 | 0.497 | 0.871 |
+| Ratings by UTC year | 23 | 1.562 | 0.740 |
+| Ratings by UTC month | 267 | 0.905 | 0.500 |
+| Movies by genre | 20 | 3.553 | 0.965 |
+| Rating counts and means by genre | 20 | 1.925 | 1.572 |
+| Top movies per genre | 56 | 1.750 | 1.991 |
+| Movie popularity summary | 1 | 0.921 | 0.767 |
+
+SparkSession startup took 12.467 s. Independent CSV reconciliation setup took 2.412 s, typed DataFrame and view setup took 2.851 s, Spark row validation took 2.435 s, and the six cardinality checks took 7.283 s. The analytical workload took 52.506 s including the reference and synthetic checks. Session stop took 0.993 s and total launcher time was 79.308 s including the original synthetic smoke. The driver heap was 768 MiB. Peak sampled combined RSS was 1,185.7 MiB, including JVM and Python processes. The cgroup sample peaked at 3.67 GiB and includes other Codespaces activity and cache. Runtime scratch allocation was 36 KiB before writing evidence. All sampled listeners were loopback-only and closed without forced cleanup.
+
+Each API ran once in one shared local session, with bounded result collection. Timings include Spark actions and may include reads, scheduling, and warm-up effects. RSS sampling can double-count shared pages or miss short peaks. These are initial observations. The historical DuckDB records used different runs and conditions, so the timings do not establish an engine or API speed comparison.

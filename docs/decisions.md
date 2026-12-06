@@ -193,3 +193,21 @@ The live run held the SQLite transaction policy constant. A batch size of 10 red
 ## Stage 2D-8 provisional Kafka commit policy
 
 Use 10 records as the provisional starting point for future comparable lab runs. From the unrounded Stage 2D-7 medians, batch 10 improved durable throughput by **22.0%** and reduced consumer elapsed time by **18.1%** (1.260 s) relative to batch 1. Batch 100 improved throughput by **21.8%** and reduced elapsed time by **18.0%** (1.249 s) relative to batch 1. Batch 10 was only about **0.2%** faster in throughput than batch 100. Batch 100 can replay more durably handled work after interruption. These observations come from two repetitions per policy, a single broker and writer, and one SQLite transaction per record. The benchmark matrix and existing defaults are preserved. [Per-run evidence](benchmark_results/stage2d7_runtime.json)
+
+## Stage 2E-2 base PySpark smoke design
+
+Use a separately pinned Python 3.12 environment for PySpark 4.3.0 and Py4J 0.10.9.9. Reuse OpenJDK 25 and the jars bundled with PySpark. The smoke launches a 768 MiB JVM on two local threads and verifies loopback listener addresses, DataFrame and SQL results, and the actual Python worker executable. A workspace venv saves reinstalls but retains storage against the Codespaces allowance. Keep downloads and build artifacts in disposable scratch. [Runbook](../experiments/data_engineering/pyspark/README.md)
+
+The approved workspace venv retained 515,391,488 bytes, about 0.515 GB-month for one full month. Keep the venv and recorded source hashes. The verified source archive, generated wheel and temporary build cache were removed after installation. No cache directory was added to the workspace. [Measured install and smoke](benchmarks.md#stage-2e-2-pyspark-installation-and-live-smoke)
+
+## Stage 2E-3 explicit MovieLens schemas and bounded actions
+
+Use Spark's typed fail-fast CSV reader and an independent strict Python CSV scan for shape, validity and reconciliation. The exercise reads the original files without repairing or writing them. It shows only ten ordered records or grouped counts at a time. Built-in expressions implement rating labels and UTC conversion. Reuse the Stage 2E-2 launcher, heap and parallelism, and reserve analytical joins and query tuning for later phases.
+
+The Stage 2E-3 exercise reconciled the live Spark results. Keep the original Stage 2E-2 Spark settings and allow a bounded five-second listener teardown interval after child exit. The launcher still fails if any sampled lab port stays listening. The first live attempt demonstrated why a single immediate listener snapshot can fail despite subsequent closure. [Measured execution](benchmarks.md#stage-2e-3-movielens-dataframe-verification)
+
+## Stage 2E-4 paired analytics and join grain
+
+Use temporary views, built-in DataFrame expressions and a separate standard-library reference. Compare bounded ordered results at the same grain and retain zero counts with null means for unrated movies. Use Stage 2B-style trimmed, deduplicated genre tokens and the unclassified sentinel; keep genre counts separate from unique rating counts. Apply the Stage 2A minimum of 50 ratings and deterministic sort order to the ranked comparisons. Reuse the existing local Spark resources with a 180-second analytical deadline. Keep timing comparisons descriptive and DuckDB evidence historical when the isolated environment is absent.
+
+The live three-way reconciliation passed for all fourteen queries. Retain the Stage 2A and 2B comparisons as historical semantic evidence. The analytical results matched the recorded movie ranking leaders and the genre bridge and fan-out totals. No DuckDB environment was installed or reused. [Timings and provenance](benchmarks.md#stage-2e-4-movielens-analytical-verification)
