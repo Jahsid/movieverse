@@ -408,4 +408,26 @@ Stabilization includes polling and the lab's stability check. Restart timings in
 
 ## Stage 2D-7 historical MovieLens streaming
 
-The Python source scan and independent aggregate reconciled the raw snapshot. See the [source counts, expected workload sums, and fingerprints](benchmark_results/stage2d7_source.md). The 46 focused tests passed. Live throughput, lag, crash replay windows and broker resource measurements await the bounded broker runs.
+The Python source scan and independent aggregate reconciled the raw snapshot. See the [source counts, expected workload sums, and fingerprints](benchmark_results/stage2d7_source.md). The live Kafka 4.4.0 run used OpenJDK 25, confluent-kafka 2.16.2 and librdkafka 2.16.0. All 47 focused tests passed. [Sanitized per-run metrics and offset evidence](benchmark_results/stage2d7_runtime.json)
+
+| Commit batch | Repetitions | Commits per primary run | Median consumer seconds (min–max) | Median durable records/s (min–max) | Median total SQLite seconds | Median total commit seconds |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 1,000 | 6.946 (6.688–7.203) | 144.2 (138.8–149.5) | 1.573 | 0.964 |
+| 10 | 2 | 100 | 5.686 (5.684–5.687) | 175.9 (175.8–175.9) | 1.374 | 0.077 |
+| 100 | 2 | 10 | 5.697 (5.693–5.700) | 175.5 (175.4–175.6) | 1.364 | 0.012 |
+
+The primary consumer rate uses durably handled records divided by consumer elapsed time, including group setup and polling. SQLite persistence time totals validation and one transaction per record. Commit time totals successful synchronous offset calls. The two batched policies had nearly identical median consumer times in these two repetitions. Acknowledgement rates use acknowledged records divided by producer wall time. Because publish and consume run sequentially, those rates do not represent sustained pipeline throughput.
+
+| Workload | Ratings sum | Producer seconds | Consumer seconds | Fresh replay seconds | Final offsets by partition | SQLite size |
+|---:|---:|---:|---:|---:|---|---:|
+| 100 | 434 | 0.061 | 5.507 | 4.691 | 35, 35, 30 | 104 KiB |
+| 1,000, all six runs | 3,669 | 0.015–0.023 | 5.684–7.203 | 4.677–5.200 | 310, 335, 355 | 720 KiB |
+| 10,000 | 35,312 | 0.181 | 18.247 | 5.704 | 3,257, 3,264, 3,479 | 6.99 MiB |
+
+The 10,000-record producer received about 55,136 acknowledgements/s during its 0.181 s publish phase. The consumer durably handled about 548 records/s. Source generation, publish and primary processing took 19.053 s combined. The full source scan took 0.692 s, verified broker readiness took 10.857 s, and the complete launcher took 203.951 s including setup, all repetitions, replay, recovery and shutdown.
+
+The abrupt-exit scenarios each persisted five records before the child exited. The per-record policy left next offset 4, replayed one durable record on recovery and completed after 6.480 s from restart. The batch-of-ten policy had no committed offset, replayed five durable records and completed after 6.477 s from restart. Both reached next offset 10 with ten accepted rows.
+
+Peak sampled combined process-group RSS was 569.7 MiB with the broker heap fixed at 512 MiB. Peak cgroup memory was 2,777.9 MiB, including other workloads and cache. Broker data plus metadata allocation grew by 6.43 MiB, and total scratch allocation was 18.98 MiB. The sampler can miss short-lived peaks. This was a prefix sample, single node and single sink writer. The 100,836-record dataset was scanned for validation only.
+
+Stage 2D-8 recalculated the policy medians from the preserved per-run records. Batch 10 increased median durable throughput 22.0% and reduced median consumer time by 1.260 s (18.1%) relative to batch 1. Batch 100 reduced synchronous commit time further, with nearly the same median consumer time as batch 10. [Evidence index](benchmark_results/stage2d_evidence.md)

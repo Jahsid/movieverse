@@ -1,4 +1,4 @@
-# Apache Kafka Stage 2D-2 broker lab
+# Apache Kafka Stage 2D lab
 
 This isolated learning experiment uses one Kafka broker and controller to publish and consume a few synthetic rating messages. The batch MovieVerse application, its databases, and the Airflow workflows are outside the broker lab.
 
@@ -193,7 +193,7 @@ Use the existing verified distribution path or obtain separate approval to resto
 - Remove `schema_version` from a copied event and verify that application-side validation fails before a producer is invoked.
 - Calculate the nominal byte retention budget for the three-partition topic. Explain why segment boundaries and other broker files make it unsuitable as a strict whole-directory cap.
 
-**Runtime status, 2026-12-06.** The verified Stage 2D-2 scratch distribution at `/tmp/movieverse-kafka-4TVCU8` was unavailable on resumption. The reuse-only attempt stopped before startup. Stage 2D-3 partition assignments and resource measurements remain pending a verified Kafka 4.4.0 distribution.
+**Initial 2D-3 attempt.** The 2D-2 distribution had expired from scratch, so the reuse-only attempt stopped before startup. The subsequent verified restoration and live measurements are recorded below.
 
 ### Persistent cache assessment
 
@@ -435,3 +435,19 @@ The runner uses fresh private scratch directories per sink and the existing laun
 1. Compare prefix workloads with a fixed-seed sample. Measure how key distribution changes partition sizes and describe the differences before comparing throughput.
 2. Predict the committed position and replay count when a consumer exits after writing its fifth record with batch sizes 1 and 10. Verify each prediction from the reports.
 3. Propose a separate database transaction batching experiment. Specify when records become durable and how a crash changes the expected replay.
+
+### Verified Stage 2D-7 results
+
+All bounded workloads passed with the pinned Kafka, Java and Python client environments. The first broker run encountered a coordinator initialization race before consumption. Its launcher stopped the broker. The successful rerun used fresh topics and sinks after adding a bounded retry for the initial read-only offset lookup. The lookup retry does not retry commits.
+
+All 100, 1,000 and 10,000 records in each workload were acknowledged, consumed and durably accepted. Broker keys, values and source coordinates matched the published fixture. The independent read-only SQLite checks passed, and replay preserved its bytes and accepted logical fingerprint. There were zero logical duplicate, rejection or conflict outcomes in the valid MovieLens fixtures. Primary and replay groups reached zero lag.
+
+The dedicated crash child used `os._exit(76)` after the fifth SQLite commit. The per-record policy recovered from next offset 4 and replayed one durable record. The batch-of-ten policy recovered with no committed offset and replayed five durable records. Both ended at next offset 10 with ten unique accepted ratings.
+
+See [timings and resource measurements](../../../docs/benchmarks.md#stage-2d-7-historical-movielens-streaming) and [per-run evidence](../../../docs/benchmark_results/stage2d7_runtime.json). The two loopback listeners closed after verification. The full MovieLens dataset was scanned for validation only.
+
+### Stage 2D closeout and restoration
+
+Start with the [checksum and extraction procedure](#reproduce-the-smoke-test) and the pinned Python client setup above. The benchmark was verified on OpenJDK 25.0.5.0.2. Reuse an available verified bundle and ignored venv. When scratch has expired, restore the same archive and sidecar only after confirming the included allowance, verify before extraction, and provision a fresh owned runtime root. For the client environment without ensurepip, create the Python 3.12 venv with `--without-pip` and use the existing pip to target its interpreter. Do not reuse a broker data or metadata directory for formatting. The launcher owns the child process groups, checks listener ownership, and verifies shutdown. The archive-only cache assessment above remains available for separate approval.
+
+[Learning checkpoint](../../../docs/learning/stage2d_checkpoint.md) · [Benchmark evidence index](../../../docs/benchmark_results/stage2d_evidence.md)

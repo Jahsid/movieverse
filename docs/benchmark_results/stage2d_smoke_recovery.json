@@ -1,0 +1,228 @@
+{
+  "2D-3": {
+    "after_shutdown_storage_bytes": {
+      "broker-data": 122880,
+      "metadata": 57344
+    },
+    "command_seconds": {
+      "broker-api": 2.4,
+      "cluster-id": 2.701,
+      "controller": 2.861,
+      "format": 2.548,
+      "movieverse.ratings.partitioned.v1-create": 2.868,
+      "movieverse.ratings.partitioned.v1-describe": 3.225,
+      "movieverse.ratings.partitioned.v1-empty-offsets": 2.839,
+      "movieverse.ratings.partitioned.v1-end-offsets": 2.69,
+      "movieverse.ratings.partitioned.v1-partition-0": 3.68,
+      "movieverse.ratings.partitioned.v1-partition-1": 3.703,
+      "movieverse.ratings.partitioned.v1-partition-2": 4.354,
+      "movieverse.ratings.partitioned.v1-produce": 14.661,
+      "movieverse.ratings.single.v1-create": 2.853,
+      "movieverse.ratings.single.v1-describe": 2.905,
+      "movieverse.ratings.single.v1-empty-offsets": 2.681,
+      "movieverse.ratings.single.v1-end-offsets": 2.729,
+      "movieverse.ratings.single.v1-partition-0": 3.137,
+      "movieverse.ratings.single.v1-produce": 14.944,
+      "version": 2.671
+    },
+    "configured_heap_mib": 512,
+    "events_per_topic": 12,
+    "kafka_version": "4.4.0",
+    "payload_bytes_per_topic": 2254,
+    "peak_cgroup_bytes": 3882835968,
+    "peak_combined_rss_bytes": 515715072,
+    "scratch_bytes": 659456,
+    "topics": {
+      "movieverse.ratings.partitioned.v1": {
+        "end_offsets": {
+          "0": 8,
+          "1": 3,
+          "2": 1
+        }
+      },
+      "movieverse.ratings.single.v1": {
+        "end_offsets": {
+          "0": 12
+        }
+      }
+    },
+    "verified_readiness_seconds": 10.325
+  },
+  "2D-4": {
+    "acknowledged": 12,
+    "client_version": "2.16.2",
+    "configured_heap_mib": 512,
+    "consumed": 12,
+    "consumer_seconds": 4.221,
+    "end_offsets": {
+      "movieverse.ratings.invalid.v1": {
+        "0": 2
+      },
+      "movieverse.ratings.python.v1": {
+        "0": 8,
+        "1": 3,
+        "2": 1
+      }
+    },
+    "kafka_version": "4.4.0",
+    "native_library_version": "2.16.0",
+    "peak_cgroup_bytes": 2886557696,
+    "peak_combined_rss_bytes": 506363904,
+    "poll_timeout_seconds": 0.5,
+    "producer_seconds": 0.07,
+    "scratch_bytes": 1540096,
+    "verified_readiness_seconds": 12.398
+  },
+  "2D-5": {
+    "configured_heap_mib": 512,
+    "group_protocol": {
+      "assignor": "range",
+      "members": 4,
+      "protocol": "classic",
+      "state": "Stable"
+    },
+    "kafka_version": "4.4.0",
+    "peak_cgroup_bytes": 2560057344,
+    "peak_combined_rss_bytes": 521850880,
+    "published_count": 12,
+    "scaling": [
+      {
+        "assignment": {
+          "scale-1": [
+            0,
+            1,
+            2
+          ]
+        },
+        "member_count": 1,
+        "stabilization_seconds": 5.492
+      },
+      {
+        "assignment": {
+          "scale-1": [
+            0,
+            1
+          ],
+          "scale-2": [
+            2
+          ]
+        },
+        "member_count": 2,
+        "stabilization_seconds": 1.109
+      },
+      {
+        "assignment": {
+          "scale-1": [
+            0
+          ],
+          "scale-2": [
+            1
+          ],
+          "scale-3": [
+            2
+          ]
+        },
+        "member_count": 3,
+        "stabilization_seconds": 1.215
+      },
+      {
+        "assignment": {
+          "scale-1": [
+            0
+          ],
+          "scale-2": [
+            1
+          ],
+          "scale-3": [
+            2
+          ],
+          "scale-4": []
+        },
+        "member_count": 4,
+        "stabilization_seconds": 1.209
+      }
+    ],
+    "scratch_bytes": 1638400,
+    "verified_readiness_seconds": 12.249,
+    "watermarks": {
+      "0": 8,
+      "1": 3,
+      "2": 1
+    }
+  },
+  "2D-6": {
+    "acknowledged": 14,
+    "attempt_count": 32,
+    "configured_heap_mib": 512,
+    "database_bytes": 36864,
+    "kafka_version": "4.4.0",
+    "outcomes": {
+      "accepted": 3,
+      "conflict": 1,
+      "duplicate": 2,
+      "rejected": 8
+    },
+    "peak_cgroup_bytes": 2862231552,
+    "peak_combined_rss_bytes": 490713088,
+    "positions": {
+      "accepted_before_commit": [
+        0,
+        14,
+        1
+      ],
+      "after_crash": [
+        0,
+        14,
+        3
+      ],
+      "before_crash": [
+        0,
+        14,
+        3
+      ],
+      "complete": [
+        0,
+        14,
+        14
+      ],
+      "historical_complete": [
+        0,
+        14,
+        14
+      ],
+      "rejected_before_commit": [
+        0,
+        14,
+        2
+      ],
+      "rollback": [
+        0,
+        14,
+        null
+      ],
+      "rollback_recovered": [
+        0,
+        14,
+        1
+      ]
+    },
+    "processing_seconds": 27.390301146999263,
+    "publish_seconds": 0.05142566599897691,
+    "rating_sum": 12.0,
+    "recovery_seconds": 6.0026841620001505,
+    "rejection_categories": {
+      "conflicting_event_id": 1,
+      "invalid_fields": 1,
+      "invalid_identifier": 2,
+      "invalid_json": 1,
+      "invalid_rating": 1,
+      "invalid_timestamp": 1,
+      "key_mismatch": 1,
+      "unsupported_version": 1
+    },
+    "replay_seconds": 3.699382788001458,
+    "replayed_attempts": 17,
+    "scratch_bytes": 1503232,
+    "verified_readiness_seconds": 11.56
+  }
+}
