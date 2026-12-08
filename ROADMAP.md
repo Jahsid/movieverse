@@ -60,7 +60,7 @@ This is the approved **sequence and learning scope**, not a claim that future fe
 
 ## Stage 2 — Advanced Data Engineering learning lab
 
-**Progress:** Stage 2A and Stage 2B are complete as isolated learning experiments. Stage 2B-7 rebuilt the canonical dbt project from raw CSVs in a separate disposable database and copied project, verified all ten model schemas/values/view definitions and 80 tests against the current canonical file, and confirmed its recorded SHA-256 remained unchanged during that verification. An earlier attempt had changed the canonical file bytes without a prior hash; its exact target/cause and historical bytes remain unknown. Stage 2C completed the isolated Airflow orchestration, scheduling, and monitoring labs. Stage 2D completed the isolated Kafka lab. Stage 2E completed the isolated PySpark lab. Stage 2F has a read-only closeout proposal and awaits approval. No incremental behavior is promoted into the application. See the [Stage 2B learning checkpoint](docs/learning/stage2b_checkpoint.md), [dbt experiment notes](experiments/data_engineering/dbt/README.md), and [Stage 2 assessment](docs/stage2_advanced_data_engineering.md).
+**Progress:** Stage 2A and Stage 2B are complete as isolated learning experiments. Stage 2B-7 rebuilt the canonical dbt project from raw CSVs in a separate disposable database and copied project, verified all ten model schemas/values/view definitions and 80 tests against the current canonical file, and confirmed its recorded SHA-256 remained unchanged during that verification. An earlier attempt had changed the canonical file bytes without a prior hash; its exact target/cause and historical bytes remain unknown. Stage 2C completed the isolated Airflow orchestration, scheduling, and monitoring labs. Stage 2D completed the isolated Kafka lab. Stage 2E completed the isolated PySpark lab. Stage 2F completed the architecture, acceptance evidence and reproducibility review. Stage 2 is complete as an isolated learning stage. No incremental behavior is promoted into the application. See the [Stage 2B learning checkpoint](docs/learning/stage2b_checkpoint.md), [dbt experiment notes](experiments/data_engineering/dbt/README.md), and [Stage 2 assessment](docs/stage2_advanced_data_engineering.md).
 
 - **Objective:** Demonstrate orchestration, streaming, distributed processing, transformations, and columnar storage without burdening the core app.
 - **Learn:** Airflow DAGs, Kafka events/consumer offsets, PySpark partitions, dbt models/tests, and Parquet layout. Compare each with the simple batch pipeline.
@@ -68,12 +68,14 @@ This is the approved **sequence and learning scope**, not a claim that future fe
 - **Tools/frameworks:** Apache Airflow, Kafka, PySpark, dbt, Parquet, optional DuckDB. **Free alternatives:** Windows Task Scheduler/cron concept, Python queue or file log, pandas, SQL views, CSV. Use Colab or limited containers only if local RAM permits.
 - **Dependencies:** Stage 1 contracts and stable sample data. **Expected file changes:** `experiments/data_engineering/` or `notebooks/`, optional `data/processed/` outputs ignored by Git, lab-specific dependency file, tests and docs; no serving path changes by default.
 - **Acceptance criteria:** Each approved lab is independently runnable, has a bounded dataset and cleanup instructions, compares behavior/resources with the simple pipeline, and does not require any of these tools for API startup. Approve each phase before implementation.
-- **Testing:** DAG parse/one-run test, event replay/idempotency test, pandas–Spark result comparison, dbt tests, Parquet read/write schema round trip.
+- **Testing:** DAG parse/one-run test, event replay/idempotency test, Spark result reconciliation against an independent CSV reference, dbt tests, Parquet read/write schema round trip.
 - **Performance metrics:** Setup time, throughput, end-to-end lag, data size, peak RAM, and Parquet size/query time versus CSV. Record hardware and sample size.
 - **Roles:** Data Engineer, Platform Engineer.
 - **Resume target, unverified:** “Reduced X sample-pipeline runtime or storage by Y% using Parquet/dbt/PySpark while validating Z events through an Airflow/Kafka learning workflow.” Claim only components actually measured.
 
 ## Stage 3 — ML Engineering and MLOps
+
+**Status:** Read-only preparation completed. Implementation awaits approval. The Linux core regression is a prerequisite to changing startup, inference or serving, and isolated offline experiments may be approved independently. [Proposed phases and gates](docs/stage3_ml_engineering_plan.md)
 
 - **Objective:** Make model training, evaluation, selection, and serving reproducible.
 - **Learn:** Data splits, leakage, baselines, experiment tracking, artifact compatibility, and rollback.

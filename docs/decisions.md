@@ -235,3 +235,7 @@ The live audit resumed the compatible checkpoint with the same query identity, r
 ## Stage 2E-8 retain PySpark as an isolated lab
 
 Keep the pinned workspace venv and check included allowance before restoration or live execution. Preserve only sanitized results in Git. Retain the local execution, format and checkpoint findings at their measured scope. Graceful file-query restart does not establish abrupt-crash recovery or permanent idempotency. Kafka–Spark integration remains deferred. The next Stage 2F review can assess whether any lab addresses a concrete application requirement. [PySpark checkpoint](learning/stage2e_checkpoint.md)
+
+## Stage 2F retain the modular monolith and keep learning tools isolated
+
+Retain PostgreSQL, SQLAlchemy, Alembic and the guarded Python ETL for their current serving, schema or ingestion responsibilities. Retain Parquet, DuckDB, dbt, Airflow, Kafka, PySpark and Structured Streaming as verified labs. Defer Kafka–Spark and production topology until a demonstrated need and separate approval. The isolated learning acceptance is complete. Establish a Linux regression baseline before changing inference, startup or serving. Isolated offline Stage 3 experiments may be proposed separately without application changes. [Disposition and current-state diagram](architecture/STAGE2_BOUNDARIES.md) · [Regression gate and deferred work](stage2_reproducibility.md)

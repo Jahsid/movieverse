@@ -1,6 +1,6 @@
 # Stage 2 assessment: Advanced Data Engineering learning lab
 
-**Status:** Stage 2A and Stage 2B are complete in isolated labs. Stage 2B-7 passed a copied-project/dbt rebuild and read-only canonical comparison; a prior byte-level rewrite remains documented with unknown original hash and exact cause. Stages 2C Airflow and 2D Kafka are complete as isolated experiments. Stage 2E-1 is assessed below. Stage 2E-2 verified isolated PySpark 4.3.0 installation and a synthetic SparkSession smoke on the existing JDK. Stage 2E completed its isolated PySpark experiments and final audit. Stage 2F awaits approval. See the [dbt experiment notes](../experiments/data_engineering/dbt/README.md) and [Stage 2B checkpoint](learning/stage2b_checkpoint.md). No experiment has been promoted; keep the serving application a modular monolith.
+**Status:** Stage 2A and Stage 2B are complete in isolated labs. Stage 2B-7 passed a copied-project/dbt rebuild and read-only canonical comparison; a prior byte-level rewrite remains documented with unknown original hash and exact cause. Stages 2C Airflow and 2D Kafka are complete as isolated experiments. Stage 2E-1 is assessed below. Stage 2E-2 verified isolated PySpark 4.3.0 installation and a synthetic SparkSession smoke on the existing JDK. Stage 2E completed its isolated PySpark experiments and final audit. Stage 2F completed the consolidated evidence and architecture review. See the [dbt experiment notes](../experiments/data_engineering/dbt/README.md) and [Stage 2B checkpoint](learning/stage2b_checkpoint.md). No experiment has been promoted; keep the serving application a modular monolith.
 
 ## Design rule
 
@@ -139,9 +139,9 @@ Structured Streaming runs incremental DataFrame queries with source offsets and 
 
 Use investigation thresholds of **2 GiB sampled Spark process-tree RSS** and **3 GiB combined with Kafka** during any later integration, with **2 GiB scratch** for installation and the bounded runtime combined. Inspect actual package and extracted disk usage first. Record cgroup scope and abort if memory or disk approaches the threshold or repeated instability occurs. Roll back by stopping the active query and SparkSession, reaping only owned JVM/Python processes, verifying loopback listeners closed, and removing only reviewed disposable paths after preserving sanitized evidence. Source CSVs, canonical databases, system Java and serving dependencies stay outside the experiment. The Stage 2E-2 smoke passed on the documented OpenJDK 25.0.5.0.2 and Python 3.12.3. The actual fixture configuration used four shuffle partitions to verify the approved smoke settings. Later phases require separate approval. [Runbook](../experiments/data_engineering/pyspark/README.md)
 
-## Proposed Stage 2F closeout — read-only plan
+## Stage 2F planning record — prior proposal
 
-Stage 2E is complete. Stage 2F remains pending approval and is a cross-lab review. Stage 3 remains pending. [Stage 2E evidence index](benchmark_results/stage2e_evidence.md)
+This was the Stage 2E closeout proposal for a cross-lab review. Stage 2F outcomes are recorded below. Stage 3 implementation remains pending. [Stage 2E evidence index](benchmark_results/stage2e_evidence.md)
 
 | Stage | Acceptance evidence to review | Proposed disposition |
 |---|---|---|
@@ -156,3 +156,7 @@ Stage 2E is complete. Stage 2F remains pending approval and is a cross-lab revie
 3. Review storage, timings and reliability within their stated scopes. Keep local fixture timing separate from distributed operation, and Windows DuckDB measurements separate from the Spark format comparison. Document cases where plan evidence or scratch files did not survive.
 4. Review the Kafka–Spark deferral and other integration gaps. Promotion would require a concrete product use case and measured correctness, resource, failure and maintenance evidence. No tool is proposed for automatic promotion.
 5. Complete the independent exercises and use each checkpoint to prepare interview explanations. For Stage 3, propose a separate baseline for offline evaluation, dataset splits, model artifacts and reproducible training and evaluation. Preserve serving behavior until a Stage 3 implementation is approved.
+
+## Stage 2F closeout outcome
+
+Stages 2A–2E meet their learning-lab acceptance criteria. Stage 2F reconciled the retained evidence, confirmed that the core does not depend on these labs, and retained each verified experiment in isolation. No production promotion or integration was selected. The Linux regression gate and deferred work stay explicit before serving integration. [Acceptance and measurements](benchmark_results/stage2_evidence.md) · [Architecture disposition](architecture/STAGE2_BOUNDARIES.md) · [Environment and gates](stage2_reproducibility.md) · [Stage 3 proposal](stage3_ml_engineering_plan.md)

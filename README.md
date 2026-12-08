@@ -90,7 +90,8 @@ The recorded local matrix covered 2,439/5,000, 5,611/25,000, and 9,742/100,836 m
 - [Stage 1 learning checkpoint](docs/learning/stage1_checkpoint.md): ETL flow, migration/transaction behavior, debugging exercises, interview prompts and measured resume evidence.
 - [Kafka learning checkpoint](docs/learning/stage2d_checkpoint.md) and [benchmark evidence](docs/benchmark_results/stage2d_evidence.md).
 - [PySpark learning checkpoint](docs/learning/stage2e_checkpoint.md) and [benchmark evidence](docs/benchmark_results/stage2e_evidence.md).
-- [Stage 2 assessment](docs/stage2_advanced_data_engineering.md): completed Parquet/DuckDB, dbt, Airflow, Kafka and PySpark learning labs, plus the proposed Stage 2F closeout.
+- [Advanced Data Engineering checkpoint](docs/learning/stage2_checkpoint.md), [architecture disposition](docs/architecture/STAGE2_BOUNDARIES.md), and [resume evidence](docs/career/stage2_resume_evidence.md).
+- [Stage 2 assessment](docs/stage2_advanced_data_engineering.md): completed Parquet/DuckDB, dbt, Airflow, Kafka and PySpark learning labs, and the completed Stage 2F review. [Stage 3 proposal](docs/stage3_ml_engineering_plan.md).
 - [docs/decisions.md](docs/decisions.md): architectural decisions and open decisions.
 - [docs/progress.md](docs/progress.md): implemented work and stage status.
 - [Stage 2C Airflow checkpoint](docs/learning/stage2c_checkpoint.md) covers orchestration, scheduling, and recovery. The [Airflow runbook](experiments/data_engineering/airflow/README.md) documents the isolated setup and verification.
