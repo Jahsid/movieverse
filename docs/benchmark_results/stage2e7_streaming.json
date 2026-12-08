@@ -1,0 +1,1455 @@
+{
+  "cleanup_signals": [],
+  "configuration": {
+    "spark.default.parallelism": "2",
+    "spark.driver.memory": "768m",
+    "spark.master": "local[2]",
+    "spark.sql.session.timeZone": "UTC",
+    "spark.sql.shuffle.partitions": "4",
+    "spark.ui.enabled": "false"
+  },
+  "driver_max_heap_bytes": 805306368,
+  "java": "25.0.5.0.2+1-LTS",
+  "launcher_seconds": 72.73220150099996,
+  "limits": [
+    "Bounded AvailableNow fixture, graceful restart using the same source, compatible query, checkpoint and sink.",
+    "Progress includes zero-input housekeeping or idle observations when reported; those are separate from input batches.",
+    "Durations and rate metrics are Spark observations, not production throughput. File sizes are logical bytes; scratch is allocated bytes.",
+    "Sampled process-group RSS can miss peaks or double-count shared memory; cgroup scope includes other local activity.",
+    "Kafka-Spark integration deferred. No connector installation or broker runtime."
+  ],
+  "peak_sampled_rss_bytes": {
+    "cgroup": 3720200192,
+    "combined": 889741312,
+    "jvm": 849625088,
+    "python": 41689088,
+    "python_worker_or_daemon": 48386048
+  },
+  "py4j": "0.10.9.9",
+  "pyspark": "4.3.0",
+  "python": "3.12.3",
+  "runtime_scratch_bytes": 3203072,
+  "sampled_loopback_listener_count": 5,
+  "session_shutdown_seconds": 0.44412821400010216,
+  "spark": "4.3.0",
+  "startup_seconds": 11.145706614000119,
+  "streaming": {
+    "active_queries_after": 0,
+    "audit": {
+      "checkpoint_identity_preserved": true,
+      "empty_restart_unchanged": true,
+      "files": [
+        {
+          "batch": "batch-001.jsonl",
+          "rows": 5,
+          "sha256": "f32426cbdf86a30247559b9339a9602d579d252d5316b2af8f5ea72953b31808"
+        },
+        {
+          "batch": "batch-002.jsonl",
+          "rows": 4,
+          "sha256": "f3b283fec0cd24c364e6e03585ae97fe33ef7bbf83f850b78bbea855aeb716f3"
+        },
+        {
+          "batch": "batch-003.jsonl",
+          "rows": 250,
+          "sha256": "d47e576ef47e1e3ad3575bb0016f762e16e1b1128d5d3465dc54061d220793d4"
+        },
+        {
+          "batch": "batch-004.jsonl",
+          "rows": 250,
+          "sha256": "594176d038937f221f9eedb2bc6d445463cd2a4cc0ec0baf8000294cfe54e763"
+        },
+        {
+          "batch": "batch-005.jsonl",
+          "rows": 250,
+          "sha256": "96f083674add202be6a27e5742d8490fbd2fa933d17e8b12d3554fab1a694ee4"
+        },
+        {
+          "batch": "batch-006.jsonl",
+          "rows": 250,
+          "sha256": "0fd0f3e5945643e88445febfed4e70757e9037a0d3fa5f26878fd5b4e4bc11c9"
+        }
+      ],
+      "final": {
+        "accepted_rating_sum": 3686.0,
+        "accepted_records": 1004,
+        "audit_fingerprint": "3d5472d42e494ddabb960ad40f8fd75c1a3de69d35b1afa6fb21fd80952a391a",
+        "history_count": 1000,
+        "history_fingerprint": "b5bcd82a9f1c2914cd743231a6a262ef4744102b90241d7cb3e2a5bab63f5bda",
+        "history_movies": 802,
+        "history_rating_sum": 3669.0,
+        "history_users": 7,
+        "rejected_records": 5,
+        "rejections": {
+          "invalid_rating": 1,
+          "invalid_timestamp": 1,
+          "malformed_json": 1,
+          "missing_field": 1,
+          "unsupported_version": 1
+        },
+        "synthetic_ids": {
+          "audit-a": 2,
+          "audit-b": 1,
+          "audit-out-of-order": 1
+        },
+        "total_records": 1009
+      },
+      "initial": {
+        "accepted_rating_sum": 1954.5,
+        "accepted_records": 504,
+        "audit_fingerprint": "dbe16f6631ea637e1f1aab6c37dd012ececa1f0a119920aafde8db9ca11b6e7d",
+        "history_count": 500,
+        "history_fingerprint": "e2cb2c80eaa630e81b75028344f380eb1524854e9eb98120e6ef46f4359be81a",
+        "history_movies": 444,
+        "history_rating_sum": 1937.5,
+        "history_users": 4,
+        "rejected_records": 5,
+        "rejections": {
+          "invalid_rating": 1,
+          "invalid_timestamp": 1,
+          "malformed_json": 1,
+          "missing_field": 1,
+          "unsupported_version": 1
+        },
+        "synthetic_ids": {
+          "audit-a": 2,
+          "audit-b": 1,
+          "audit-out-of-order": 1
+        },
+        "total_records": 509
+      },
+      "runs": [
+        {
+          "checkpoint_file_bytes": 5525,
+          "initialization_seconds": 0.5162791309999193,
+          "input_rows": 509,
+          "micro_batches_reported": 4,
+          "output_parquet_bytes": 97763,
+          "post_termination_check_seconds": 0.0017059549995792622,
+          "progress": [
+            {
+              "batchDuration": 3743,
+              "batchId": 0,
+              "durationMs": {
+                "addBatch": 2987,
+                "commitOffsets": 80,
+                "getBatch": 76,
+                "latestOffset": 97,
+                "queryPlanning": 381,
+                "triggerExecution": 3738,
+                "walCommit": 82
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 5,
+              "processedRowsPerSecond": 1.3,
+              "stateOperators": []
+            },
+            {
+              "batchDuration": 1151,
+              "batchId": 1,
+              "durationMs": {
+                "addBatch": 632,
+                "commitOffsets": 175,
+                "getBatch": 29,
+                "latestOffset": 74,
+                "queryPlanning": 161,
+                "triggerExecution": 1151,
+                "walCommit": 65
+              },
+              "inputRowsPerSecond": 1.1,
+              "numInputRows": 4,
+              "processedRowsPerSecond": 3.5,
+              "stateOperators": []
+            },
+            {
+              "batchDuration": 836,
+              "batchId": 2,
+              "durationMs": {
+                "addBatch": 508,
+                "commitOffsets": 60,
+                "getBatch": 27,
+                "latestOffset": 76,
+                "queryPlanning": 91,
+                "triggerExecution": 836,
+                "walCommit": 64
+              },
+              "inputRowsPerSecond": 216.5,
+              "numInputRows": 250,
+              "processedRowsPerSecond": 299.0,
+              "stateOperators": []
+            },
+            {
+              "batchDuration": 1016,
+              "batchId": 3,
+              "durationMs": {
+                "addBatch": 634,
+                "commitOffsets": 79,
+                "getBatch": 33,
+                "latestOffset": 51,
+                "queryPlanning": 110,
+                "triggerExecution": 1016,
+                "walCommit": 96
+              },
+              "inputRowsPerSecond": 298.0,
+              "numInputRows": 250,
+              "processedRowsPerSecond": 246.1,
+              "stateOperators": []
+            }
+          ],
+          "seconds": 7.542250010999851,
+          "state_store_file_bytes": 0,
+          "terminated": true
+        },
+        {
+          "checkpoint_file_bytes": 8259,
+          "initialization_seconds": 0.030995896000149514,
+          "input_rows": 500,
+          "micro_batches_reported": 2,
+          "output_parquet_bytes": 177765,
+          "post_termination_check_seconds": 0.00011016300004484947,
+          "progress": [
+            {
+              "batchDuration": 704,
+              "batchId": 4,
+              "durationMs": {
+                "addBatch": 395,
+                "commitOffsets": 105,
+                "getBatch": 9,
+                "latestOffset": 74,
+                "queryPlanning": 70,
+                "triggerExecution": 704,
+                "walCommit": 43
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 250,
+              "processedRowsPerSecond": 355.1,
+              "stateOperators": []
+            },
+            {
+              "batchDuration": 881,
+              "batchId": 5,
+              "durationMs": {
+                "addBatch": 599,
+                "commitOffsets": 55,
+                "getBatch": 10,
+                "latestOffset": 59,
+                "queryPlanning": 66,
+                "triggerExecution": 881,
+                "walCommit": 81
+              },
+              "inputRowsPerSecond": 352.6,
+              "numInputRows": 250,
+              "processedRowsPerSecond": 283.8,
+              "stateOperators": []
+            }
+          ],
+          "seconds": 1.715400857000077,
+          "state_store_file_bytes": 0,
+          "terminated": true
+        },
+        {
+          "checkpoint_file_bytes": 8259,
+          "initialization_seconds": 0.0331658579998475,
+          "input_rows": 0,
+          "micro_batches_reported": 1,
+          "output_parquet_bytes": 177765,
+          "post_termination_check_seconds": 7.589200004076702e-05,
+          "progress": [
+            {
+              "batchDuration": 3,
+              "batchId": 6,
+              "durationMs": {
+                "latestOffset": 0,
+                "triggerExecution": 2
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 0,
+              "processedRowsPerSecond": 0.0,
+              "stateOperators": []
+            }
+          ],
+          "seconds": 0.14519352500019522,
+          "state_store_file_bytes": 0,
+          "terminated": true
+        }
+      ]
+    },
+    "configuration": {
+      "maximum_files_per_trigger": 1,
+      "persistent_sink": "Parquet append",
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "4",
+      "trigger": "AvailableNow",
+      "watermark_delay": "10 minutes"
+    },
+    "dedup": {
+      "emitted_rows": 6,
+      "files": [
+        {
+          "batch": "batch-001.jsonl",
+          "rows": 3,
+          "sha256": "fdb6a3caddd1f3fb40a42b2289c58e7b413bd787f89c3d2f67e96c096598ba14"
+        },
+        {
+          "batch": "batch-002.jsonl",
+          "rows": 2,
+          "sha256": "5b6277e06d509409c143b06607d2f8bfd2d04ba40c0683e6d985c682e125c427"
+        },
+        {
+          "batch": "batch-003.jsonl",
+          "rows": 1,
+          "sha256": "19b2b88ac0b834582124763eb910ae657ac177547ed58c98f1e8cb8a802d630d"
+        },
+        {
+          "batch": "batch-004.jsonl",
+          "rows": 2,
+          "sha256": "77873bf0eaac9d834f3e50ed96b5f11d077686d629741d8f0d8b035e42c1df34"
+        },
+        {
+          "batch": "batch-005.jsonl",
+          "rows": 1,
+          "sha256": "79777abfd16830b12d983670664ec856d07e939cd2f0fe68c4548085dcb107bb"
+        }
+      ],
+      "final_rows": [
+        [
+          "d-a",
+          1,
+          10,
+          4.0
+        ],
+        [
+          "d-advance",
+          1,
+          10,
+          4.5
+        ],
+        [
+          "d-b",
+          1,
+          10,
+          5.0
+        ],
+        [
+          "d-c",
+          1,
+          10,
+          3.5
+        ],
+        [
+          "d-current",
+          1,
+          10,
+          2.0
+        ],
+        [
+          "d-flush",
+          1,
+          10,
+          1.5
+        ]
+      ],
+      "fingerprint": "c38bdcec8dd0815f039abac900746765cc8fb41c758333b8668cdeb0335886c5",
+      "initial_ids": [
+        "d-a",
+        "d-b"
+      ],
+      "runs": [
+        {
+          "checkpoint_file_bytes": 3617,
+          "initialization_seconds": 0.09466946600014126,
+          "input_rows": 3,
+          "micro_batches_reported": 2,
+          "output_parquet_bytes": 11257,
+          "post_termination_check_seconds": 7.083499986038078e-05,
+          "progress": [
+            {
+              "batchDuration": 1756,
+              "batchId": 0,
+              "durationMs": {
+                "addBatch": 1133,
+                "commitOffsets": 114,
+                "getBatch": 16,
+                "latestOffset": 114,
+                "queryPlanning": 256,
+                "triggerExecution": 1756,
+                "walCommit": 112
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:02:40.000Z",
+                "max": "2026-01-01T00:04:00.000Z",
+                "min": "2026-01-01T00:02:00.000Z",
+                "watermark": "1970-01-01T00:00:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 3,
+              "processedRowsPerSecond": 1.7,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 1616,
+                  "numDroppedDuplicateRows": 1,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 2,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            },
+            {
+              "batchDuration": 604,
+              "batchId": 1,
+              "durationMs": {
+                "addBatch": 476,
+                "commitOffsets": 54,
+                "getBatch": 0,
+                "latestOffset": 0,
+                "queryPlanning": 14,
+                "triggerExecution": 604,
+                "walCommit": 54
+              },
+              "eventTime": {
+                "watermark": "2025-12-31T23:54:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 0,
+              "processedRowsPerSecond": 0.0,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2512,
+                  "numDroppedDuplicateRows": 0,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 0,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            }
+          ],
+          "seconds": 2.491176247000112,
+          "state_store_file_bytes": 926,
+          "terminated": true
+        },
+        {
+          "checkpoint_file_bytes": 11890,
+          "initialization_seconds": 0.017531216999941535,
+          "input_rows": 6,
+          "micro_batches_reported": 5,
+          "output_parquet_bytes": 33884,
+          "post_termination_check_seconds": 7.505099983973196e-05,
+          "progress": [
+            {
+              "batchDuration": 976,
+              "batchId": 2,
+              "durationMs": {
+                "addBatch": 645,
+                "commitOffsets": 89,
+                "getBatch": 8,
+                "latestOffset": 59,
+                "queryPlanning": 98,
+                "triggerExecution": 975,
+                "walCommit": 71
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:04:00.000Z",
+                "max": "2026-01-01T00:06:00.000Z",
+                "min": "2026-01-01T00:02:00.000Z",
+                "watermark": "2025-12-31T23:54:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 2.0,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2776,
+                  "numDroppedDuplicateRows": 1,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 3,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            },
+            {
+              "batchDuration": 765,
+              "batchId": 3,
+              "durationMs": {
+                "addBatch": 432,
+                "commitOffsets": 77,
+                "getBatch": 7,
+                "latestOffset": 101,
+                "queryPlanning": 50,
+                "triggerExecution": 765,
+                "walCommit": 96
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:32:00.000Z",
+                "max": "2026-01-01T00:32:00.000Z",
+                "min": "2026-01-01T00:32:00.000Z",
+                "watermark": "2025-12-31T23:56:00.000Z"
+              },
+              "inputRowsPerSecond": 1.0,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 1.3,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 3096,
+                  "numDroppedDuplicateRows": 0,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 4,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            },
+            {
+              "batchDuration": 813,
+              "batchId": 4,
+              "durationMs": {
+                "addBatch": 599,
+                "commitOffsets": 61,
+                "getBatch": 6,
+                "latestOffset": 68,
+                "queryPlanning": 29,
+                "triggerExecution": 813,
+                "walCommit": 47
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:17:30.000Z",
+                "max": "2026-01-01T00:33:00.000Z",
+                "min": "2026-01-01T00:02:00.000Z",
+                "watermark": "2026-01-01T00:22:00.000Z"
+              },
+              "inputRowsPerSecond": 2.6,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 2.5,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 3400,
+                  "numDroppedDuplicateRows": 1,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 3,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1064,
+              "batchId": 5,
+              "durationMs": {
+                "addBatch": 824,
+                "commitOffsets": 47,
+                "getBatch": 12,
+                "latestOffset": 41,
+                "queryPlanning": 70,
+                "triggerExecution": 1064,
+                "walCommit": 66
+              },
+              "eventTime": {
+                "avg": "2026-01-01T01:00:00.000Z",
+                "max": "2026-01-01T01:00:00.000Z",
+                "min": "2026-01-01T01:00:00.000Z",
+                "watermark": "2026-01-01T00:23:00.000Z"
+              },
+              "inputRowsPerSecond": 1.2,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 0.9,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2952,
+                  "numDroppedDuplicateRows": 0,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 3,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            },
+            {
+              "batchDuration": 643,
+              "batchId": 6,
+              "durationMs": {
+                "addBatch": 451,
+                "commitOffsets": 117,
+                "getBatch": 0,
+                "latestOffset": 0,
+                "queryPlanning": 15,
+                "triggerExecution": 643,
+                "walCommit": 55
+              },
+              "eventTime": {
+                "watermark": "2026-01-01T00:50:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 0,
+              "processedRowsPerSecond": 0.0,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2760,
+                  "numDroppedDuplicateRows": 0,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 2,
+                  "numRowsTotal": 1,
+                  "numRowsUpdated": 0,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "dedupeWithinWatermark"
+                }
+              ]
+            }
+          ],
+          "seconds": 4.335371135000059,
+          "state_store_file_bytes": 2380,
+          "terminated": true
+        }
+      ],
+      "source_rows": 9,
+      "suppressed_or_late_rows": 3
+    },
+    "output_modes": {
+      "complete": {
+        "files": [
+          {
+            "batch": "batch-001.jsonl",
+            "rows": 1,
+            "sha256": "eccf39f86512c7f580e510924a3f5ca16f564b7ddb2124e177526f1c345ae7d3"
+          },
+          {
+            "batch": "batch-002.jsonl",
+            "rows": 1,
+            "sha256": "6c3fe894b8c33f83192ba6df547441040d83041c210481790c1f158c4726159d"
+          }
+        ],
+        "output": [
+          [
+            "accepted",
+            1
+          ],
+          [
+            "rejected",
+            1
+          ]
+        ],
+        "runs": [
+          {
+            "checkpoint_file_bytes": 3712,
+            "initialization_seconds": 0.2656166070000836,
+            "input_rows": 2,
+            "micro_batches_reported": 2,
+            "output_parquet_bytes": 0,
+            "post_termination_check_seconds": 7.953799968163366e-05,
+            "progress": [
+              {
+                "batchDuration": 1379,
+                "batchId": 0,
+                "durationMs": {
+                  "addBatch": 963,
+                  "commitOffsets": 67,
+                  "getBatch": 12,
+                  "latestOffset": 53,
+                  "queryPlanning": 227,
+                  "triggerExecution": 1379,
+                  "walCommit": 53
+                },
+                "inputRowsPerSecond": 0.0,
+                "numInputRows": 1,
+                "processedRowsPerSecond": 0.7,
+                "stateOperators": [
+                  {
+                    "memoryUsedBytes": 1336,
+                    "numRowsDroppedByWatermark": 0,
+                    "numRowsRemoved": 0,
+                    "numRowsTotal": 1,
+                    "numRowsUpdated": 1,
+                    "numShufflePartitions": 4,
+                    "numStateStoreInstances": 4,
+                    "operatorName": "stateStoreSave"
+                  }
+                ]
+              },
+              {
+                "batchDuration": 932,
+                "batchId": 1,
+                "durationMs": {
+                  "addBatch": 627,
+                  "commitOffsets": 61,
+                  "getBatch": 19,
+                  "latestOffset": 55,
+                  "queryPlanning": 52,
+                  "triggerExecution": 932,
+                  "walCommit": 116
+                },
+                "inputRowsPerSecond": 0.7,
+                "numInputRows": 1,
+                "processedRowsPerSecond": 1.1,
+                "stateOperators": [
+                  {
+                    "memoryUsedBytes": 2400,
+                    "numRowsDroppedByWatermark": 0,
+                    "numRowsRemoved": 0,
+                    "numRowsTotal": 2,
+                    "numRowsUpdated": 1,
+                    "numShufflePartitions": 4,
+                    "numStateStoreInstances": 4,
+                    "operatorName": "stateStoreSave"
+                  }
+                ]
+              }
+            ],
+            "seconds": 2.67486677900024,
+            "state_store_file_bytes": 915,
+            "terminated": true
+          }
+        ],
+        "sink": "memory"
+      },
+      "update": {
+        "files": [
+          {
+            "batch": "batch-001.jsonl",
+            "rows": 1,
+            "sha256": "eccf39f86512c7f580e510924a3f5ca16f564b7ddb2124e177526f1c345ae7d3"
+          },
+          {
+            "batch": "batch-002.jsonl",
+            "rows": 1,
+            "sha256": "6c3fe894b8c33f83192ba6df547441040d83041c210481790c1f158c4726159d"
+          }
+        ],
+        "output": [
+          [
+            0,
+            [
+              [
+                "accepted",
+                1
+              ]
+            ]
+          ],
+          [
+            1,
+            [
+              [
+                "rejected",
+                1
+              ]
+            ]
+          ]
+        ],
+        "runs": [
+          {
+            "checkpoint_file_bytes": 3708,
+            "initialization_seconds": 0.13914850699984527,
+            "input_rows": 2,
+            "micro_batches_reported": 2,
+            "output_parquet_bytes": 0,
+            "post_termination_check_seconds": 7.444999982908485e-05,
+            "progress": [
+              {
+                "batchDuration": 1467,
+                "batchId": 0,
+                "durationMs": {
+                  "addBatch": 1017,
+                  "commitOffsets": 80,
+                  "getBatch": 11,
+                  "latestOffset": 46,
+                  "queryPlanning": 255,
+                  "triggerExecution": 1462,
+                  "walCommit": 47
+                },
+                "inputRowsPerSecond": 0.0,
+                "numInputRows": 1,
+                "processedRowsPerSecond": 0.7,
+                "stateOperators": [
+                  {
+                    "memoryUsedBytes": 1272,
+                    "numRowsDroppedByWatermark": 0,
+                    "numRowsRemoved": 0,
+                    "numRowsTotal": 1,
+                    "numRowsUpdated": 1,
+                    "numShufflePartitions": 4,
+                    "numStateStoreInstances": 4,
+                    "operatorName": "stateStoreSave"
+                  }
+                ]
+              },
+              {
+                "batchDuration": 1021,
+                "batchId": 1,
+                "durationMs": {
+                  "addBatch": 565,
+                  "commitOffsets": 92,
+                  "getBatch": 13,
+                  "latestOffset": 146,
+                  "queryPlanning": 43,
+                  "triggerExecution": 1020,
+                  "walCommit": 160
+                },
+                "inputRowsPerSecond": 0.7,
+                "numInputRows": 1,
+                "processedRowsPerSecond": 1.0,
+                "stateOperators": [
+                  {
+                    "memoryUsedBytes": 2336,
+                    "numRowsDroppedByWatermark": 0,
+                    "numRowsRemoved": 0,
+                    "numRowsTotal": 2,
+                    "numRowsUpdated": 1,
+                    "numShufflePartitions": 4,
+                    "numStateStoreInstances": 4,
+                    "operatorName": "stateStoreSave"
+                  }
+                ]
+              }
+            ],
+            "seconds": 2.658586742999887,
+            "state_store_file_bytes": 915,
+            "terminated": true
+          }
+        ],
+        "sink": "foreachBatch diagnostic"
+      }
+    },
+    "schema": "event_id STRING, event_type STRING, schema_version INT, user_id LONG, movie_id LONG, rating DOUBLE, event_time STRING, produced_at STRING, _corrupt_record STRING",
+    "seconds": 48.549154915000145,
+    "sliding": {
+      "files": [
+        {
+          "batch": "batch-001.jsonl",
+          "rows": 2,
+          "sha256": "ad531d2805d5346ed8012cbeff06719fead67a518c38a631fa8661f7d1a963bc"
+        },
+        {
+          "batch": "batch-002.jsonl",
+          "rows": 2,
+          "sha256": "51048b602bbdce3c01dc2cfe2ea91e53c1e6d71e8eb0a62a0d07aa076c6ee43c"
+        },
+        {
+          "batch": "batch-003.jsonl",
+          "rows": 1,
+          "sha256": "0373b3d01e4b7027896f004fd7d454164f986319c442f6c7654ff352b23f2653"
+        },
+        {
+          "batch": "batch-004.jsonl",
+          "rows": 1,
+          "sha256": "4a60bf927d1b3b68687f9587176e025613c5f94ca890a64c28c9af4ca6cd391a"
+        },
+        {
+          "batch": "batch-005.jsonl",
+          "rows": 2,
+          "sha256": "f9ea2fae32882fbbd5cf444338807f16540a985797e47640013a7577a9cc96d6"
+        },
+        {
+          "batch": "batch-006.jsonl",
+          "rows": 1,
+          "sha256": "928bb137a568f0dba409e8273dfdf999558ace4529843f6382de4d9c1d828f4f"
+        }
+      ],
+      "fingerprint": "584572c41a2751660e729727d6986f4c42d74a25a90cad9b7a6261e4a13a7bc9",
+      "removed_state_rows": 5,
+      "runs": [
+        {
+          "checkpoint_file_bytes": 12674,
+          "initialization_seconds": 0.13682577999998102,
+          "input_rows": 9,
+          "micro_batches_reported": 7,
+          "output_parquet_bytes": 9183,
+          "post_termination_check_seconds": 0.00017442800026401528,
+          "progress": [
+            {
+              "batchDuration": 1403,
+              "batchId": 0,
+              "durationMs": {
+                "addBatch": 822,
+                "commitOffsets": 71,
+                "getBatch": 11,
+                "latestOffset": 69,
+                "queryPlanning": 318,
+                "triggerExecution": 1403,
+                "walCommit": 108
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:03:00.000Z",
+                "max": "2026-01-01T00:04:00.000Z",
+                "min": "2026-01-01T00:02:00.000Z",
+                "watermark": "1970-01-01T00:00:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 1.4,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 1600,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 2,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 933,
+              "batchId": 1,
+              "durationMs": {
+                "addBatch": 651,
+                "commitOffsets": 58,
+                "getBatch": 9,
+                "latestOffset": 84,
+                "queryPlanning": 55,
+                "triggerExecution": 933,
+                "walCommit": 72
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:04:30.000Z",
+                "max": "2026-01-01T00:08:00.000Z",
+                "min": "2026-01-01T00:01:00.000Z",
+                "watermark": "2025-12-31T23:54:00.000Z"
+              },
+              "inputRowsPerSecond": 1.4,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 2.1,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2936,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 3,
+                  "numRowsUpdated": 3,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 920,
+              "batchId": 2,
+              "durationMs": {
+                "addBatch": 683,
+                "commitOffsets": 48,
+                "getBatch": 10,
+                "latestOffset": 60,
+                "queryPlanning": 63,
+                "triggerExecution": 920,
+                "walCommit": 46
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:30:00.000Z",
+                "max": "2026-01-01T00:30:00.000Z",
+                "min": "2026-01-01T00:30:00.000Z",
+                "watermark": "2025-12-31T23:58:00.000Z"
+              },
+              "inputRowsPerSecond": 1.1,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 1.1,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 3304,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 5,
+                  "numRowsUpdated": 2,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1224,
+              "batchId": 3,
+              "durationMs": {
+                "addBatch": 995,
+                "commitOffsets": 55,
+                "getBatch": 7,
+                "latestOffset": 67,
+                "queryPlanning": 48,
+                "triggerExecution": 1224,
+                "walCommit": 47
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:32:00.000Z",
+                "max": "2026-01-01T00:32:00.000Z",
+                "min": "2026-01-01T00:32:00.000Z",
+                "watermark": "2026-01-01T00:20:00.000Z"
+              },
+              "inputRowsPerSecond": 1.1,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 0.8,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 3480,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 3,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 2,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 817,
+              "batchId": 4,
+              "durationMs": {
+                "addBatch": 603,
+                "commitOffsets": 61,
+                "getBatch": 8,
+                "latestOffset": 41,
+                "queryPlanning": 46,
+                "triggerExecution": 817,
+                "walCommit": 53
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:17:00.000Z",
+                "max": "2026-01-01T00:31:00.000Z",
+                "min": "2026-01-01T00:03:00.000Z",
+                "watermark": "2026-01-01T00:22:00.000Z"
+              },
+              "inputRowsPerSecond": 1.6,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 2.4,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2704,
+                  "numRowsDroppedByWatermark": 2,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 2,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1076,
+              "batchId": 5,
+              "durationMs": {
+                "addBatch": 721,
+                "commitOffsets": 55,
+                "getBatch": 14,
+                "latestOffset": 70,
+                "queryPlanning": 131,
+                "triggerExecution": 1076,
+                "walCommit": 77
+              },
+              "eventTime": {
+                "avg": "2026-01-01T01:00:00.000Z",
+                "max": "2026-01-01T01:00:00.000Z",
+                "min": "2026-01-01T01:00:00.000Z",
+                "watermark": "2026-01-01T00:22:00.000Z"
+              },
+              "inputRowsPerSecond": 1.2,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 0.9,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2960,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 4,
+                  "numRowsUpdated": 2,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 696,
+              "batchId": 6,
+              "durationMs": {
+                "addBatch": 565,
+                "commitOffsets": 53,
+                "getBatch": 0,
+                "latestOffset": 0,
+                "queryPlanning": 27,
+                "triggerExecution": 696,
+                "walCommit": 46
+              },
+              "eventTime": {
+                "watermark": "2026-01-01T00:50:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 0,
+              "processedRowsPerSecond": 0.0,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 3040,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 2,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 0,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            }
+          ],
+          "seconds": 7.2830818390002605,
+          "state_store_file_bytes": 3016,
+          "terminated": true
+        }
+      ],
+      "watermark_dropped_rows": 2,
+      "windows": [
+        [
+          1767225300,
+          1767225900,
+          3,
+          4.0
+        ],
+        [
+          1767225600,
+          1767226200,
+          4,
+          4.25
+        ],
+        [
+          1767225900,
+          1767226500,
+          1,
+          5.0
+        ],
+        [
+          1767227100,
+          1767227700,
+          3,
+          3.5
+        ],
+        [
+          1767227400,
+          1767228000,
+          3,
+          3.5
+        ]
+      ]
+    },
+    "temporary_settings_restored": true,
+    "tumbling": {
+      "files": [
+        {
+          "batch": "batch-001.jsonl",
+          "rows": 2,
+          "sha256": "ad531d2805d5346ed8012cbeff06719fead67a518c38a631fa8661f7d1a963bc"
+        },
+        {
+          "batch": "batch-002.jsonl",
+          "rows": 2,
+          "sha256": "51048b602bbdce3c01dc2cfe2ea91e53c1e6d71e8eb0a62a0d07aa076c6ee43c"
+        },
+        {
+          "batch": "batch-003.jsonl",
+          "rows": 1,
+          "sha256": "0373b3d01e4b7027896f004fd7d454164f986319c442f6c7654ff352b23f2653"
+        },
+        {
+          "batch": "batch-004.jsonl",
+          "rows": 1,
+          "sha256": "4a60bf927d1b3b68687f9587176e025613c5f94ca890a64c28c9af4ca6cd391a"
+        },
+        {
+          "batch": "batch-005.jsonl",
+          "rows": 2,
+          "sha256": "f9ea2fae32882fbbd5cf444338807f16540a985797e47640013a7577a9cc96d6"
+        },
+        {
+          "batch": "batch-006.jsonl",
+          "rows": 1,
+          "sha256": "928bb137a568f0dba409e8273dfdf999558ace4529843f6382de4d9c1d828f4f"
+        }
+      ],
+      "fingerprint": "51fc1becd727a047d64971b09ee74ea4df977e1d24fc80cadf7d598885e37270",
+      "removed_state_rows": 2,
+      "runs": [
+        {
+          "checkpoint_file_bytes": 12401,
+          "initialization_seconds": 0.1591693390000728,
+          "input_rows": 9,
+          "micro_batches_reported": 7,
+          "output_parquet_bytes": 7798,
+          "post_termination_check_seconds": 0.00010481499975867337,
+          "progress": [
+            {
+              "batchDuration": 2272,
+              "batchId": 0,
+              "durationMs": {
+                "addBatch": 1610,
+                "commitOffsets": 59,
+                "getBatch": 14,
+                "latestOffset": 98,
+                "queryPlanning": 371,
+                "triggerExecution": 2272,
+                "walCommit": 110
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:03:00.000Z",
+                "max": "2026-01-01T00:04:00.000Z",
+                "min": "2026-01-01T00:02:00.000Z",
+                "watermark": "1970-01-01T00:00:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 0.9,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 1368,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 1,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1443,
+              "batchId": 1,
+              "durationMs": {
+                "addBatch": 1082,
+                "commitOffsets": 97,
+                "getBatch": 13,
+                "latestOffset": 58,
+                "queryPlanning": 120,
+                "triggerExecution": 1443,
+                "walCommit": 67
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:04:30.000Z",
+                "max": "2026-01-01T00:08:00.000Z",
+                "min": "2026-01-01T00:01:00.000Z",
+                "watermark": "2025-12-31T23:54:00.000Z"
+              },
+              "inputRowsPerSecond": 0.9,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 1.4,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2256,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 1,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1246,
+              "batchId": 2,
+              "durationMs": {
+                "addBatch": 831,
+                "commitOffsets": 79,
+                "getBatch": 22,
+                "latestOffset": 71,
+                "queryPlanning": 152,
+                "triggerExecution": 1246,
+                "walCommit": 84
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:30:00.000Z",
+                "max": "2026-01-01T00:30:00.000Z",
+                "min": "2026-01-01T00:30:00.000Z",
+                "watermark": "2025-12-31T23:58:00.000Z"
+              },
+              "inputRowsPerSecond": 0.7,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 0.8,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2464,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1037,
+              "batchId": 3,
+              "durationMs": {
+                "addBatch": 729,
+                "commitOffsets": 75,
+                "getBatch": 7,
+                "latestOffset": 50,
+                "queryPlanning": 81,
+                "triggerExecution": 1036,
+                "walCommit": 89
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:32:00.000Z",
+                "max": "2026-01-01T00:32:00.000Z",
+                "min": "2026-01-01T00:32:00.000Z",
+                "watermark": "2026-01-01T00:20:00.000Z"
+              },
+              "inputRowsPerSecond": 0.8,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 1.0,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2648,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 1,
+                  "numRowsTotal": 1,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1342,
+              "batchId": 4,
+              "durationMs": {
+                "addBatch": 893,
+                "commitOffsets": 75,
+                "getBatch": 96,
+                "latestOffset": 59,
+                "queryPlanning": 151,
+                "triggerExecution": 1342,
+                "walCommit": 55
+              },
+              "eventTime": {
+                "avg": "2026-01-01T00:17:00.000Z",
+                "max": "2026-01-01T00:31:00.000Z",
+                "min": "2026-01-01T00:03:00.000Z",
+                "watermark": "2026-01-01T00:22:00.000Z"
+              },
+              "inputRowsPerSecond": 1.9,
+              "numInputRows": 2,
+              "processedRowsPerSecond": 1.5,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2336,
+                  "numRowsDroppedByWatermark": 1,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 1,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1162,
+              "batchId": 5,
+              "durationMs": {
+                "addBatch": 814,
+                "commitOffsets": 47,
+                "getBatch": 19,
+                "latestOffset": 53,
+                "queryPlanning": 161,
+                "triggerExecution": 1161,
+                "walCommit": 60
+              },
+              "eventTime": {
+                "avg": "2026-01-01T01:00:00.000Z",
+                "max": "2026-01-01T01:00:00.000Z",
+                "min": "2026-01-01T01:00:00.000Z",
+                "watermark": "2026-01-01T00:22:00.000Z"
+              },
+              "inputRowsPerSecond": 0.7,
+              "numInputRows": 1,
+              "processedRowsPerSecond": 0.9,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2384,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 0,
+                  "numRowsTotal": 2,
+                  "numRowsUpdated": 1,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            },
+            {
+              "batchDuration": 1499,
+              "batchId": 6,
+              "durationMs": {
+                "addBatch": 1320,
+                "commitOffsets": 71,
+                "getBatch": 1,
+                "latestOffset": 0,
+                "queryPlanning": 52,
+                "triggerExecution": 1499,
+                "walCommit": 48
+              },
+              "eventTime": {
+                "watermark": "2026-01-01T00:50:00.000Z"
+              },
+              "inputRowsPerSecond": 0.0,
+              "numInputRows": 0,
+              "processedRowsPerSecond": 0.0,
+              "stateOperators": [
+                {
+                  "memoryUsedBytes": 2384,
+                  "numRowsDroppedByWatermark": 0,
+                  "numRowsRemoved": 1,
+                  "numRowsTotal": 1,
+                  "numRowsUpdated": 0,
+                  "numShufflePartitions": 4,
+                  "numStateStoreInstances": 4,
+                  "operatorName": "stateStoreSave"
+                }
+              ]
+            }
+          ],
+          "seconds": 10.294158905999666,
+          "state_store_file_bytes": 2737,
+          "terminated": true
+        }
+      ],
+      "watermark_dropped_rows": 1,
+      "windows": [
+        [
+          1767225600,
+          1767226200,
+          4,
+          4.25
+        ],
+        [
+          1767227400,
+          1767228000,
+          3,
+          3.5
+        ]
+      ]
+    }
+  }
+}

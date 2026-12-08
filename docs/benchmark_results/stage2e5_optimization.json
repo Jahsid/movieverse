@@ -1,0 +1,2143 @@
+{
+  "cleanup_signals": [],
+  "configuration": {
+    "spark.default.parallelism": "2",
+    "spark.driver.memory": "768m",
+    "spark.master": "local[2]",
+    "spark.sql.session.timeZone": "UTC",
+    "spark.sql.shuffle.partitions": "4",
+    "spark.ui.enabled": "false"
+  },
+  "driver_max_heap_bytes": 805306368,
+  "java": "25.0.5.0.2+1-LTS",
+  "launcher_seconds": 50.4372406949999,
+  "optimization": {
+    "aqe": {
+      "aqe_false": {
+        "actual_output_partitions": 16,
+        "executed_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- * HashAggregate (5)",
+            "   +- Exchange (4)",
+            "      +- * HashAggregate (3)",
+            "         +- * Project (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>",
+            "(2) Project [codegen id : 1]",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- *(2) HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "   +- Exchange hashpartitioning(userId#_, 16), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "      +- *(1) HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "         +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "            +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "nonempty_output_partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "rows": 610,
+        "seconds": 0.5115296320000198
+      },
+      "aqe_true": {
+        "actual_output_partitions": 1,
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (14)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (7)",
+            "      +- AQEShuffleRead (6), coalesced",
+            "         +- ShuffleQueryStage (5), Statistics(sizeInBytes=19.1 KiB, rowCount=610)",
+            "            +- Exchange (4)",
+            "               +- * HashAggregate (3)",
+            "                  +- * Project (2)",
+            "                     +- Scan csv  (1)",
+            "+- == Initial Plan ==",
+            "   +- HashAggregate (12)",
+            "      +- Exchange (11)",
+            "         +- HashAggregate (10)",
+            "            +- Project (9)",
+            "               +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "HashAggregate": 2,
+            "Project": 1,
+            "Scan": 1,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "Exchange": 4,
+            "HashAggregate": 8,
+            "Project": 4,
+            "Scan": 3,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(userId#_, 16), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "               +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "nonempty_output_partitions": [
+          0
+        ],
+        "rows": 610,
+        "seconds": 0.32422471099994254
+      }
+    },
+    "baselines": {
+      "spark.sql.adaptive.coalescePartitions.enabled": "true",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.sql.autoBroadcastJoinThreshold": "10485760b",
+      "spark.sql.csv.filterPushdown.enabled": "true",
+      "spark.sql.shuffle.partitions": "4"
+    },
+    "cache": {
+      "cache_materialize": {
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (16)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (10)",
+            "      +- AQEShuffleRead (9), coalesced",
+            "         +- ShuffleQueryStage (8), Statistics(sizeInBytes=19.1 KiB, rowCount=610)",
+            "            +- Exchange (7)",
+            "               +- * HashAggregate (6)",
+            "                     +- InMemoryTableScan (1) (columnarIn=false, columnarOut=true)",
+            "                           +- InMemoryRelation (2)",
+            "                                 +- * Project (4)",
+            "                                    +- Scan csv  (3)",
+            "+- == Initial Plan ==",
+            "   +- HashAggregate (14)",
+            "      +- Exchange (13)",
+            "         +- HashAggregate (12)",
+            "            +- InMemoryTableScan (1) (columnarIn=false, columnarOut=true)",
+            "                  +- InMemoryRelation (2)"
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1,
+            "Scan": 1,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "Exchange": 4,
+            "HashAggregate": 8,
+            "InMemoryRelation": 3,
+            "InMemoryTableScan": 3,
+            "Project": 3,
+            "Scan": 3,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(userId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- InMemoryTableScan [userId#_, half#_]",
+            "                  +- InMemoryRelation [userId#_, half#_], StorageLevel(disk, memory, deserialized, 1 replicas)",
+            "                        +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "                           +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1
+          }
+        },
+        "rows": 610,
+        "seconds": 0.8769639540000753
+      },
+      "cached_1": {
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (16)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (10)",
+            "      +- AQEShuffleRead (9), coalesced",
+            "         +- ShuffleQueryStage (8), Statistics(sizeInBytes=19.1 KiB, rowCount=610)",
+            "            +- Exchange (7)",
+            "               +- * HashAggregate (6)",
+            "                     +- InMemoryTableScan (1) (columnarIn=false, columnarOut=true)",
+            "                           +- InMemoryRelation (2)",
+            "                                 +- * Project (4)",
+            "                                    +- Scan csv  (3)",
+            "+- == Initial Plan ==",
+            "   +- HashAggregate (14)",
+            "      +- Exchange (13)",
+            "         +- HashAggregate (12)",
+            "            +- InMemoryTableScan (1) (columnarIn=false, columnarOut=true)",
+            "                  +- InMemoryRelation (2)"
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1,
+            "Scan": 1,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "Exchange": 4,
+            "HashAggregate": 8,
+            "InMemoryRelation": 3,
+            "InMemoryTableScan": 3,
+            "Project": 3,
+            "Scan": 3,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(userId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- InMemoryTableScan [userId#_, half#_]",
+            "                  +- InMemoryRelation [userId#_, half#_], StorageLevel(disk, memory, deserialized, 1 replicas)",
+            "                        +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "                           +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1
+          }
+        },
+        "rows": 610,
+        "seconds": 0.12950975099988682
+      },
+      "cached_2": {
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (16)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (10)",
+            "      +- AQEShuffleRead (9), coalesced",
+            "         +- ShuffleQueryStage (8), Statistics(sizeInBytes=19.1 KiB, rowCount=610)",
+            "            +- Exchange (7)",
+            "               +- * HashAggregate (6)",
+            "                     +- InMemoryTableScan (1) (columnarIn=false, columnarOut=true)",
+            "                           +- InMemoryRelation (2)",
+            "                                 +- * Project (4)",
+            "                                    +- Scan csv  (3)",
+            "+- == Initial Plan ==",
+            "   +- HashAggregate (14)",
+            "      +- Exchange (13)",
+            "         +- HashAggregate (12)",
+            "            +- InMemoryTableScan (1) (columnarIn=false, columnarOut=true)",
+            "                  +- InMemoryRelation (2)"
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1,
+            "Scan": 1,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "Exchange": 4,
+            "HashAggregate": 8,
+            "InMemoryRelation": 3,
+            "InMemoryTableScan": 3,
+            "Project": 3,
+            "Scan": 3,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(userId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- InMemoryTableScan [userId#_, half#_]",
+            "                  +- InMemoryRelation [userId#_, half#_], StorageLevel(disk, memory, deserialized, 1 replicas)",
+            "                        +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "                           +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "InMemoryRelation": 1,
+            "InMemoryTableScan": 1,
+            "Project": 1
+          }
+        },
+        "rows": 610,
+        "seconds": 0.11001241500002834
+      },
+      "uncached_1": {
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (14)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (7)",
+            "      +- AQEShuffleRead (6), coalesced",
+            "         +- ShuffleQueryStage (5), Statistics(sizeInBytes=19.1 KiB, rowCount=610)",
+            "            +- Exchange (4)",
+            "               +- * HashAggregate (3)",
+            "                  +- * Project (2)",
+            "                     +- Scan csv  (1)",
+            "+- == Initial Plan ==",
+            "   +- HashAggregate (12)",
+            "      +- Exchange (11)",
+            "         +- HashAggregate (10)",
+            "            +- Project (9)",
+            "               +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "HashAggregate": 2,
+            "Project": 1,
+            "Scan": 1,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "Exchange": 4,
+            "HashAggregate": 8,
+            "Project": 4,
+            "Scan": 3,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(userId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "               +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "rows": 610,
+        "seconds": 0.5249183070000072
+      },
+      "uncached_2": {
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (14)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (7)",
+            "      +- AQEShuffleRead (6), coalesced",
+            "         +- ShuffleQueryStage (5), Statistics(sizeInBytes=19.1 KiB, rowCount=610)",
+            "            +- Exchange (4)",
+            "               +- * HashAggregate (3)",
+            "                  +- * Project (2)",
+            "                     +- Scan csv  (1)",
+            "+- == Initial Plan ==",
+            "   +- HashAggregate (12)",
+            "      +- Exchange (11)",
+            "         +- HashAggregate (10)",
+            "            +- Project (9)",
+            "               +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "HashAggregate": 2,
+            "Project": 1,
+            "Scan": 1,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "Exchange": 4,
+            "HashAggregate": 8,
+            "Project": 4,
+            "Scan": 3,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(userId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "               +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "rows": 610,
+        "seconds": 0.22445404400014013
+      }
+    },
+    "cache_released": true,
+    "joins": {
+      "join_broadcast": {
+        "effective_aqe": "true",
+        "effective_broadcast_threshold": "10485760b",
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (26)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (14)",
+            "      +- AQEShuffleRead (13), coalesced",
+            "         +- ShuffleQueryStage (12), Statistics(sizeInBytes=659.2 KiB, rowCount=9.72E+3)",
+            "            +- Exchange (11)",
+            "               +- * HashAggregate (10)",
+            "                  +- * Project (9)",
+            "                     +- * BroadcastHashJoin Inner BuildRight (8)",
+            "                        :- * Project (3)",
+            "                        :  +- * Filter (2)",
+            "                        :     +- Scan csv  (1)",
+            "                        +- BroadcastQueryStage (7), Statistics(sizeInBytes=32.5 MiB, rowCount=9.74E+3)",
+            "                           +- BroadcastExchange (6)",
+            "                              +- * Filter (5)",
+            "                                 +- Scan csv  (4)",
+            "+- == Initial Plan =="
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "BroadcastExchange": 1,
+            "BroadcastHashJoin": 1,
+            "BroadcastQueryStage": 1,
+            "Exchange": 1,
+            "Filter": 2,
+            "HashAggregate": 2,
+            "Project": 2,
+            "Scan": 2,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "BroadcastExchange": 4,
+            "BroadcastHashJoin": 4,
+            "BroadcastQueryStage": 2,
+            "Exchange": 4,
+            "Filter": 8,
+            "HashAggregate": 8,
+            "Project": 8,
+            "Scan": 6,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "d36f184d6cf0c76f2814de5780f066269d03138b749c24e152d18fe239c4dcd8",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[movieId#_, title#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(movieId#_, title#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[movieId#_, title#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- Project [movieId#_, half#_, title#_]",
+            "               +- BroadcastHashJoin [movieId#_], [movieId#_], Inner, BuildRight, false, false",
+            "                  :- Project [movieId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "                  :  +- Filter isnotnull(movieId#_)",
+            "                  :     +- FileScan csv [movieId#_,rating#_] Batched: false, DataFilters: [isnotnull(movieId#_)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(movieId)], ReadSchema: struct<movieId:int,rating:double>",
+            "                  +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=_]",
+            "                     +- Filter isnotnull(movieId#_)",
+            "                        +- FileScan csv [movieId#_,title#_] Batched: false, DataFilters: [isnotnull(movieId#_)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(movieId)], ReadSchema: struct<movieId:int,title:string>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "BroadcastExchange": 1,
+            "BroadcastHashJoin": 1,
+            "Exchange": 1,
+            "FileScan": 2,
+            "Filter": 2,
+            "HashAggregate": 2,
+            "Project": 2
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "BroadcastExchange": 1,
+            "BroadcastHashJoin": 1,
+            "Exchange": 1,
+            "FileScan": 2,
+            "Filter": 2,
+            "HashAggregate": 2,
+            "Project": 2
+          }
+        },
+        "join_operator": "BroadcastHashJoin",
+        "rating_rows": 100836,
+        "rating_sum": 353083.0,
+        "rows": 9724,
+        "seconds": 0.7416510239997933
+      },
+      "join_default": {
+        "effective_aqe": "true",
+        "effective_broadcast_threshold": "10485760b",
+        "executed_plan": {
+          "coalesced_read": true,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan (26)",
+            "+- == Final Plan ==",
+            "   +- * HashAggregate (14)",
+            "      +- AQEShuffleRead (13), coalesced",
+            "         +- ShuffleQueryStage (12), Statistics(sizeInBytes=659.2 KiB, rowCount=9.72E+3)",
+            "            +- Exchange (11)",
+            "               +- * HashAggregate (10)",
+            "                  +- * Project (9)",
+            "                     +- * BroadcastHashJoin Inner BuildRight (8)",
+            "                        :- * Project (3)",
+            "                        :  +- * Filter (2)",
+            "                        :     +- Scan csv  (1)",
+            "                        +- BroadcastQueryStage (7), Statistics(sizeInBytes=32.5 MiB, rowCount=9.74E+3)",
+            "                           +- BroadcastExchange (6)",
+            "                              +- * Filter (5)",
+            "                                 +- Scan csv  (4)",
+            "+- == Initial Plan =="
+          ],
+          "final_adaptive": true,
+          "final_operators": {
+            "AQEShuffleRead": 1,
+            "AdaptiveSparkPlan": 1,
+            "BroadcastExchange": 1,
+            "BroadcastHashJoin": 1,
+            "BroadcastQueryStage": 1,
+            "Exchange": 1,
+            "Filter": 2,
+            "HashAggregate": 2,
+            "Project": 2,
+            "Scan": 2,
+            "ShuffleQueryStage": 1
+          },
+          "operators": {
+            "AQEShuffleRead": 2,
+            "AdaptiveSparkPlan": 2,
+            "BroadcastExchange": 4,
+            "BroadcastHashJoin": 4,
+            "BroadcastQueryStage": 2,
+            "Exchange": 4,
+            "Filter": 8,
+            "HashAggregate": 8,
+            "Project": 8,
+            "Scan": 6,
+            "ShuffleQueryStage": 2
+          }
+        },
+        "fingerprint": "d36f184d6cf0c76f2814de5780f066269d03138b749c24e152d18fe239c4dcd8",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "AdaptiveSparkPlan isFinalPlan=false",
+            "   +- HashAggregate(keys=[movieId#_, title#_], functions=[count(1), sum(half#_)])",
+            "      +- Exchange hashpartitioning(movieId#_, title#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         +- HashAggregate(keys=[movieId#_, title#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "            +- Project [movieId#_, half#_, title#_]",
+            "               +- BroadcastHashJoin [movieId#_], [movieId#_], Inner, BuildRight, false, false",
+            "                  :- Project [movieId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "                  :  +- Filter isnotnull(movieId#_)",
+            "                  :     +- FileScan csv [movieId#_,rating#_] Batched: false, DataFilters: [isnotnull(movieId#_)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(movieId)], ReadSchema: struct<movieId:int,rating:double>",
+            "                  +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=_]",
+            "                     +- Filter isnotnull(movieId#_)",
+            "                        +- FileScan csv [movieId#_,title#_] Batched: false, DataFilters: [isnotnull(movieId#_)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(movieId)], ReadSchema: struct<movieId:int,title:string>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "AdaptiveSparkPlan": 1,
+            "BroadcastExchange": 1,
+            "BroadcastHashJoin": 1,
+            "Exchange": 1,
+            "FileScan": 2,
+            "Filter": 2,
+            "HashAggregate": 2,
+            "Project": 2
+          },
+          "operators": {
+            "AdaptiveSparkPlan": 1,
+            "BroadcastExchange": 1,
+            "BroadcastHashJoin": 1,
+            "Exchange": 1,
+            "FileScan": 2,
+            "Filter": 2,
+            "HashAggregate": 2,
+            "Project": 2
+          }
+        },
+        "join_operator": "BroadcastHashJoin",
+        "rating_rows": 100836,
+        "rating_sum": 353083.0,
+        "rows": 9724,
+        "seconds": 1.282808767000006
+      },
+      "join_sort_merge": {
+        "effective_aqe": "false",
+        "effective_broadcast_threshold": "-1",
+        "executed_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- * HashAggregate (12)",
+            "   +- * Project (11)",
+            "      +- * SortMergeJoin Inner (10)",
+            "         :- * Sort (5)",
+            "         :  +- Exchange (4)",
+            "         :     +- * Project (3)",
+            "         :        +- * Filter (2)",
+            "         :           +- Scan csv  (1)",
+            "         +- * Sort (9)",
+            "            +- Exchange (8)",
+            "               +- * Filter (7)",
+            "                  +- Scan csv  (6)",
+            "(1) Scan csv ",
+            "PushedFilters: [IsNotNull(movieId)]",
+            "ReadSchema: struct<movieId:int,rating:double>",
+            "(2) Filter [codegen id : 1]",
+            "(3) Project [codegen id : 1]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 4,
+            "Filter": 4,
+            "HashAggregate": 2,
+            "Project": 4,
+            "Scan": 4,
+            "Sort": 4,
+            "SortMergeJoin": 2
+          },
+          "operators": {
+            "Exchange": 4,
+            "Filter": 4,
+            "HashAggregate": 2,
+            "Project": 4,
+            "Scan": 4,
+            "Sort": 4,
+            "SortMergeJoin": 2
+          }
+        },
+        "fingerprint": "d36f184d6cf0c76f2814de5780f066269d03138b749c24e152d18fe239c4dcd8",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- *(5) HashAggregate(keys=[movieId#_, title#_], functions=[count(1), sum(half#_)])",
+            "   +- *(5) Project [movieId#_, half#_, title#_]",
+            "      +- *(5) SortMergeJoin [movieId#_], [movieId#_], Inner",
+            "         :- *(2) Sort [movieId#_ ASC NULLS FIRST], false, 0",
+            "         :  +- Exchange hashpartitioning(movieId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "         :     +- *(1) Project [movieId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "         :        +- *(1) Filter isnotnull(movieId#_)",
+            "         :           +- FileScan csv [movieId#_,rating#_] Batched: false, DataFilters: [isnotnull(movieId#_)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(movieId)], ReadSchema: struct<movieId:int,rating:double>",
+            "         +- *(4) Sort [movieId#_ ASC NULLS FIRST], false, 0",
+            "            +- Exchange hashpartitioning(movieId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "               +- *(3) Filter isnotnull(movieId#_)",
+            "                  +- FileScan csv [movieId#_,title#_] Batched: false, DataFilters: [isnotnull(movieId#_)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(movieId)], ReadSchema: struct<movieId:int,title:string>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "FileScan": 2,
+            "Filter": 2,
+            "HashAggregate": 1,
+            "Project": 2,
+            "Sort": 2,
+            "SortMergeJoin": 1
+          },
+          "operators": {
+            "Exchange": 2,
+            "FileScan": 2,
+            "Filter": 2,
+            "HashAggregate": 1,
+            "Project": 2,
+            "Sort": 2,
+            "SortMergeJoin": 1
+          }
+        },
+        "join_operator": "SortMergeJoin",
+        "rating_rows": 100836,
+        "rating_sum": 353083.0,
+        "rows": 9724,
+        "seconds": 1.1545454490001248
+      }
+    },
+    "optimizer": {
+      "catalyst_folded": {
+        "cost": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Optimized Logical Plan ==",
+            "Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_], Statistics(sizeInBytes=2036.2 KiB)",
+            "+- Filter (isnotnull(rating#_) AND (rating#_ >= 4.0)), Statistics(sizeInBytes=2.3 MiB)",
+            "== Physical Plan ==",
+            "*(1) Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_]",
+            "+- *(1) Filter (isnotnull(rating#_) AND (rating#_ >= 4.0))",
+            "   +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [isnotnull(rating#_), (rating#_ >= 4.0)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "FileScan": 1,
+            "Filter": 2,
+            "Project": 2
+          },
+          "operators": {
+            "FileScan": 1,
+            "Filter": 2,
+            "Project": 2
+          }
+        },
+        "extended": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Parsed Logical Plan ==",
+            "'Project [unresolvedstarwithcolumns(score, '`+`('rating, '`*`(2, 3)), None)]",
+            "+- Project [userId#_, rating#_]",
+            "   +- Filter (rating#_ >= cast((2 + 2) as double))",
+            "== Analyzed Logical Plan ==",
+            "Project [userId#_, rating#_, (rating#_ + cast((2 * 3) as double)) AS score#_]",
+            "+- Project [userId#_, rating#_]",
+            "   +- Filter (rating#_ >= cast((2 + 2) as double))",
+            "== Optimized Logical Plan ==",
+            "Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_]",
+            "+- Filter (isnotnull(rating#_) AND (rating#_ >= 4.0))",
+            "== Physical Plan ==",
+            "*(1) Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_]",
+            "+- *(1) Filter (isnotnull(rating#_) AND (rating#_ >= 4.0))",
+            "   +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [isnotnull(rating#_), (rating#_ >= 4.0)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "FileScan": 1,
+            "Filter": 4,
+            "Project": 6
+          },
+          "operators": {
+            "FileScan": 1,
+            "Filter": 4,
+            "Project": 6
+          }
+        },
+        "fingerprint": "d6f571ea488909406a00125d28185aea48a1cfe168bddfb732218d16e569196b",
+        "result": [
+          48580,
+          211806.5,
+          503286.5
+        ],
+        "seconds": 0.44792426300000443
+      },
+      "catalyst_literal": {
+        "cost": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Optimized Logical Plan ==",
+            "Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_], Statistics(sizeInBytes=2036.2 KiB)",
+            "+- Filter (isnotnull(rating#_) AND (rating#_ >= 4.0)), Statistics(sizeInBytes=2.3 MiB)",
+            "== Physical Plan ==",
+            "*(1) Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_]",
+            "+- *(1) Filter (isnotnull(rating#_) AND (rating#_ >= 4.0))",
+            "   +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [isnotnull(rating#_), (rating#_ >= 4.0)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "FileScan": 1,
+            "Filter": 2,
+            "Project": 2
+          },
+          "operators": {
+            "FileScan": 1,
+            "Filter": 2,
+            "Project": 2
+          }
+        },
+        "extended": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Parsed Logical Plan ==",
+            "'Project [unresolvedstarwithcolumns(score, '`+`('rating, 6), None)]",
+            "+- Project [userId#_, rating#_]",
+            "   +- Filter (rating#_ >= cast(4 as double))",
+            "== Analyzed Logical Plan ==",
+            "Project [userId#_, rating#_, (rating#_ + cast(6 as double)) AS score#_]",
+            "+- Project [userId#_, rating#_]",
+            "   +- Filter (rating#_ >= cast(4 as double))",
+            "== Optimized Logical Plan ==",
+            "Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_]",
+            "+- Filter (isnotnull(rating#_) AND (rating#_ >= 4.0))",
+            "== Physical Plan ==",
+            "*(1) Project [userId#_, rating#_, (rating#_ + 6.0) AS score#_]",
+            "+- *(1) Filter (isnotnull(rating#_) AND (rating#_ >= 4.0))",
+            "   +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [isnotnull(rating#_), (rating#_ >= 4.0)], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "FileScan": 1,
+            "Filter": 4,
+            "Project": 6
+          },
+          "operators": {
+            "FileScan": 1,
+            "Filter": 4,
+            "Project": 6
+          }
+        },
+        "fingerprint": "d6f571ea488909406a00125d28185aea48a1cfe168bddfb732218d16e569196b",
+        "result": [
+          48580,
+          211806.5,
+          503286.5
+        ],
+        "seconds": 0.2983282019999933
+      }
+    },
+    "partitions": {
+      "coalesce_original_one": {
+        "action_seconds": 0.8162750110000161,
+        "counts": [
+          100836
+        ],
+        "maximum": 100836,
+        "minimum": 100836,
+        "partitions": 1,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Coalesce 1",
+            "+- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Coalesce": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Coalesce": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "coalesce_two": {
+        "action_seconds": 0.7690599509999174,
+        "counts": [
+          50418,
+          50418
+        ],
+        "maximum": 50418,
+        "minimum": 50418,
+        "partitions": 2,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Coalesce 2",
+            "+- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=_]",
+            "   +- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Coalesce": 1,
+            "Exchange": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Coalesce": 1,
+            "Exchange": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "original_movies": {
+        "action_seconds": 0.5911161040000934,
+        "counts": [
+          9742
+        ],
+        "maximum": 9742,
+        "minimum": 9742,
+        "partitions": 1,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "FileScan csv [movieId#_,title#_,genres#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movieId:int,title:string,genres:string>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "FileScan": 1
+          },
+          "operators": {
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": null
+      },
+      "original_ratings": {
+        "action_seconds": 2.23847921100014,
+        "counts": [
+          100836
+        ],
+        "maximum": 100836,
+        "minimum": 100836,
+        "partitions": 1,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "FileScan": 1
+          },
+          "operators": {
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "repartition_16": {
+        "action_seconds": 1.0334104139999454,
+        "counts": [
+          6302,
+          6302,
+          6302,
+          6302,
+          6303,
+          6303,
+          6303,
+          6303,
+          6302,
+          6302,
+          6302,
+          6302,
+          6302,
+          6302,
+          6302,
+          6302
+        ],
+        "maximum": 6303,
+        "minimum": 6302,
+        "partitions": 16,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Exchange RoundRobinPartitioning(16), REPARTITION_BY_NUM, [plan_id=_]",
+            "+- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "repartition_2": {
+        "action_seconds": 1.6158803110001827,
+        "counts": [
+          50418,
+          50418
+        ],
+        "maximum": 50418,
+        "minimum": 50418,
+        "partitions": 2,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Exchange RoundRobinPartitioning(2), REPARTITION_BY_NUM, [plan_id=_]",
+            "+- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "repartition_4": {
+        "action_seconds": 0.7882094929998402,
+        "counts": [
+          25209,
+          25209,
+          25209,
+          25209
+        ],
+        "maximum": 25209,
+        "minimum": 25209,
+        "partitions": 4,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=_]",
+            "+- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "repartition_8": {
+        "action_seconds": 0.9006072170000152,
+        "counts": [
+          12604,
+          12604,
+          12605,
+          12605,
+          12605,
+          12605,
+          12604,
+          12604
+        ],
+        "maximum": 12605,
+        "minimum": 12604,
+        "partitions": 8,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Exchange RoundRobinPartitioning(8), REPARTITION_BY_NUM, [plan_id=_]",
+            "+- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      },
+      "repartition_user": {
+        "action_seconds": 0.6098041840000406,
+        "counts": [
+          20150,
+          32476,
+          22708,
+          25502
+        ],
+        "maximum": 32476,
+        "minimum": 20150,
+        "partitions": 4,
+        "plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "Exchange hashpartitioning(userId#_, 4), REPARTITION_BY_NUM, [plan_id=_]",
+            "+- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1
+          }
+        },
+        "row_hash_sum": "743433953942828803070"
+      }
+    },
+    "scenario_peak_rss_bytes": {
+      "aqe_false": 770875392,
+      "aqe_true": 773496832,
+      "cache_materialize": 891330560,
+      "cache_release": 909455360,
+      "cached_1": 908369920,
+      "cached_2": 909025280,
+      "catalyst_folded": 828416000,
+      "catalyst_literal": 839688192,
+      "coalesce_original_one": 716562432,
+      "coalesce_two": 725262336,
+      "join_broadcast": 805085184,
+      "join_default": 788307968,
+      "join_sort_merge": 827367424,
+      "original_movies": 596987904,
+      "original_ratings": 573919232,
+      "repartition_16": 684187648,
+      "repartition_2": 629530624,
+      "repartition_4": 641327104,
+      "repartition_8": 664920064,
+      "repartition_user": 701751296,
+      "shuffle_16": 757243904,
+      "shuffle_2": 734437376,
+      "shuffle_4": 734961664,
+      "shuffle_8": 742301696,
+      "skew": 871407616,
+      "source_validation": 557928448,
+      "startup_and_smoke": 531255296,
+      "uncached_1": 887005184,
+      "uncached_2": 888840192
+    },
+    "settings_restored": true,
+    "shuffles": {
+      "shuffle_16": {
+        "actual_output_partitions": 16,
+        "configured_partitions": 16,
+        "executed_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- * HashAggregate (5)",
+            "   +- Exchange (4)",
+            "      +- * HashAggregate (3)",
+            "         +- * Project (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>",
+            "(2) Project [codegen id : 1]",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- *(2) HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "   +- Exchange hashpartitioning(userId#_, 16), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "      +- *(1) HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "         +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "            +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "nonempty_output_partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "rows": 610,
+        "seconds": 0.8674516060000315
+      },
+      "shuffle_2": {
+        "actual_output_partitions": 2,
+        "configured_partitions": 2,
+        "executed_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- * HashAggregate (5)",
+            "   +- Exchange (4)",
+            "      +- * HashAggregate (3)",
+            "         +- * Project (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>",
+            "(2) Project [codegen id : 1]",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- *(2) HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "   +- Exchange hashpartitioning(userId#_, 2), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "      +- *(1) HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "         +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "            +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "nonempty_output_partitions": [
+          0,
+          1
+        ],
+        "rows": 610,
+        "seconds": 1.0380408969999735
+      },
+      "shuffle_4": {
+        "actual_output_partitions": 4,
+        "configured_partitions": 4,
+        "executed_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- * HashAggregate (5)",
+            "   +- Exchange (4)",
+            "      +- * HashAggregate (3)",
+            "         +- * Project (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>",
+            "(2) Project [codegen id : 1]",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- *(2) HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "   +- Exchange hashpartitioning(userId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "      +- *(1) HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "         +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "            +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "nonempty_output_partitions": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rows": 610,
+        "seconds": 0.3369685620000382
+      },
+      "shuffle_8": {
+        "actual_output_partitions": 8,
+        "configured_partitions": 8,
+        "executed_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- * HashAggregate (5)",
+            "   +- Exchange (4)",
+            "      +- * HashAggregate (3)",
+            "         +- * Project (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<userId:int,rating:double>",
+            "(2) Project [codegen id : 1]",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+        "initial_plan": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "+- *(2) HashAggregate(keys=[userId#_], functions=[count(1), sum(half#_)])",
+            "   +- Exchange hashpartitioning(userId#_, 8), ENSURE_REQUIREMENTS, [plan_id=_]",
+            "      +- *(1) HashAggregate(keys=[userId#_], functions=[partial_count(1), partial_sum(half#_)])",
+            "         +- *(1) Project [userId#_, cast((rating#_ * 2.0) as int) AS half#_]",
+            "            +- FileScan csv [userId#_,rating#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,rating:double>"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          },
+          "operators": {
+            "Exchange": 1,
+            "FileScan": 1,
+            "HashAggregate": 2,
+            "Project": 1
+          }
+        },
+        "nonempty_output_partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "rows": 610,
+        "seconds": 0.5383969269998943
+      }
+    },
+    "skew": {
+      "fingerprint": "67dd17b90a7148a6987e16290914059d19b21d2ef361b3b64e3a2f2a62dc1231",
+      "hot_key_count": 1792,
+      "layouts": {
+        "balanced_4": {
+          "action_seconds": 0.6922539129998313,
+          "counts": [
+            672,
+            448,
+            480,
+            448
+          ],
+          "maximum": 672,
+          "minimum": 448,
+          "partitions": 4,
+          "plan": {
+            "coalesced_read": false,
+            "excerpt": [
+              "== Physical Plan ==",
+              "AdaptiveSparkPlan isFinalPlan=false",
+              "+- Exchange hashpartitioning(key#_, 4), REPARTITION_BY_NUM, [plan_id=_]",
+              "   +- Project [id#_, (id#_ % 64) AS key#_]"
+            ],
+            "final_adaptive": false,
+            "final_operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            },
+            "operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            }
+          },
+          "row_hash_sum": null
+        },
+        "salted_4": {
+          "action_seconds": 0.3090041640000436,
+          "counts": [
+            65,
+            514,
+            733,
+            736
+          ],
+          "maximum": 736,
+          "minimum": 65,
+          "partitions": 4,
+          "plan": {
+            "coalesced_read": false,
+            "excerpt": [
+              "== Physical Plan ==",
+              "AdaptiveSparkPlan isFinalPlan=false",
+              "+- Exchange hashpartitioning(key#_, salt#_, 4), REPARTITION_BY_NUM, [plan_id=_]",
+              "   +- Project [id#_, CASE WHEN (id#_ < 1792) THEN 0 ELSE ((id#_ % 63) + 1) END AS key#_, (id#_ % 8) AS salt#_]"
+            ],
+            "final_adaptive": false,
+            "final_operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            },
+            "operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            }
+          },
+          "row_hash_sum": null
+        },
+        "skewed_16": {
+          "action_seconds": 0.47146584500001154,
+          "counts": [
+            18,
+            21,
+            16,
+            8,
+            16,
+            4,
+            12,
+            16,
+            20,
+            16,
+            12,
+            20,
+            33,
+            1804,
+            20,
+            12
+          ],
+          "maximum": 1804,
+          "minimum": 4,
+          "partitions": 16,
+          "plan": {
+            "coalesced_read": false,
+            "excerpt": [
+              "== Physical Plan ==",
+              "AdaptiveSparkPlan isFinalPlan=false",
+              "+- Exchange hashpartitioning(key#_, 16), REPARTITION_BY_NUM, [plan_id=_]",
+              "   +- Project [id#_, CASE WHEN (id#_ < 1792) THEN 0 ELSE ((id#_ % 63) + 1) END AS key#_]"
+            ],
+            "final_adaptive": false,
+            "final_operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            },
+            "operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            }
+          },
+          "row_hash_sum": null
+        },
+        "skewed_4": {
+          "action_seconds": 0.39715580200004297,
+          "counts": [
+            87,
+            1845,
+            60,
+            56
+          ],
+          "maximum": 1845,
+          "minimum": 56,
+          "partitions": 4,
+          "plan": {
+            "coalesced_read": false,
+            "excerpt": [
+              "== Physical Plan ==",
+              "AdaptiveSparkPlan isFinalPlan=false",
+              "+- Exchange hashpartitioning(key#_, 4), REPARTITION_BY_NUM, [plan_id=_]",
+              "   +- Project [id#_, CASE WHEN (id#_ < 1792) THEN 0 ELSE ((id#_ % 63) + 1) END AS key#_]"
+            ],
+            "final_adaptive": false,
+            "final_operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            },
+            "operators": {
+              "AdaptiveSparkPlan": 1,
+              "Exchange": 1,
+              "Project": 1
+            }
+          },
+          "row_hash_sum": null
+        }
+      },
+      "mitigated_plan": {
+        "coalesced_read": true,
+        "excerpt": [
+          "== Physical Plan ==",
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   +- *(2) HashAggregate(keys=[key#_], functions=[sum(1)])",
+          "      +- AQEShuffleRead coalesced",
+          "         +- ShuffleQueryStage 0",
+          "            +- Exchange hashpartitioning(key#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+          "               +- *(1) HashAggregate(keys=[key#_], functions=[partial_sum(1)])",
+          "                  +- *(1) Project [CASE WHEN (id#_ < 1792) THEN 0 ELSE ((id#_ % 63) + 1) END AS key#_]",
+          "+- == Initial Plan ==",
+          "   HashAggregate(keys=[key#_], functions=[sum(1)])",
+          "   +- Exchange hashpartitioning(key#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+          "      +- HashAggregate(keys=[key#_], functions=[partial_sum(1)])",
+          "         +- Project [CASE WHEN (id#_ < 1792) THEN 0 ELSE ((id#_ % 63) + 1) END AS key#_]"
+        ],
+        "final_adaptive": true,
+        "final_operators": {
+          "AQEShuffleRead": 1,
+          "AdaptiveSparkPlan": 1,
+          "Exchange": 1,
+          "HashAggregate": 2,
+          "Project": 1,
+          "ShuffleQueryStage": 1
+        },
+        "operators": {
+          "AQEShuffleRead": 1,
+          "AdaptiveSparkPlan": 1,
+          "Exchange": 2,
+          "HashAggregate": 4,
+          "Project": 2,
+          "ShuffleQueryStage": 1
+        }
+      }
+    },
+    "source": {
+      "duplicate_keys": 0,
+      "duplicate_movie_ids": 0,
+      "first_epoch": 828124615,
+      "high_ratings": 48580,
+      "invalid_movies": 0,
+      "invalid_ratings": 0,
+      "last_epoch": 1537799250,
+      "max_rating": 5.0,
+      "mean_rating": 3.501556983616962,
+      "min_rating": 0.5,
+      "missing_movie_rows": 0,
+      "missing_rating_rows": 0,
+      "missing_references": 0,
+      "movies": 9742,
+      "rated_movies": 9724,
+      "rating_categories": {
+        "high": 48580,
+        "low": 19073,
+        "medium": 33183
+      },
+      "rating_sum": 353083.0,
+      "ratings": 100836,
+      "top_movies": [
+        [
+          356,
+          329
+        ],
+        [
+          318,
+          317
+        ],
+        [
+          296,
+          307
+        ],
+        [
+          593,
+          279
+        ],
+        [
+          2571,
+          278
+        ],
+        [
+          260,
+          251
+        ],
+        [
+          480,
+          238
+        ],
+        [
+          110,
+          237
+        ],
+        [
+          589,
+          224
+        ],
+        [
+          527,
+          220
+        ]
+      ],
+      "top_users": [
+        [
+          414,
+          2698
+        ],
+        [
+          599,
+          2478
+        ],
+        [
+          474,
+          2108
+        ],
+        [
+          448,
+          1864
+        ],
+        [
+          274,
+          1346
+        ],
+        [
+          610,
+          1302
+        ],
+        [
+          68,
+          1260
+        ],
+        [
+          380,
+          1218
+        ],
+        [
+          606,
+          1115
+        ],
+        [
+          288,
+          1055
+        ]
+      ],
+      "unrated_movies": 18,
+      "users": 610
+    },
+    "task_metrics": {
+      "available": true,
+      "scenarios": {
+        "aqe_false": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 11655,
+          "shuffle_write_bytes": 11655,
+          "successful_tasks": 17
+        },
+        "aqe_true": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 11655,
+          "shuffle_write_bytes": 23310,
+          "successful_tasks": 3
+        },
+        "cache_materialize": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 3
+        },
+        "cached_1": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 2
+        },
+        "cached_2": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 2
+        },
+        "catalyst_folded": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 72,
+          "shuffle_write_bytes": 72,
+          "successful_tasks": 2
+        },
+        "catalyst_literal": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 72,
+          "shuffle_write_bytes": 72,
+          "successful_tasks": 2
+        },
+        "coalesce_original_one": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 0,
+          "successful_tasks": 1
+        },
+        "coalesce_two": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1673527,
+          "shuffle_write_bytes": 1673527,
+          "successful_tasks": 7
+        },
+        "join_broadcast": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 376964,
+          "shuffle_write_bytes": 376964,
+          "successful_tasks": 3
+        },
+        "join_default": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 376964,
+          "shuffle_write_bytes": 376964,
+          "successful_tasks": 3
+        },
+        "join_sort_merge": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1053655,
+          "shuffle_write_bytes": 1053655,
+          "successful_tasks": 6
+        },
+        "original_movies": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 59,
+          "shuffle_write_bytes": 59,
+          "successful_tasks": 5
+        },
+        "original_ratings": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 88,
+          "shuffle_write_bytes": 88,
+          "successful_tasks": 5
+        },
+        "repartition_16": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1679055,
+          "shuffle_write_bytes": 1679055,
+          "successful_tasks": 21
+        },
+        "repartition_2": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1673904,
+          "shuffle_write_bytes": 1673904,
+          "successful_tasks": 7
+        },
+        "repartition_4": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1673716,
+          "shuffle_write_bytes": 1673716,
+          "successful_tasks": 9
+        },
+        "repartition_8": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1673688,
+          "shuffle_write_bytes": 1673688,
+          "successful_tasks": 13
+        },
+        "repartition_user": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 1131167,
+          "shuffle_write_bytes": 1131167,
+          "successful_tasks": 9
+        },
+        "shuffle_16": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 11655,
+          "shuffle_write_bytes": 11655,
+          "successful_tasks": 17
+        },
+        "shuffle_2": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 8773,
+          "shuffle_write_bytes": 8773,
+          "successful_tasks": 3
+        },
+        "shuffle_4": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 5
+        },
+        "shuffle_8": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 10549,
+          "shuffle_write_bytes": 10549,
+          "successful_tasks": 9
+        },
+        "skew": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 10665,
+          "shuffle_write_bytes": 74789,
+          "successful_tasks": 54
+        },
+        "uncached_1": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 2
+        },
+        "uncached_2": {
+          "disk_spilled_bytes": 0,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 2
+        }
+      }
+    },
+    "times": {
+      "dataframe_setup_seconds": 0.4997082060001503,
+      "independent_csv_seconds": 1.0269164619999174,
+      "total_seconds": 27.760926154000117,
+      "unpersist_seconds": 0.008972428999868498
+    },
+    "wide_examples": {
+      "distinct": {
+        "coalesced_read": false,
+        "excerpt": [
+          "== Physical Plan ==",
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- HashAggregate(keys=[movieId#_], functions=[])",
+          "   +- Exchange hashpartitioning(movieId#_, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+          "      +- HashAggregate(keys=[movieId#_], functions=[])",
+          "         +- FileScan csv [movieId#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movieId:int>"
+        ],
+        "final_adaptive": false,
+        "final_operators": {
+          "AdaptiveSparkPlan": 1,
+          "Exchange": 1,
+          "FileScan": 1,
+          "HashAggregate": 2
+        },
+        "operators": {
+          "AdaptiveSparkPlan": 1,
+          "Exchange": 1,
+          "FileScan": 1,
+          "HashAggregate": 2
+        }
+      },
+      "order_by": {
+        "coalesced_read": false,
+        "excerpt": [
+          "== Physical Plan ==",
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- Sort [rating#_ ASC NULLS FIRST, userId#_ ASC NULLS FIRST, movieId#_ ASC NULLS FIRST], true, 0",
+          "   +- Exchange rangepartitioning(rating#_ ASC NULLS FIRST, userId#_ ASC NULLS FIRST, movieId#_ ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=_]",
+          "      +- FileScan csv [userId#_,movieId#_,rating#_,timestamp#_] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[<local-path>], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+        ],
+        "final_adaptive": false,
+        "final_operators": {
+          "AdaptiveSparkPlan": 1,
+          "Exchange": 1,
+          "FileScan": 1,
+          "Sort": 1
+        },
+        "operators": {
+          "AdaptiveSparkPlan": 1,
+          "Exchange": 1,
+          "FileScan": 1,
+          "Sort": 1
+        }
+      }
+    }
+  },
+  "peak_sampled_rss_bytes": {
+    "cgroup": 4440268800,
+    "combined": 909455360,
+    "jvm": 859172864,
+    "python": 53923840,
+    "python_worker_or_daemon": 48283648
+  },
+  "py4j": "0.10.9.9",
+  "pyspark": "4.3.0",
+  "python": "3.12.3",
+  "runtime_scratch_bytes": 4595712,
+  "sampled_loopback_listener_count": 5,
+  "scope": "Single sequential Stage 2E-5 run. Excerpts use explain output with paths and IDs shortened; no raw task logs are included. Successful-task metrics include diagnostic jobs attributed to their scenario, including any partition probes.",
+  "session_shutdown_seconds": 0.2532165840000289,
+  "spark": "4.3.0",
+  "startup_seconds": 10.044039184999974
+}

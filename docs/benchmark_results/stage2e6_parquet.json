@@ -1,0 +1,3590 @@
+{
+  "driver_max_heap_bytes": 805306368,
+  "java": "25.0.5.0.2+1-LTS",
+  "launcher_seconds": 80.49708188900013,
+  "listener_count": 4,
+  "measurement_scope": {
+    "historical_comparison": "Stage 2A DuckDB figures are a historical reference under different conditions.",
+    "plans": "Public Spark explain excerpts with runtime paths and plan IDs removed.",
+    "rss": "Sampled JVM and Python process group, with broader cgroup scope recorded separately.",
+    "task_inputs": "Spark successful-task bytes and records in the scenario job group, not physical device I/O.",
+    "timing": "One shared local SparkSession; first observation per workload and format is not a verified cold-cache measurement."
+  },
+  "parquet": {
+    "cached_frames": 0,
+    "configuration": {
+      "spark.sql.adaptive.enabled": "false",
+      "spark.sql.shuffle.partitions": "4",
+      "spark.sql.sources.partitionColumnTypeInference.enabled": "true"
+    },
+    "configured_repetitions": 3,
+    "conversions": {
+      "snappy": {
+        "movies": {
+          "allocated_directory_bytes": 286720,
+          "average_file_bytes": 131753.0,
+          "bidirectional_except_all": "equal",
+          "codec": "snappy",
+          "csv_to_parquet_ratio": 1.8393812664607259,
+          "data_bytes": 263506,
+          "data_files": 2,
+          "directory_file_bytes": 265594,
+          "file_bytes": [
+            131209,
+            132297
+          ],
+          "footer_codecs": [
+            "SNAPPY"
+          ],
+          "footer_rows": 9742,
+          "metadata_file_bytes": 2088,
+          "nullability_changes": [],
+          "percent_reduction": 45.63389231835737,
+          "readback_seconds": 1.2562790920001135,
+          "readback_setup_seconds": 0.20744448999994347,
+          "requested_partitions": 2,
+          "row_groups": 2,
+          "schema": [
+            [
+              "movieId",
+              "int"
+            ],
+            [
+              "title",
+              "string"
+            ],
+            [
+              "genres",
+              "string"
+            ]
+          ],
+          "validated_rows": 9742,
+          "write_seconds": 0.5550124790001973
+        },
+        "ratings": {
+          "allocated_directory_bytes": 991232,
+          "average_file_bytes": 486350.5,
+          "bidirectional_except_all": "equal",
+          "codec": "snappy",
+          "csv_to_parquet_ratio": 2.449762054320906,
+          "data_bytes": 972701,
+          "data_files": 2,
+          "directory_file_bytes": 980329,
+          "equivalent_source_aggregates": {
+            "duplicate_keys": 0,
+            "missing_rating_rows": 0,
+            "missing_references": 0,
+            "rated_movies": 9724,
+            "rating_sum": 353083.0,
+            "ratings": 100836,
+            "users": 610
+          },
+          "file_bytes": [
+            486179,
+            486522
+          ],
+          "footer_codecs": [
+            "SNAPPY"
+          ],
+          "footer_rows": 100836,
+          "metadata_file_bytes": 7628,
+          "nullability_changes": [],
+          "percent_reduction": 59.17970897474743,
+          "readback_seconds": 1.9229256650000934,
+          "readback_setup_seconds": 0.1489503650000188,
+          "requested_partitions": 2,
+          "row_groups": 2,
+          "schema": [
+            [
+              "userId",
+              "int"
+            ],
+            [
+              "movieId",
+              "int"
+            ],
+            [
+              "rating",
+              "double"
+            ],
+            [
+              "timestamp",
+              "bigint"
+            ]
+          ],
+          "validated_rows": 100836,
+          "write_seconds": 0.7534536830003162
+        }
+      },
+      "uncompressed": {
+        "movies": {
+          "allocated_directory_bytes": 405504,
+          "average_file_bytes": 192992.0,
+          "bidirectional_except_all": "equal",
+          "codec": "uncompressed",
+          "csv_to_parquet_ratio": 1.255720444370751,
+          "data_bytes": 385984,
+          "data_files": 2,
+          "directory_file_bytes": 389028,
+          "file_bytes": [
+            192157,
+            193827
+          ],
+          "footer_codecs": [
+            "UNCOMPRESSED"
+          ],
+          "footer_rows": 9742,
+          "metadata_file_bytes": 3044,
+          "nullability_changes": [],
+          "percent_reduction": 20.36444062984848,
+          "readback_seconds": 2.6014230780001526,
+          "readback_setup_seconds": 0.23577468900020904,
+          "requested_partitions": 2,
+          "row_groups": 2,
+          "schema": [
+            [
+              "movieId",
+              "int"
+            ],
+            [
+              "title",
+              "string"
+            ],
+            [
+              "genres",
+              "string"
+            ]
+          ],
+          "validated_rows": 9742,
+          "write_seconds": 2.289132230999712
+        },
+        "ratings": {
+          "allocated_directory_bytes": 1245184,
+          "average_file_bytes": 608426.0,
+          "bidirectional_except_all": "equal",
+          "codec": "uncompressed",
+          "csv_to_parquet_ratio": 1.9582381423542057,
+          "data_bytes": 1216852,
+          "data_files": 2,
+          "directory_file_bytes": 1226388,
+          "equivalent_source_aggregates": {
+            "duplicate_keys": 0,
+            "missing_rating_rows": 0,
+            "missing_references": 0,
+            "rated_movies": 9724,
+            "rating_sum": 353083.0,
+            "ratings": 100836,
+            "users": 610
+          },
+          "file_bytes": [
+            608405,
+            608447
+          ],
+          "footer_codecs": [
+            "UNCOMPRESSED"
+          ],
+          "footer_rows": 100836,
+          "metadata_file_bytes": 9536,
+          "nullability_changes": [],
+          "percent_reduction": 48.9336879733231,
+          "readback_seconds": 3.122037886000271,
+          "readback_setup_seconds": 0.18865533000007417,
+          "requested_partitions": 2,
+          "row_groups": 2,
+          "schema": [
+            [
+              "userId",
+              "int"
+            ],
+            [
+              "movieId",
+              "int"
+            ],
+            [
+              "rating",
+              "double"
+            ],
+            [
+              "timestamp",
+              "bigint"
+            ]
+          ],
+          "validated_rows": 100836,
+          "write_seconds": 1.5437416629997642
+        }
+      },
+      "zstd": {
+        "movies": {
+          "allocated_directory_bytes": 196608,
+          "average_file_bytes": 87549.5,
+          "bidirectional_except_all": "equal",
+          "codec": "zstd",
+          "csv_to_parquet_ratio": 2.768079772014689,
+          "data_bytes": 175099,
+          "data_files": 2,
+          "directory_file_bytes": 176495,
+          "file_bytes": [
+            87149,
+            87950
+          ],
+          "footer_codecs": [
+            "ZSTD"
+          ],
+          "footer_rows": 9742,
+          "metadata_file_bytes": 1396,
+          "nullability_changes": [],
+          "percent_reduction": 63.87387350212921,
+          "readback_seconds": 0.9970536840000932,
+          "readback_setup_seconds": 0.10326174300007551,
+          "requested_partitions": 2,
+          "row_groups": 2,
+          "schema": [
+            [
+              "movieId",
+              "int"
+            ],
+            [
+              "title",
+              "string"
+            ],
+            [
+              "genres",
+              "string"
+            ]
+          ],
+          "validated_rows": 9742,
+          "write_seconds": 0.4234703089996401
+        },
+        "ratings": {
+          "allocated_directory_bytes": 786432,
+          "average_file_bytes": 383424.5,
+          "bidirectional_except_all": "equal",
+          "codec": "zstd",
+          "csv_to_parquet_ratio": 3.1073731595138026,
+          "data_bytes": 766849,
+          "data_files": 2,
+          "directory_file_bytes": 772869,
+          "equivalent_source_aggregates": {
+            "duplicate_keys": 0,
+            "missing_rating_rows": 0,
+            "missing_references": 0,
+            "rated_movies": 9724,
+            "rating_sum": 353083.0,
+            "ratings": 100836,
+            "users": 610
+          },
+          "file_bytes": [
+            383261,
+            383588
+          ],
+          "footer_codecs": [
+            "ZSTD"
+          ],
+          "footer_rows": 100836,
+          "metadata_file_bytes": 6020,
+          "nullability_changes": [],
+          "percent_reduction": 67.81847725824903,
+          "readback_seconds": 1.614613737000127,
+          "readback_setup_seconds": 0.12786173299991788,
+          "requested_partitions": 2,
+          "row_groups": 2,
+          "schema": [
+            [
+              "userId",
+              "int"
+            ],
+            [
+              "movieId",
+              "int"
+            ],
+            [
+              "rating",
+              "double"
+            ],
+            [
+              "timestamp",
+              "bigint"
+            ]
+          ],
+          "validated_rows": 100836,
+          "write_seconds": 0.7091566600001897
+        }
+      }
+    },
+    "event_log_file_bytes": 10742209,
+    "layout_comparison": {
+      "16": {
+        "allocated_directory_bytes": 1253376,
+        "average_file_bytes": 70787.6875,
+        "bidirectional_except_all": "equal",
+        "codec": "snappy",
+        "csv_to_parquet_ratio": 2.1039022499498943,
+        "data_bytes": 1132603,
+        "data_files": 16,
+        "directory_file_bytes": 1141627,
+        "file_bytes": [
+          70617,
+          70625,
+          70667,
+          70671,
+          70696,
+          70720,
+          70721,
+          70789,
+          70794,
+          70831,
+          70833,
+          70837,
+          70911,
+          70929,
+          70945,
+          71017
+        ],
+        "footer_codecs": [
+          "SNAPPY"
+        ],
+        "footer_rows": 100836,
+        "metadata_file_bytes": 9024,
+        "nullability_changes": [],
+        "percent_reduction": 52.46927465266907,
+        "readback_seconds": 1.529806697999902,
+        "readback_setup_seconds": 0.08037372799981313,
+        "requested_partitions": 16,
+        "row_groups": 16,
+        "schema": [
+          [
+            "userId",
+            "int"
+          ],
+          [
+            "movieId",
+            "int"
+          ],
+          [
+            "rating",
+            "double"
+          ],
+          [
+            "timestamp",
+            "bigint"
+          ]
+        ],
+        "write_seconds": 1.1083735429997432
+      },
+      "2": {
+        "allocated_directory_bytes": 991232,
+        "average_file_bytes": 486350.5,
+        "bidirectional_except_all": "equal",
+        "codec": "snappy",
+        "csv_to_parquet_ratio": 2.449762054320906,
+        "data_bytes": 972701,
+        "data_files": 2,
+        "directory_file_bytes": 980329,
+        "equivalent_source_aggregates": {
+          "duplicate_keys": 0,
+          "missing_rating_rows": 0,
+          "missing_references": 0,
+          "rated_movies": 9724,
+          "rating_sum": 353083.0,
+          "ratings": 100836,
+          "users": 610
+        },
+        "file_bytes": [
+          486179,
+          486522
+        ],
+        "footer_codecs": [
+          "SNAPPY"
+        ],
+        "footer_rows": 100836,
+        "metadata_file_bytes": 7628,
+        "nullability_changes": [],
+        "percent_reduction": 59.17970897474743,
+        "readback_seconds": 1.9229256650000934,
+        "readback_setup_seconds": 0.1489503650000188,
+        "requested_partitions": 2,
+        "row_groups": 2,
+        "schema": [
+          [
+            "userId",
+            "int"
+          ],
+          [
+            "movieId",
+            "int"
+          ],
+          [
+            "rating",
+            "double"
+          ],
+          [
+            "timestamp",
+            "bigint"
+          ]
+        ],
+        "validated_rows": 100836,
+        "write_seconds": 0.7534536830003162
+      },
+      "4": {
+        "allocated_directory_bytes": 1040384,
+        "average_file_bytes": 252733.25,
+        "bidirectional_except_all": "equal",
+        "codec": "snappy",
+        "csv_to_parquet_ratio": 2.3571156545488177,
+        "data_bytes": 1010933,
+        "data_files": 4,
+        "directory_file_bytes": 1018877,
+        "file_bytes": [
+          252538,
+          252691,
+          252809,
+          252895
+        ],
+        "footer_codecs": [
+          "SNAPPY"
+        ],
+        "footer_rows": 100836,
+        "metadata_file_bytes": 7944,
+        "nullability_changes": [],
+        "percent_reduction": 57.57526797337347,
+        "readback_seconds": 1.7873936400001185,
+        "readback_setup_seconds": 0.10229939900000318,
+        "requested_partitions": 4,
+        "row_groups": 4,
+        "schema": [
+          [
+            "userId",
+            "int"
+          ],
+          [
+            "movieId",
+            "int"
+          ],
+          [
+            "rating",
+            "double"
+          ],
+          [
+            "timestamp",
+            "bigint"
+          ]
+        ],
+        "write_seconds": 0.7660809910003081
+      }
+    },
+    "matrix": [
+      {
+        "order": [
+          "csv",
+          "uncompressed",
+          "snappy",
+          "zstd"
+        ],
+        "repetition": 0,
+        "workload": "rating_total"
+      },
+      {
+        "order": [
+          "uncompressed",
+          "csv",
+          "zstd",
+          "snappy"
+        ],
+        "repetition": 1,
+        "workload": "rating_total"
+      },
+      {
+        "order": [
+          "snappy",
+          "zstd",
+          "csv",
+          "uncompressed"
+        ],
+        "repetition": 2,
+        "workload": "rating_total"
+      },
+      {
+        "order": [
+          "zstd",
+          "snappy",
+          "uncompressed",
+          "csv"
+        ],
+        "repetition": 3,
+        "workload": "rating_total"
+      },
+      {
+        "order": [
+          "uncompressed",
+          "snappy",
+          "zstd",
+          "csv"
+        ],
+        "repetition": 0,
+        "workload": "movie_id_projection"
+      },
+      {
+        "order": [
+          "snappy",
+          "uncompressed",
+          "csv",
+          "zstd"
+        ],
+        "repetition": 1,
+        "workload": "movie_id_projection"
+      },
+      {
+        "order": [
+          "zstd",
+          "csv",
+          "uncompressed",
+          "snappy"
+        ],
+        "repetition": 2,
+        "workload": "movie_id_projection"
+      },
+      {
+        "order": [
+          "csv",
+          "zstd",
+          "snappy",
+          "uncompressed"
+        ],
+        "repetition": 3,
+        "workload": "movie_id_projection"
+      },
+      {
+        "order": [
+          "snappy",
+          "zstd",
+          "csv",
+          "uncompressed"
+        ],
+        "repetition": 0,
+        "workload": "high_ratings"
+      },
+      {
+        "order": [
+          "zstd",
+          "snappy",
+          "uncompressed",
+          "csv"
+        ],
+        "repetition": 1,
+        "workload": "high_ratings"
+      },
+      {
+        "order": [
+          "csv",
+          "uncompressed",
+          "snappy",
+          "zstd"
+        ],
+        "repetition": 2,
+        "workload": "high_ratings"
+      },
+      {
+        "order": [
+          "uncompressed",
+          "csv",
+          "zstd",
+          "snappy"
+        ],
+        "repetition": 3,
+        "workload": "high_ratings"
+      },
+      {
+        "order": [
+          "zstd",
+          "csv",
+          "uncompressed",
+          "snappy"
+        ],
+        "repetition": 0,
+        "workload": "per_user"
+      },
+      {
+        "order": [
+          "csv",
+          "zstd",
+          "snappy",
+          "uncompressed"
+        ],
+        "repetition": 1,
+        "workload": "per_user"
+      },
+      {
+        "order": [
+          "uncompressed",
+          "snappy",
+          "zstd",
+          "csv"
+        ],
+        "repetition": 2,
+        "workload": "per_user"
+      },
+      {
+        "order": [
+          "snappy",
+          "uncompressed",
+          "csv",
+          "zstd"
+        ],
+        "repetition": 3,
+        "workload": "per_user"
+      },
+      {
+        "order": [
+          "csv",
+          "uncompressed",
+          "snappy",
+          "zstd"
+        ],
+        "repetition": 0,
+        "workload": "utc_2017"
+      },
+      {
+        "order": [
+          "uncompressed",
+          "csv",
+          "zstd",
+          "snappy"
+        ],
+        "repetition": 1,
+        "workload": "utc_2017"
+      },
+      {
+        "order": [
+          "snappy",
+          "zstd",
+          "csv",
+          "uncompressed"
+        ],
+        "repetition": 2,
+        "workload": "utc_2017"
+      },
+      {
+        "order": [
+          "zstd",
+          "snappy",
+          "uncompressed",
+          "csv"
+        ],
+        "repetition": 3,
+        "workload": "utc_2017"
+      },
+      {
+        "order": [
+          "uncompressed",
+          "snappy",
+          "zstd",
+          "csv"
+        ],
+        "repetition": 0,
+        "workload": "movie_join"
+      },
+      {
+        "order": [
+          "snappy",
+          "uncompressed",
+          "csv",
+          "zstd"
+        ],
+        "repetition": 1,
+        "workload": "movie_join"
+      },
+      {
+        "order": [
+          "zstd",
+          "csv",
+          "uncompressed",
+          "snappy"
+        ],
+        "repetition": 2,
+        "workload": "movie_join"
+      },
+      {
+        "order": [
+          "csv",
+          "zstd",
+          "snappy",
+          "uncompressed"
+        ],
+        "repetition": 3,
+        "workload": "movie_join"
+      }
+    ],
+    "observations": {
+      "high_ratings": {
+        "csv": [
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-csv-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.4030795290000242
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-csv-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.2781942739998158
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-csv-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.2272626809999565
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-csv-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.2019637580001472
+          }
+        ],
+        "snappy": [
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-snappy-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.37767138400022304
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-snappy-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.19686110500015275
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-snappy-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.1353618930002085
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-snappy-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.14207068300038372
+          }
+        ],
+        "uncompressed": [
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-uncompressed-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.19959479099998134
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-uncompressed-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.2068184120003025
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-uncompressed-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.17416786800004047
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-uncompressed-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.22552623100000346
+          }
+        ],
+        "zstd": [
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-zstd-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.11451360599994587
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-zstd-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.19612096000037127
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-zstd-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.2796837070000038
+          },
+          {
+            "fingerprint": "0b11cca3531a25b78884a9bb135304928f4887dccdd6962f480a45ece7302b5d",
+            "metric_group": "high_ratings-zstd-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.1541510219999509
+          }
+        ]
+      },
+      "movie_id_projection": {
+        "csv": [
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-csv-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.49312159700002667
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-csv-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.1772128249999696
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-csv-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.15174540099997103
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-csv-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.316801082999973
+          }
+        ],
+        "snappy": [
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-snappy-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.09862232699970264
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-snappy-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.2624795040001118
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-snappy-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.14627433399982692
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-snappy-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.09954914800027836
+          }
+        ],
+        "uncompressed": [
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-uncompressed-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.17196268300040174
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-uncompressed-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.1096139750002294
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-uncompressed-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.07651584799987177
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-uncompressed-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.11572235499988892
+          }
+        ],
+        "zstd": [
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-zstd-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.19878018500003236
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-zstd-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.08480498600010833
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-zstd-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.10567072799995003
+          },
+          {
+            "fingerprint": "658bebc9d512ba867dbf652f010fc8cd305d05a5f1dc5a585755a2a96b46e246",
+            "metric_group": "movie_id_projection-zstd-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.10821269100006248
+          }
+        ]
+      },
+      "movie_join": {
+        "csv": [
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-csv-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.7993884190000244
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-csv-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.6547614229998544
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-csv-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.6498915349998242
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-csv-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.4138605660000394
+          }
+        ],
+        "snappy": [
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-snappy-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.4223626300004071
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-snappy-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.41125835499997265
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-snappy-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.319440368999949
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-snappy-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.501086315000066
+          }
+        ],
+        "uncompressed": [
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-uncompressed-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 1.090331419999984
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-uncompressed-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.44466363599985925
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-uncompressed-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.32673379299967564
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-uncompressed-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.2850678260001587
+          }
+        ],
+        "zstd": [
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-zstd-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.4163378829998692
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-zstd-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.5364772360003371
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-zstd-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.2653869680002572
+          },
+          {
+            "fingerprint": "248adb7a7e299d7eaedcf4f4761a820f074be39dfb4e42011e3dffb506a40772",
+            "metric_group": "movie_join-zstd-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.6272744799998691
+          }
+        ]
+      },
+      "per_user": {
+        "csv": [
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-csv-0",
+            "repetition": 0,
+            "rows": 610,
+            "seconds": 0.5343279849998908
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-csv-1",
+            "repetition": 1,
+            "rows": 610,
+            "seconds": 0.38153414199996405
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-csv-2",
+            "repetition": 2,
+            "rows": 610,
+            "seconds": 0.24638269000024593
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-csv-3",
+            "repetition": 3,
+            "rows": 610,
+            "seconds": 0.3194876990000921
+          }
+        ],
+        "snappy": [
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-snappy-0",
+            "repetition": 0,
+            "rows": 610,
+            "seconds": 0.2841473739999856
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-snappy-1",
+            "repetition": 1,
+            "rows": 610,
+            "seconds": 0.20746199499990325
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-snappy-2",
+            "repetition": 2,
+            "rows": 610,
+            "seconds": 0.2068121929996778
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-snappy-3",
+            "repetition": 3,
+            "rows": 610,
+            "seconds": 0.22018278199993802
+          }
+        ],
+        "uncompressed": [
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-uncompressed-0",
+            "repetition": 0,
+            "rows": 610,
+            "seconds": 0.2505536319999919
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-uncompressed-1",
+            "repetition": 1,
+            "rows": 610,
+            "seconds": 0.1691735859999426
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-uncompressed-2",
+            "repetition": 2,
+            "rows": 610,
+            "seconds": 0.19102026099972136
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-uncompressed-3",
+            "repetition": 3,
+            "rows": 610,
+            "seconds": 0.22870322299968393
+          }
+        ],
+        "zstd": [
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-zstd-0",
+            "repetition": 0,
+            "rows": 610,
+            "seconds": 0.2871843180000724
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-zstd-1",
+            "repetition": 1,
+            "rows": 610,
+            "seconds": 0.17596636999996917
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-zstd-2",
+            "repetition": 2,
+            "rows": 610,
+            "seconds": 0.32358883899996727
+          },
+          {
+            "fingerprint": "5e1c179e13dce296c4a9ade4ec53390b3970de35b1bf4f93fe4b081b4e405254",
+            "metric_group": "per_user-zstd-3",
+            "repetition": 3,
+            "rows": 610,
+            "seconds": 0.16827115099977163
+          }
+        ]
+      },
+      "rating_total": {
+        "csv": [
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-csv-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.5966490730002079
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-csv-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.5593706380000185
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-csv-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.18090009200022905
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-csv-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.17296505800004525
+          }
+        ],
+        "snappy": [
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-snappy-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.10280458700026429
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-snappy-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.18610690800005614
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-snappy-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.09918239500029813
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-snappy-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.09241828500034899
+          }
+        ],
+        "uncompressed": [
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-uncompressed-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.15573347400004423
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-uncompressed-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.16684682200002499
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-uncompressed-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.16319651999992857
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-uncompressed-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.09189074300002176
+          }
+        ],
+        "zstd": [
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-zstd-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.08860757399997965
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-zstd-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.11612926699990567
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-zstd-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.10550733699983539
+          },
+          {
+            "fingerprint": "1fd3b5b02442cde258306b910bd536d88538ac618b3e494986722aac249760a7",
+            "metric_group": "rating_total-zstd-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.10849485899962019
+          }
+        ]
+      },
+      "utc_2017": {
+        "csv": [
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-csv-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.3331045030004134
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-csv-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.204132497000046
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-csv-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.19468035799991412
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-csv-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.161368104000303
+          }
+        ],
+        "snappy": [
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-snappy-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.11979624499963393
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-snappy-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.0821335820000968
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-snappy-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.13538655999991533
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-snappy-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.10485792500003299
+          }
+        ],
+        "uncompressed": [
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-uncompressed-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.17664574499985974
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-uncompressed-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.15512961000013092
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-uncompressed-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.11885899799972321
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-uncompressed-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.08797948499977792
+          }
+        ],
+        "zstd": [
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-zstd-0",
+            "repetition": 0,
+            "rows": 1,
+            "seconds": 0.08225592300004791
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-zstd-1",
+            "repetition": 1,
+            "rows": 1,
+            "seconds": 0.13555821399995693
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-zstd-2",
+            "repetition": 2,
+            "rows": 1,
+            "seconds": 0.12547522000022582
+          },
+          {
+            "fingerprint": "6322c6e3777d2c9f89c0dc5837061baab9def488420c09ff149b529fb3626c09",
+            "metric_group": "utc_2017-zstd-3",
+            "repetition": 3,
+            "rows": 1,
+            "seconds": 0.12529128799997125
+          }
+        ]
+      }
+    },
+    "partitioned": {
+      "action_seconds": 0.255966103999981,
+      "allocated_directory_bytes": 1056768,
+      "average_file_bytes": 34996.608695652176,
+      "bidirectional_except_all": "equal",
+      "codec": "snappy",
+      "csv_to_parquet_ratio": 2.9603936778967403,
+      "data_bytes": 804922,
+      "data_files": 23,
+      "directory_file_bytes": 811446,
+      "file_bytes": [
+        5175,
+        13194,
+        13780,
+        15862,
+        16637,
+        18240,
+        21490,
+        29280,
+        29345,
+        31483,
+        33025,
+        33849,
+        34916,
+        35927,
+        36234,
+        39222,
+        47539,
+        52210,
+        52571,
+        55362,
+        58258,
+        65598,
+        65725
+      ],
+      "footer_codecs": [
+        "SNAPPY"
+      ],
+      "footer_rows": 100836,
+      "metadata_file_bytes": 6524,
+      "nullability_changes": [],
+      "percent_reduction": 66.22070883793853,
+      "plan": {
+        "coalesced_read": false,
+        "excerpt": [
+          "== Physical Plan ==",
+          "* HashAggregate (6)",
+          "+- Exchange (5)",
+          "   +- * HashAggregate (4)",
+          "      +- * Project (3)",
+          "            +- Scan parquet  (1)",
+          "(1) Scan parquet ",
+          "PartitionFilters: [isnotnull(rating_year#_), (rating_year#_ = 2017)]",
+          "ReadSchema: struct<rating:double>",
+          "(3) Project [codegen id : 1]",
+          "(4) HashAggregate [codegen id : 1]",
+          "(5) Exchange",
+          "(6) HashAggregate [codegen id : 2]"
+        ],
+        "final_adaptive": false,
+        "final_operators": {
+          "Exchange": 2,
+          "HashAggregate": 4,
+          "Project": 2,
+          "Scan": 2
+        },
+        "operators": {
+          "Exchange": 2,
+          "HashAggregate": 4,
+          "Project": 2,
+          "Scan": 2
+        }
+      },
+      "readback_seconds": 2.821045841999876,
+      "readback_setup_seconds": 0.17735815000014554,
+      "requested_partitions": 2,
+      "result": [
+        8198,
+        54907
+      ],
+      "row_groups": 23,
+      "schema": [
+        [
+          "userId",
+          "int"
+        ],
+        [
+          "movieId",
+          "int"
+        ],
+        [
+          "rating",
+          "double"
+        ],
+        [
+          "timestamp",
+          "bigint"
+        ],
+        [
+          "rating_year",
+          "int"
+        ]
+      ],
+      "selected_year": 2017,
+      "write_seconds": 1.948937112999829,
+      "year_rows_and_half_star_sums": [
+        [
+          1996,
+          6040,
+          42714
+        ],
+        [
+          1997,
+          1916,
+          14284
+        ],
+        [
+          1998,
+          507,
+          3484
+        ],
+        [
+          1999,
+          2439,
+          18402
+        ],
+        [
+          2000,
+          10061,
+          68264
+        ],
+        [
+          2001,
+          3922,
+          27550
+        ],
+        [
+          2002,
+          3478,
+          25090
+        ],
+        [
+          2003,
+          4014,
+          28093
+        ],
+        [
+          2004,
+          3279,
+          22993
+        ],
+        [
+          2005,
+          5813,
+          39895
+        ],
+        [
+          2006,
+          4059,
+          28315
+        ],
+        [
+          2007,
+          7114,
+          47081
+        ],
+        [
+          2008,
+          4351,
+          31821
+        ],
+        [
+          2009,
+          4158,
+          28212
+        ],
+        [
+          2010,
+          2301,
+          15939
+        ],
+        [
+          2011,
+          1690,
+          12790
+        ],
+        [
+          2012,
+          4656,
+          33908
+        ],
+        [
+          2013,
+          1664,
+          12904
+        ],
+        [
+          2014,
+          1439,
+          10104
+        ],
+        [
+          2015,
+          6616,
+          46495
+        ],
+        [
+          2016,
+          6703,
+          49419
+        ],
+        [
+          2017,
+          8198,
+          54907
+        ],
+        [
+          2018,
+          6418,
+          43502
+        ]
+      ],
+      "years": [
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ]
+    },
+    "scan_plans": {
+      "csv": {
+        "high_ratings": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (6)",
+            "+- Exchange (5)",
+            "   +- * HashAggregate (4)",
+            "      +- * Project (3)",
+            "         +- * Filter (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)]",
+            "ReadSchema: struct<rating:double>",
+            "(2) Filter [codegen id : 1]",
+            "(3) Project [codegen id : 1]",
+            "(4) HashAggregate [codegen id : 1]",
+            "(5) Exchange",
+            "(6) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "movie_id_projection": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (4)",
+            "+- Exchange (3)",
+            "   +- * HashAggregate (2)",
+            "      +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "ReadSchema: struct<movieId:int>",
+            "(2) HashAggregate [codegen id : 1]",
+            "(3) Exchange",
+            "(4) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          }
+        },
+        "utc_2017": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (6)",
+            "+- Exchange (5)",
+            "   +- * HashAggregate (4)",
+            "      +- * Project (3)",
+            "         +- * Filter (2)",
+            "            +- Scan csv  (1)",
+            "(1) Scan csv ",
+            "PushedFilters: [IsNotNull(timestamp), GreaterThanOrEqual(timestamp,1483228800), LessThan(timestamp,1514764800)]",
+            "ReadSchema: struct<rating:double,timestamp:bigint>",
+            "(2) Filter [codegen id : 1]",
+            "(3) Project [codegen id : 1]",
+            "(4) HashAggregate [codegen id : 1]",
+            "(5) Exchange",
+            "(6) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        }
+      },
+      "snappy": {
+        "high_ratings": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (7)",
+            "+- Exchange (6)",
+            "   +- * HashAggregate (5)",
+            "      +- * Project (4)",
+            "         +- * Filter (3)",
+            "               +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)]",
+            "ReadSchema: struct<rating:double>",
+            "(3) Filter [codegen id : 1]",
+            "(4) Project [codegen id : 1]",
+            "(5) HashAggregate [codegen id : 1]",
+            "(6) Exchange",
+            "(7) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "movie_id_projection": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (5)",
+            "+- Exchange (4)",
+            "   +- * HashAggregate (3)",
+            "         +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "ReadSchema: struct<movieId:int>",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          }
+        },
+        "utc_2017": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (7)",
+            "+- Exchange (6)",
+            "   +- * HashAggregate (5)",
+            "      +- * Project (4)",
+            "         +- * Filter (3)",
+            "               +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "PushedFilters: [IsNotNull(timestamp), GreaterThanOrEqual(timestamp,1483228800), LessThan(timestamp,1514764800)]",
+            "ReadSchema: struct<rating:double,timestamp:bigint>",
+            "(3) Filter [codegen id : 1]",
+            "(4) Project [codegen id : 1]",
+            "(5) HashAggregate [codegen id : 1]",
+            "(6) Exchange",
+            "(7) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        }
+      },
+      "uncompressed": {
+        "high_ratings": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (7)",
+            "+- Exchange (6)",
+            "   +- * HashAggregate (5)",
+            "      +- * Project (4)",
+            "         +- * Filter (3)",
+            "               +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)]",
+            "ReadSchema: struct<rating:double>",
+            "(3) Filter [codegen id : 1]",
+            "(4) Project [codegen id : 1]",
+            "(5) HashAggregate [codegen id : 1]",
+            "(6) Exchange",
+            "(7) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "movie_id_projection": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (5)",
+            "+- Exchange (4)",
+            "   +- * HashAggregate (3)",
+            "         +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "ReadSchema: struct<movieId:int>",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          }
+        },
+        "utc_2017": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (7)",
+            "+- Exchange (6)",
+            "   +- * HashAggregate (5)",
+            "      +- * Project (4)",
+            "         +- * Filter (3)",
+            "               +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "PushedFilters: [IsNotNull(timestamp), GreaterThanOrEqual(timestamp,1483228800), LessThan(timestamp,1514764800)]",
+            "ReadSchema: struct<rating:double,timestamp:bigint>",
+            "(3) Filter [codegen id : 1]",
+            "(4) Project [codegen id : 1]",
+            "(5) HashAggregate [codegen id : 1]",
+            "(6) Exchange",
+            "(7) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        }
+      },
+      "zstd": {
+        "high_ratings": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (7)",
+            "+- Exchange (6)",
+            "   +- * HashAggregate (5)",
+            "      +- * Project (4)",
+            "         +- * Filter (3)",
+            "               +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,4.0)]",
+            "ReadSchema: struct<rating:double>",
+            "(3) Filter [codegen id : 1]",
+            "(4) Project [codegen id : 1]",
+            "(5) HashAggregate [codegen id : 1]",
+            "(6) Exchange",
+            "(7) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        },
+        "movie_id_projection": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (5)",
+            "+- Exchange (4)",
+            "   +- * HashAggregate (3)",
+            "         +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "ReadSchema: struct<movieId:int>",
+            "(3) HashAggregate [codegen id : 1]",
+            "(4) Exchange",
+            "(5) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "HashAggregate": 4,
+            "Scan": 2
+          }
+        },
+        "utc_2017": {
+          "coalesced_read": false,
+          "excerpt": [
+            "== Physical Plan ==",
+            "* HashAggregate (7)",
+            "+- Exchange (6)",
+            "   +- * HashAggregate (5)",
+            "      +- * Project (4)",
+            "         +- * Filter (3)",
+            "               +- Scan parquet  (1)",
+            "(1) Scan parquet ",
+            "PushedFilters: [IsNotNull(timestamp), GreaterThanOrEqual(timestamp,1483228800), LessThan(timestamp,1514764800)]",
+            "ReadSchema: struct<rating:double,timestamp:bigint>",
+            "(3) Filter [codegen id : 1]",
+            "(4) Project [codegen id : 1]",
+            "(5) HashAggregate [codegen id : 1]",
+            "(6) Exchange",
+            "(7) HashAggregate [codegen id : 2]"
+          ],
+          "final_adaptive": false,
+          "final_operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          },
+          "operators": {
+            "Exchange": 2,
+            "Filter": 2,
+            "HashAggregate": 4,
+            "Project": 2,
+            "Scan": 2
+          }
+        }
+      }
+    },
+    "scenario_peak_rss_bytes": {
+      "directory_filter_2017": 884043776,
+      "high_ratings-csv-0": 991653888,
+      "high_ratings-csv-1": 1023635456,
+      "high_ratings-csv-2": 1023766528,
+      "high_ratings-csv-3": 1051291648,
+      "high_ratings-snappy-0": 990998528,
+      "high_ratings-snappy-1": 1019572224,
+      "high_ratings-snappy-2": 1024421888,
+      "high_ratings-snappy-3": 1054699520,
+      "high_ratings-uncompressed-0": 991784960,
+      "high_ratings-uncompressed-1": 1020620800,
+      "high_ratings-uncompressed-2": 1024028672,
+      "high_ratings-uncompressed-3": 1043427328,
+      "high_ratings-zstd-0": 991260672,
+      "high_ratings-zstd-1": 1016164352,
+      "high_ratings-zstd-2": 1042903040,
+      "high_ratings-zstd-3": 1054568448,
+      "layout-16": 830885888,
+      "layout-4": 801677312,
+      "movie_id_projection-csv-0": 953118720,
+      "movie_id_projection-csv-1": 958099456,
+      "movie_id_projection-csv-2": 958230528,
+      "movie_id_projection-csv-3": 982085632,
+      "movie_id_projection-snappy-1": 954560512,
+      "movie_id_projection-snappy-2": 971075584,
+      "movie_id_projection-uncompressed-0": 919957504,
+      "movie_id_projection-uncompressed-2": 958361600,
+      "movie_id_projection-uncompressed-3": 988901376,
+      "movie_id_projection-zstd-0": 920219648,
+      "movie_id_projection-zstd-1": 958099456,
+      "movie_id_projection-zstd-3": 988639232,
+      "movie_join-csv-0": 1143377920,
+      "movie_join-csv-1": 1168281600,
+      "movie_join-csv-2": 1238274048,
+      "movie_join-csv-3": 1253740544,
+      "movie_join-snappy-0": 1088589824,
+      "movie_join-snappy-1": 1143902208,
+      "movie_join-snappy-2": 1253216256,
+      "movie_join-snappy-3": 1273401344,
+      "movie_join-uncompressed-0": 1097035776,
+      "movie_join-uncompressed-1": 1164480512,
+      "movie_join-uncompressed-2": 1238536192,
+      "movie_join-uncompressed-3": 1287802880,
+      "movie_join-zstd-0": 1089245184,
+      "movie_join-zstd-1": 1185845248,
+      "movie_join-zstd-2": 1186500608,
+      "movie_join-zstd-3": 1272352768,
+      "per_user-csv-0": 1085239296,
+      "per_user-csv-1": 1086812160,
+      "per_user-csv-2": 1088909312,
+      "per_user-csv-3": 1089957888,
+      "per_user-snappy-0": 1086550016,
+      "per_user-snappy-1": 1087598592,
+      "per_user-snappy-2": 1088385024,
+      "per_user-snappy-3": 1089040384,
+      "per_user-uncompressed-0": 1085894656,
+      "per_user-uncompressed-1": 1087860736,
+      "per_user-uncompressed-2": 1088253952,
+      "per_user-uncompressed-3": 1089302528,
+      "per_user-zstd-0": 1055092736,
+      "per_user-zstd-1": 1087205376,
+      "per_user-zstd-2": 1088778240,
+      "per_user-zstd-3": 1090351104,
+      "rating_total-csv-0": 885092352,
+      "rating_total-csv-1": 901345280,
+      "rating_total-csv-2": 902000640,
+      "rating_total-csv-3": 919433216,
+      "rating_total-snappy-1": 901869568,
+      "rating_total-snappy-2": 901869568,
+      "rating_total-uncompressed-0": 885485568,
+      "rating_total-uncompressed-1": 886403072,
+      "rating_total-uncompressed-2": 903442432,
+      "rating_total-uncompressed-3": 919302144,
+      "rating_total-zstd-0": 885878784,
+      "rating_total-zstd-3": 917860352,
+      "ratings-by-year": 861761536,
+      "snappy-movies": 698679296,
+      "snappy-ratings": 735903744,
+      "source_validation": 547115008,
+      "startup_and_smoke": 527110144,
+      "uncompressed-movies": 625704960,
+      "uncompressed-ratings": 672727040,
+      "utc_2017-csv-0": 1090744320,
+      "utc_2017-csv-1": 1091923968,
+      "utc_2017-csv-2": 1092579328,
+      "utc_2017-csv-3": 1093627904,
+      "utc_2017-snappy-0": 1091268608,
+      "utc_2017-snappy-1": 1092186112,
+      "utc_2017-uncompressed-0": 1091006464,
+      "utc_2017-uncompressed-1": 1091661824,
+      "utc_2017-uncompressed-2": 1092710400,
+      "utc_2017-uncompressed-3": 1093103616,
+      "utc_2017-zstd-1": 1092055040,
+      "utc_2017-zstd-2": 1092448256,
+      "utc_2017-zstd-3": 1092841472,
+      "zstd-movies": 750714880,
+      "zstd-ratings": 773783552
+    },
+    "source": {
+      "duplicate_keys": 0,
+      "duplicate_movie_ids": 0,
+      "first_epoch": 828124615,
+      "high_ratings": 48580,
+      "invalid_movies": 0,
+      "invalid_ratings": 0,
+      "last_epoch": 1537799250,
+      "max_rating": 5.0,
+      "mean_rating": 3.501556983616962,
+      "min_rating": 0.5,
+      "missing_movie_rows": 0,
+      "missing_rating_rows": 0,
+      "missing_references": 0,
+      "movies": 9742,
+      "rated_movies": 9724,
+      "rating_categories": {
+        "high": 48580,
+        "low": 19073,
+        "medium": 33183
+      },
+      "rating_sum": 353083.0,
+      "ratings": 100836,
+      "top_movies": [
+        [
+          356,
+          329
+        ],
+        [
+          318,
+          317
+        ],
+        [
+          296,
+          307
+        ],
+        [
+          593,
+          279
+        ],
+        [
+          2571,
+          278
+        ],
+        [
+          260,
+          251
+        ],
+        [
+          480,
+          238
+        ],
+        [
+          110,
+          237
+        ],
+        [
+          589,
+          224
+        ],
+        [
+          527,
+          220
+        ]
+      ],
+      "top_users": [
+        [
+          414,
+          2698
+        ],
+        [
+          599,
+          2478
+        ],
+        [
+          474,
+          2108
+        ],
+        [
+          448,
+          1864
+        ],
+        [
+          274,
+          1346
+        ],
+        [
+          610,
+          1302
+        ],
+        [
+          68,
+          1260
+        ],
+        [
+          380,
+          1218
+        ],
+        [
+          606,
+          1115
+        ],
+        [
+          288,
+          1055
+        ]
+      ],
+      "unrated_movies": 18,
+      "users": 610
+    },
+    "source_csv_bytes": {
+      "movies": 484688,
+      "ratings": 2382886
+    },
+    "source_sha256": {
+      "movies": "c47b783f23eb304413307e1bb05335e427737da20ec8d3c0e96335567dd5f3dc",
+      "ratings": "80da8b3393dae325bbba5a31f291a6ba55d8d4f4396de3c456f2c1635b1b70e8"
+    },
+    "task_metrics": {
+      "available": true,
+      "scenarios": {
+        "directory_filter_2017": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 1938,
+          "input_records": 8198,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "high_ratings-csv-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 48580,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "high_ratings-csv-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 48580,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "high_ratings-csv-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 48580,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "high_ratings-csv-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 48580,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "high_ratings-snappy-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 150537,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-snappy-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 150537,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-snappy-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 150537,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-snappy-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 150537,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-uncompressed-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 154560,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-uncompressed-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 154560,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-uncompressed-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 154560,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-uncompressed-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 154560,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-zstd-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 147447,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-zstd-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 147447,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-zstd-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 147447,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "high_ratings-zstd-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 147447,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "layout-16": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 7211334,
+          "input_records": 504180,
+          "input_tasks_with_metrics": 28,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 7820770,
+          "shuffle_write_bytes": 7820770,
+          "successful_tasks": 28
+        },
+        "layout-4": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 7177894,
+          "input_records": 504180,
+          "input_tasks_with_metrics": 16,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 7816150,
+          "shuffle_write_bytes": 7816150,
+          "successful_tasks": 16
+        },
+        "movie_id_projection-csv-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 77,
+          "shuffle_write_bytes": 77,
+          "successful_tasks": 2
+        },
+        "movie_id_projection-csv-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 77,
+          "shuffle_write_bytes": 77,
+          "successful_tasks": 2
+        },
+        "movie_id_projection-csv-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 77,
+          "shuffle_write_bytes": 77,
+          "successful_tasks": 2
+        },
+        "movie_id_projection-csv-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 77,
+          "shuffle_write_bytes": 77,
+          "successful_tasks": 2
+        },
+        "movie_id_projection-snappy-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-snappy-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-snappy-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-snappy-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-uncompressed-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-uncompressed-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-uncompressed-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-uncompressed-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-zstd-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-zstd-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-zstd-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_id_projection-zstd-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156,
+          "shuffle_write_bytes": 156,
+          "successful_tasks": 3
+        },
+        "movie_join-csv-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2867574,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 7,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156324,
+          "shuffle_write_bytes": 156324,
+          "successful_tasks": 7
+        },
+        "movie_join-csv-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2867574,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 7,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156324,
+          "shuffle_write_bytes": 156324,
+          "successful_tasks": 7
+        },
+        "movie_join-csv-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2867574,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 7,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156324,
+          "shuffle_write_bytes": 156324,
+          "successful_tasks": 7
+        },
+        "movie_join-csv-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2867574,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 7,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 156324,
+          "shuffle_write_bytes": 156324,
+          "successful_tasks": 7
+        },
+        "movie_join-snappy-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 23758,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-snappy-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 23758,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-snappy-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 23758,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-snappy-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 23758,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-uncompressed-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 24816,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-uncompressed-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 24816,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-uncompressed-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 24816,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-uncompressed-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 24816,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-zstd-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 22255,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-zstd-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 22255,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-zstd-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 22255,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "movie_join-zstd-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 22255,
+          "input_records": 110578,
+          "input_tasks_with_metrics": 9,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 245918,
+          "shuffle_write_bytes": 245918,
+          "successful_tasks": 9
+        },
+        "per_user-csv-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 5,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 5
+        },
+        "per_user-csv-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 5,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 5
+        },
+        "per_user-csv-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 5,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 5
+        },
+        "per_user-csv-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 5,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 9680,
+          "shuffle_write_bytes": 9680,
+          "successful_tasks": 5
+        },
+        "per_user-snappy-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-snappy-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-snappy-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-snappy-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-uncompressed-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-uncompressed-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-uncompressed-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-uncompressed-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-zstd-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-zstd-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-zstd-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "per_user-zstd-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 6,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 19419,
+          "shuffle_write_bytes": 19419,
+          "successful_tasks": 6
+        },
+        "rating_total-csv-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 76,
+          "shuffle_write_bytes": 76,
+          "successful_tasks": 2
+        },
+        "rating_total-csv-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 76,
+          "shuffle_write_bytes": 76,
+          "successful_tasks": 2
+        },
+        "rating_total-csv-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 76,
+          "shuffle_write_bytes": 76,
+          "successful_tasks": 2
+        },
+        "rating_total-csv-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 76,
+          "shuffle_write_bytes": 76,
+          "successful_tasks": 2
+        },
+        "rating_total-snappy-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-snappy-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-snappy-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-snappy-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10518,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-uncompressed-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-uncompressed-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-uncompressed-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-uncompressed-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 10952,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-zstd-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-zstd-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-zstd-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "rating_total-zstd-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 8854,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 152,
+          "shuffle_write_bytes": 152,
+          "successful_tasks": 3
+        },
+        "ratings-by-year": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 7270710,
+          "input_records": 605016,
+          "input_tasks_with_metrics": 20,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 6165107,
+          "shuffle_write_bytes": 6165107,
+          "successful_tasks": 20
+        },
+        "snappy-movies": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 1463720,
+          "input_records": 48710,
+          "input_tasks_with_metrics": 14,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 2269089,
+          "shuffle_write_bytes": 2269089,
+          "successful_tasks": 14
+        },
+        "snappy-ratings": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 7169694,
+          "input_records": 504180,
+          "input_tasks_with_metrics": 14,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 7818796,
+          "shuffle_write_bytes": 7818796,
+          "successful_tasks": 14
+        },
+        "uncompressed-movies": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 1465040,
+          "input_records": 48710,
+          "input_tasks_with_metrics": 14,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 2269089,
+          "shuffle_write_bytes": 2269089,
+          "successful_tasks": 14
+        },
+        "uncompressed-ratings": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 7170562,
+          "input_records": 504180,
+          "input_tasks_with_metrics": 14,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 7818796,
+          "shuffle_write_bytes": 7818796,
+          "successful_tasks": 14
+        },
+        "utc_2017-csv-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 8198,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "utc_2017-csv-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 8198,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "utc_2017-csv-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 8198,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "utc_2017-csv-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 2382886,
+          "input_records": 8198,
+          "input_tasks_with_metrics": 2,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 64,
+          "shuffle_write_bytes": 64,
+          "successful_tasks": 2
+        },
+        "utc_2017-snappy-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 14677,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-snappy-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 14677,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-snappy-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 14677,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-snappy-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 14677,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-uncompressed-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 16808,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-uncompressed-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 16808,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-uncompressed-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 16808,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-uncompressed-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 16808,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-zstd-0": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 12963,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-zstd-1": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 12963,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-zstd-2": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 12963,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "utc_2017-zstd-3": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 12963,
+          "input_records": 100836,
+          "input_tasks_with_metrics": 3,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 128,
+          "shuffle_write_bytes": 128,
+          "successful_tasks": 3
+        },
+        "zstd-movies": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 1461980,
+          "input_records": 48710,
+          "input_tasks_with_metrics": 14,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 2269089,
+          "shuffle_write_bytes": 2269089,
+          "successful_tasks": 14
+        },
+        "zstd-ratings": {
+          "disk_spilled_bytes": 0,
+          "input_bytes": 7166366,
+          "input_records": 504180,
+          "input_tasks_with_metrics": 14,
+          "memory_spilled_bytes": 0,
+          "shuffle_read_bytes": 7818796,
+          "shuffle_write_bytes": 7818796,
+          "successful_tasks": 14
+        }
+      }
+    },
+    "temporary_settings_restored": true,
+    "timing_summaries": {
+      "high_ratings": {
+        "csv": {
+          "first_seconds": 0.4030795290000242,
+          "max_seconds": 0.2781942739998158,
+          "median_seconds": 0.2272626809999565,
+          "min_seconds": 0.2019637580001472,
+          "repetitions": 3
+        },
+        "snappy": {
+          "first_seconds": 0.37767138400022304,
+          "max_seconds": 0.19686110500015275,
+          "median_seconds": 0.14207068300038372,
+          "min_seconds": 0.1353618930002085,
+          "repetitions": 3
+        },
+        "uncompressed": {
+          "first_seconds": 0.19959479099998134,
+          "max_seconds": 0.22552623100000346,
+          "median_seconds": 0.2068184120003025,
+          "min_seconds": 0.17416786800004047,
+          "repetitions": 3
+        },
+        "zstd": {
+          "first_seconds": 0.11451360599994587,
+          "max_seconds": 0.2796837070000038,
+          "median_seconds": 0.19612096000037127,
+          "min_seconds": 0.1541510219999509,
+          "repetitions": 3
+        }
+      },
+      "movie_id_projection": {
+        "csv": {
+          "first_seconds": 0.49312159700002667,
+          "max_seconds": 0.316801082999973,
+          "median_seconds": 0.1772128249999696,
+          "min_seconds": 0.15174540099997103,
+          "repetitions": 3
+        },
+        "snappy": {
+          "first_seconds": 0.09862232699970264,
+          "max_seconds": 0.2624795040001118,
+          "median_seconds": 0.14627433399982692,
+          "min_seconds": 0.09954914800027836,
+          "repetitions": 3
+        },
+        "uncompressed": {
+          "first_seconds": 0.17196268300040174,
+          "max_seconds": 0.11572235499988892,
+          "median_seconds": 0.1096139750002294,
+          "min_seconds": 0.07651584799987177,
+          "repetitions": 3
+        },
+        "zstd": {
+          "first_seconds": 0.19878018500003236,
+          "max_seconds": 0.10821269100006248,
+          "median_seconds": 0.10567072799995003,
+          "min_seconds": 0.08480498600010833,
+          "repetitions": 3
+        }
+      },
+      "movie_join": {
+        "csv": {
+          "first_seconds": 0.7993884190000244,
+          "max_seconds": 0.6547614229998544,
+          "median_seconds": 0.6498915349998242,
+          "min_seconds": 0.4138605660000394,
+          "repetitions": 3
+        },
+        "snappy": {
+          "first_seconds": 0.4223626300004071,
+          "max_seconds": 0.501086315000066,
+          "median_seconds": 0.41125835499997265,
+          "min_seconds": 0.319440368999949,
+          "repetitions": 3
+        },
+        "uncompressed": {
+          "first_seconds": 1.090331419999984,
+          "max_seconds": 0.44466363599985925,
+          "median_seconds": 0.32673379299967564,
+          "min_seconds": 0.2850678260001587,
+          "repetitions": 3
+        },
+        "zstd": {
+          "first_seconds": 0.4163378829998692,
+          "max_seconds": 0.6272744799998691,
+          "median_seconds": 0.5364772360003371,
+          "min_seconds": 0.2653869680002572,
+          "repetitions": 3
+        }
+      },
+      "per_user": {
+        "csv": {
+          "first_seconds": 0.5343279849998908,
+          "max_seconds": 0.38153414199996405,
+          "median_seconds": 0.3194876990000921,
+          "min_seconds": 0.24638269000024593,
+          "repetitions": 3
+        },
+        "snappy": {
+          "first_seconds": 0.2841473739999856,
+          "max_seconds": 0.22018278199993802,
+          "median_seconds": 0.20746199499990325,
+          "min_seconds": 0.2068121929996778,
+          "repetitions": 3
+        },
+        "uncompressed": {
+          "first_seconds": 0.2505536319999919,
+          "max_seconds": 0.22870322299968393,
+          "median_seconds": 0.19102026099972136,
+          "min_seconds": 0.1691735859999426,
+          "repetitions": 3
+        },
+        "zstd": {
+          "first_seconds": 0.2871843180000724,
+          "max_seconds": 0.32358883899996727,
+          "median_seconds": 0.17596636999996917,
+          "min_seconds": 0.16827115099977163,
+          "repetitions": 3
+        }
+      },
+      "rating_total": {
+        "csv": {
+          "first_seconds": 0.5966490730002079,
+          "max_seconds": 0.5593706380000185,
+          "median_seconds": 0.18090009200022905,
+          "min_seconds": 0.17296505800004525,
+          "repetitions": 3
+        },
+        "snappy": {
+          "first_seconds": 0.10280458700026429,
+          "max_seconds": 0.18610690800005614,
+          "median_seconds": 0.09918239500029813,
+          "min_seconds": 0.09241828500034899,
+          "repetitions": 3
+        },
+        "uncompressed": {
+          "first_seconds": 0.15573347400004423,
+          "max_seconds": 0.16684682200002499,
+          "median_seconds": 0.16319651999992857,
+          "min_seconds": 0.09189074300002176,
+          "repetitions": 3
+        },
+        "zstd": {
+          "first_seconds": 0.08860757399997965,
+          "max_seconds": 0.11612926699990567,
+          "median_seconds": 0.10849485899962019,
+          "min_seconds": 0.10550733699983539,
+          "repetitions": 3
+        }
+      },
+      "utc_2017": {
+        "csv": {
+          "first_seconds": 0.3331045030004134,
+          "max_seconds": 0.204132497000046,
+          "median_seconds": 0.19468035799991412,
+          "min_seconds": 0.161368104000303,
+          "repetitions": 3
+        },
+        "snappy": {
+          "first_seconds": 0.11979624499963393,
+          "max_seconds": 0.13538655999991533,
+          "median_seconds": 0.10485792500003299,
+          "min_seconds": 0.0821335820000968,
+          "repetitions": 3
+        },
+        "uncompressed": {
+          "first_seconds": 0.17664574499985974,
+          "max_seconds": 0.15512961000013092,
+          "median_seconds": 0.11885899799972321,
+          "min_seconds": 0.08797948499977792,
+          "repetitions": 3
+        },
+        "zstd": {
+          "first_seconds": 0.08225592300004791,
+          "max_seconds": 0.13555821399995693,
+          "median_seconds": 0.12547522000022582,
+          "min_seconds": 0.12529128799997125,
+          "repetitions": 3
+        }
+      }
+    },
+    "timings": {
+      "csv_query_setup_seconds": 0.23743373500019516,
+      "csv_setup_seconds": 0.3986192479997044,
+      "independent_validation_seconds": 0.9287047239999993,
+      "snappy_query_setup_seconds": 0.14564542299967798,
+      "total_seconds": 59.00674452799967,
+      "uncompressed_query_setup_seconds": 0.2145220639999934,
+      "zstd_query_setup_seconds": 0.16967138199970577
+    }
+  },
+  "peak_sampled_rss_bytes": {
+    "cgroup": 4506148864,
+    "combined": 1287802880,
+    "jvm": 1237811200,
+    "python": 55848960,
+    "python_worker_or_daemon": 51228672
+  },
+  "py4j": "0.10.9.9",
+  "pyspark": "4.3.0",
+  "python": "3.12.3",
+  "runtime_scratch_bytes": 18120704,
+  "session_shutdown_seconds": 1.0403745710000294,
+  "settings": {
+    "spark.default.parallelism": "2",
+    "spark.driver.memory": "768m",
+    "spark.master": "local[2]",
+    "spark.sql.session.timeZone": "UTC",
+    "spark.sql.shuffle.partitions": "4",
+    "spark.ui.enabled": "false"
+  },
+  "spark": "4.3.0",
+  "startup_seconds": 9.306006917000104
+}

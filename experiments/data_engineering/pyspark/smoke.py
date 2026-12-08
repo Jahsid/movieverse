@@ -159,7 +159,7 @@ def stop_group(process):
     return signals
 
 
-def execute(movielens=False, analytics=False):
+def execute(movielens=False, analytics=False, optimize=False, parquet=False, streaming=False):
     from pyspark import __version__
     from pyspark.sql import SparkSession, functions as F
     import py4j
@@ -169,6 +169,11 @@ def execute(movielens=False, analytics=False):
     if os.environ.get("HOME") != str(root) or os.environ.get("SPARK_CONF_DIR") != str(root / "conf"):
         raise ValueError("Start the Spark worker through the isolated launcher")
     target = settings(root, Path(sys.executable))
+    if optimize or parquet:
+        event_dir = root / "events"
+        event_dir.mkdir()
+        target.update({"spark.eventLog.enabled": "true", "spark.eventLog.dir": event_dir.as_uri(),
+                       "spark.eventLog.compress": "false"})
     started = time.monotonic()
     spark = SparkSession.builder.config(map=target).getOrCreate()
     startup_seconds = time.monotonic() - started
@@ -250,15 +255,40 @@ def execute(movielens=False, analytics=False):
 
             raw = Path(__file__).resolve().parents[3] / "data/raw"
             result["analytics"] = exercise(spark, raw)
+        if optimize:
+            from optimization import exercise
+
+            raw = Path(__file__).resolve().parents[3] / "data/raw"
+            result["optimization"] = exercise(spark, root, raw)
+        if parquet:
+            from parquet_benchmark import exercise
+
+            raw = Path(__file__).resolve().parents[3] / "data/raw"
+            result["parquet"] = exercise(spark, root, raw)
+        if streaming:
+            from streaming import exercise
+
+            raw = Path(__file__).resolve().parents[3] / "data/raw"
+            result["streaming"] = exercise(spark, root, raw)
     finally:
         started = time.monotonic()
         spark.stop()
     result["session_shutdown_seconds"] = time.monotonic() - started
+    if optimize:
+        from optimization_evidence import event_metrics
+
+        result["optimization"]["task_metrics"] = event_metrics(event_dir)
+    if parquet:
+        from optimization_evidence import event_metrics
+
+        result["parquet"]["task_metrics"] = event_metrics(event_dir, include_input=True)
+        result["parquet"]["event_log_file_bytes"] = sum(
+            path.stat().st_size for path in event_dir.rglob("*") if path.is_file())
     with (root / "worker-result.json").open("x") as report:
         json.dump(result, report)
 
 
-def run(python, java_home, movielens=False, analytics=False):
+def run(python, java_home, movielens=False, analytics=False, optimize=False, parquet=False, streaming=False):
     if (not python.is_absolute() or not python.is_file() or not java_home.is_absolute()
             or not (java_home / "bin/java").is_file()):
         raise ValueError("Supply an absolute Python interpreter and Java home")
@@ -275,6 +305,7 @@ def run(python, java_home, movielens=False, analytics=False):
     if not version.startswith("3.12."):
         raise ValueError("The Spark lab requires Python 3.12")
     peaks = defaultdict(int)
+    scenario_peaks = defaultdict(int)
     seen = set()
     cgroup = Path("/sys/fs/cgroup/memory.current")
     started = time.monotonic()
@@ -285,6 +316,12 @@ def run(python, java_home, movielens=False, analytics=False):
             command.append("--movielens")
         if analytics:
             command.append("--analytics")
+        if optimize:
+            command.append("--optimize")
+        if parquet:
+            command.append("--parquet")
+        if streaming:
+            command.append("--streaming")
         proc = subprocess.Popen(command,
                                 cwd=root, env=env, stdout=out, stderr=err, start_new_session=True)
         try:
@@ -299,6 +336,12 @@ def run(python, java_home, movielens=False, analytics=False):
                     totals["cgroup"] = int(cgroup.read_text())
                 for name, value in totals.items():
                     peaks[name] = max(peaks[name], value)
+                if optimize or parquet:
+                    try:
+                        scenario = (root / "current-scenario").read_text(encoding="ascii")
+                    except FileNotFoundError:
+                        scenario = "startup_and_smoke"
+                    scenario_peaks[scenario] = max(scenario_peaks[scenario], totals["combined"])
                 seen.update(listeners(processes, proc.pid))
                 if any(not ipaddress.ip_address(host).is_loopback for host, _ in seen):
                     raise RuntimeError("Spark opened a non-loopback listener")
@@ -307,7 +350,7 @@ def run(python, java_home, movielens=False, analytics=False):
                                          if row.startswith("MemAvailable:"))
                 if available_kib * 1024 < 512 * MIB:
                     raise RuntimeError("Available host memory fell below 512 MiB")
-                if totals["combined"] > MAX_RSS or now - started > (180 if analytics else 120):
+                if totals["combined"] > MAX_RSS or now - started > (300 if parquet or streaming else 240 if optimize else 180 if analytics else 120):
                     raise RuntimeError("Spark smoke exceeded its memory or time threshold")
                 if now - last_disk_check >= 2:
                     usage = int(subprocess.check_output(["/usr/bin/du", "-sB1", root], timeout=5).split()[0])
@@ -348,13 +391,20 @@ def run(python, java_home, movielens=False, analytics=False):
                                                                      timeout=5).split()[0]),
                   free_scratch_bytes=shutil.disk_usage(root).free,
                   launcher_seconds=time.monotonic() - started)
+    if optimize:
+        report["optimization"]["scenario_peak_rss_bytes"] = dict(scenario_peaks)
+    if parquet:
+        report["parquet"]["scenario_peak_rss_bytes"] = dict(scenario_peaks)
     (root / "smoke-evidence.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(f"SparkSession smoke passed. Evidence: {root / 'smoke-evidence.json'}")
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["--worker"], ["--worker", "--movielens"], ["--worker", "--analytics"]):
-        execute(movielens="--movielens" in sys.argv, analytics="--analytics" in sys.argv)
+    if sys.argv[1:] in (["--worker"], ["--worker", "--movielens"], ["--worker", "--analytics"],
+                       ["--worker", "--optimize"], ["--worker", "--parquet"], ["--worker", "--streaming"]):
+        execute(movielens="--movielens" in sys.argv, analytics="--analytics" in sys.argv,
+                optimize="--optimize" in sys.argv, parquet="--parquet" in sys.argv,
+                streaming="--streaming" in sys.argv)
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--python", required=True, type=Path)
@@ -362,9 +412,13 @@ if __name__ == "__main__":
         workload = parser.add_mutually_exclusive_group()
         workload.add_argument("--movielens", action="store_true", help="also verify the read-only MovieLens CSVs")
         workload.add_argument("--analytics", action="store_true", help="run the read-only SQL and DataFrame queries")
+        workload.add_argument("--optimize", action="store_true", help="run bounded Spark optimization exercises")
+        workload.add_argument("--parquet", action="store_true", help="run the bounded Parquet benchmark")
+        workload.add_argument("--streaming", action="store_true", help="run bounded file streaming")
         args = parser.parse_args()
         def interrupt(_signal, _frame):
             raise KeyboardInterrupt("Spark launcher interrupted")
 
         signal.signal(signal.SIGTERM, interrupt)
-        run(args.python, args.java_home, movielens=args.movielens, analytics=args.analytics)
+        run(args.python, args.java_home, movielens=args.movielens, analytics=args.analytics,
+            optimize=args.optimize, parquet=args.parquet, streaming=args.streaming)
