@@ -1,0 +1,623 @@
+{
+  "analytical_queries": {
+    "cleanup_signals": [],
+    "counts": {
+      "anti_movies": 18,
+      "full_rows": 100854,
+      "genre_rating_rows": 274480,
+      "genre_relationships": 22084,
+      "inner_movies": 9724,
+      "inner_rows": 100836,
+      "left_movies": 9742,
+      "left_rows": 100854,
+      "right_rows": 100836,
+      "semi_movies": 9724
+    },
+    "driver_max_heap_bytes": 805306368,
+    "java": "25.0.5.0.2+1-LTS",
+    "launcher_seconds": 63.98479834799991,
+    "peak_sampled_rss_bytes": {
+      "cgroup": 4449865728,
+      "combined": 1284620288,
+      "jvm": 1234731008,
+      "python": 51126272,
+      "python_worker_or_daemon": 51097600
+    },
+    "py4j": "0.10.9.9",
+    "python": "3.12.3",
+    "queries": {
+      "average_rating_by_user": {
+        "dataframe_seconds": 0.6105484750000869,
+        "preview": [
+          [
+            1,
+            232,
+            4.366379310344827
+          ],
+          [
+            2,
+            29,
+            3.9482758620689653
+          ],
+          [
+            3,
+            39,
+            2.4358974358974357
+          ]
+        ],
+        "rows": 610,
+        "sql_seconds": 0.34813359600002514
+      },
+      "by_month": {
+        "dataframe_seconds": 0.42452876600009404,
+        "preview": [
+          [
+            "1996-03",
+            58,
+            3.9827586206896552
+          ],
+          [
+            "1996-04",
+            165,
+            3.7393939393939393
+          ],
+          [
+            "1996-05",
+            832,
+            3.514423076923077
+          ]
+        ],
+        "rows": 267,
+        "sql_seconds": 0.4428707629999735
+      },
+      "by_year": {
+        "dataframe_seconds": 0.7382894880001913,
+        "preview": [
+          [
+            "1996",
+            6040,
+            3.5359271523178806
+          ],
+          [
+            "1997",
+            1916,
+            3.7275574112734864
+          ],
+          [
+            "1998",
+            507,
+            3.4358974358974357
+          ]
+        ],
+        "rows": 23,
+        "sql_seconds": 0.2928458179999325
+      },
+      "genre_movies": {
+        "dataframe_seconds": 2.89877020799986,
+        "preview": [
+          [
+            "(no genres listed)",
+            34
+          ],
+          [
+            "Action",
+            1828
+          ],
+          [
+            "Adventure",
+            1263
+          ]
+        ],
+        "rows": 20,
+        "sql_seconds": 0.5088148729996647
+      },
+      "genre_ratings": {
+        "dataframe_seconds": 1.157431953000014,
+        "preview": [
+          [
+            "(no genres listed)",
+            47,
+            3.4893617021276597
+          ],
+          [
+            "Action",
+            30635,
+            3.447984331646809
+          ],
+          [
+            "Adventure",
+            24161,
+            3.5086089151939075
+          ]
+        ],
+        "rows": 20,
+        "sql_seconds": 1.30108230299993
+      },
+      "highest_rated_movies": {
+        "dataframe_seconds": 0.6247987460001241,
+        "preview": [
+          [
+            318,
+            "Shawshank Redemption, The (1994)",
+            317,
+            4.429022082018927
+          ],
+          [
+            858,
+            "Godfather, The (1972)",
+            192,
+            4.2890625
+          ],
+          [
+            2959,
+            "Fight Club (1999)",
+            218,
+            4.272935779816514
+          ]
+        ],
+        "rows": 10,
+        "sql_seconds": 0.9378588419999687
+      },
+      "most_active_users": {
+        "dataframe_seconds": 0.5679224660002546,
+        "preview": [
+          [
+            414,
+            2698,
+            3.391957005189029,
+            0.5,
+            5.0
+          ],
+          [
+            599,
+            2478,
+            2.6420500403551253,
+            0.5,
+            5.0
+          ],
+          [
+            474,
+            2108,
+            3.398956356736243,
+            0.5,
+            5.0
+          ]
+        ],
+        "rows": 10,
+        "sql_seconds": 0.3877887090002332
+      },
+      "most_rated_movies": {
+        "dataframe_seconds": 1.1037906499996097,
+        "preview": [
+          [
+            356,
+            "Forrest Gump (1994)",
+            329,
+            4.164133738601824
+          ],
+          [
+            318,
+            "Shawshank Redemption, The (1994)",
+            317,
+            4.429022082018927
+          ],
+          [
+            296,
+            "Pulp Fiction (1994)",
+            307,
+            4.197068403908795
+          ]
+        ],
+        "rows": 10,
+        "sql_seconds": 0.5818480369998724
+      },
+      "overview": {
+        "dataframe_seconds": 1.5695031509999353,
+        "preview": [
+          [
+            9742,
+            9724,
+            18,
+            100836,
+            610,
+            353083.0,
+            3.501556983616962,
+            828124615,
+            1537799250
+          ]
+        ],
+        "rows": 1,
+        "sql_seconds": 1.2517192529999193
+      },
+      "popularity": {
+        "dataframe_seconds": 0.8162750820001747,
+        "preview": [
+          [
+            9742,
+            100836,
+            18
+          ]
+        ],
+        "rows": 1,
+        "sql_seconds": 1.0697116510000342
+      },
+      "positive_ratings": {
+        "dataframe_seconds": 0.572689832999913,
+        "preview": [
+          [
+            48580,
+            100836,
+            48.17723828791305
+          ]
+        ],
+        "rows": 1,
+        "sql_seconds": 0.4782984779999424
+      },
+      "rating_distribution": {
+        "dataframe_seconds": 0.8639402789999622,
+        "preview": [
+          [
+            0.5,
+            1370
+          ],
+          [
+            1.0,
+            2811
+          ],
+          [
+            1.5,
+            1791
+          ]
+        ],
+        "rows": 10,
+        "sql_seconds": 0.36693168900001183
+      },
+      "top_movies_by_genre": {
+        "dataframe_seconds": 1.4517504189998363,
+        "preview": [
+          [
+            "Action",
+            1,
+            2959,
+            "Fight Club (1999)",
+            218,
+            4.272935779816514
+          ],
+          [
+            "Action",
+            2,
+            58559,
+            "Dark Knight, The (2008)",
+            149,
+            4.238255033557047
+          ],
+          [
+            "Action",
+            3,
+            1197,
+            "Princess Bride, The (1987)",
+            142,
+            4.232394366197183
+          ]
+        ],
+        "rows": 56,
+        "sql_seconds": 1.1463598149998688
+      },
+      "unrated_movies": {
+        "dataframe_seconds": 0.502146324000023,
+        "preview": [
+          [
+            1076,
+            "Innocents, The (1961)"
+          ],
+          [
+            2939,
+            "Niagara (1953)"
+          ],
+          [
+            3338,
+            "For All Mankind (1989)"
+          ]
+        ],
+        "rows": 18,
+        "sql_seconds": 1.1012203069999487
+      }
+    },
+    "runtime_scratch_bytes": 32768,
+    "sampled_loopback_listener_count": 4,
+    "seconds": {
+      "dataframe_setup": 1.8413498479999362,
+      "independent_csv_reference": 1.6848187929999767,
+      "join_cardinalities": 5.81583783699989,
+      "spark_row_validation": 2.131287711999903,
+      "synthetic_actions": 4.762541440999939,
+      "total": 41.26803403900021
+    },
+    "session_shutdown_seconds": 0.9946436159998484,
+    "spark": "4.3.0",
+    "startup_seconds": 9.23169548199985,
+    "synthetic": {
+      "genre_bridge": [
+        [
+          1,
+          "Action"
+        ],
+        [
+          1,
+          "Comedy"
+        ],
+        [
+          2,
+          "(no genres listed)"
+        ],
+        [
+          3,
+          "(no genres listed)"
+        ],
+        [
+          4,
+          "(no genres listed)"
+        ]
+      ],
+      "genre_rating_rows": 4,
+      "joins": {
+        "anti_movies": 3,
+        "full_rows": 6,
+        "inner_movies": 1,
+        "inner_rows": 2,
+        "left_movies": 4,
+        "left_rows": 5,
+        "right_rows": 3,
+        "semi_movies": 1
+      },
+      "ties": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          2,
+          3
+        ]
+      ],
+      "unrated_nulls": [
+        [
+          2,
+          0,
+          null
+        ],
+        [
+          3,
+          0,
+          null
+        ],
+        [
+          4,
+          0,
+          null
+        ]
+      ]
+    },
+    "workload_seconds": 10.627428644000247
+  },
+  "movielens_dataframe": {
+    "action_seconds": {
+      "dataframe_setup_and_plan": 0.44650876799960315,
+      "distinct_id_samples": 1.410980496999855,
+      "high_rating_count": 0.7214298359999702,
+      "independent_csv_validation": 0.854438556000332,
+      "movie_show": 0.3751567120002619,
+      "movie_validation_action": 1.7109849510002277,
+      "rating_categories": 1.096953590999874,
+      "rating_show": 0.4421348430000762,
+      "rating_validation_action": 2.8290985499997987,
+      "reference_validation_action": 1.3248561290001817,
+      "repeated_high_rating_count": 0.36322524299976067,
+      "synthetic_quality_checks": 2.2381531589999213,
+      "top_movies": 0.45006188600018504,
+      "top_users": 0.6778174569999464,
+      "utc_timestamp_sample": 0.48245802400015236
+    },
+    "actual": {
+      "duplicate_keys": 0,
+      "duplicate_movie_ids": 0,
+      "first_epoch": 828124615,
+      "high_ratings": 48580,
+      "invalid_movies": 0,
+      "invalid_ratings": 0,
+      "last_epoch": 1537799250,
+      "max_rating": 5.0,
+      "mean_rating": 3.501556983616962,
+      "min_rating": 0.5,
+      "missing_movie_rows": 0,
+      "missing_rating_rows": 0,
+      "missing_references": 0,
+      "movies": 9742,
+      "rated_movies": 9724,
+      "rating_categories": {
+        "high": 48580,
+        "low": 19073,
+        "medium": 33183
+      },
+      "rating_sum": 353083.0,
+      "ratings": 100836,
+      "top_movies": [
+        [
+          356,
+          329
+        ],
+        [
+          318,
+          317
+        ],
+        [
+          296,
+          307
+        ],
+        [
+          593,
+          279
+        ],
+        [
+          2571,
+          278
+        ],
+        [
+          260,
+          251
+        ],
+        [
+          480,
+          238
+        ],
+        [
+          110,
+          237
+        ],
+        [
+          589,
+          224
+        ],
+        [
+          527,
+          220
+        ]
+      ],
+      "top_users": [
+        [
+          414,
+          2698
+        ],
+        [
+          599,
+          2478
+        ],
+        [
+          474,
+          2108
+        ],
+        [
+          448,
+          1864
+        ],
+        [
+          274,
+          1346
+        ],
+        [
+          610,
+          1302
+        ],
+        [
+          68,
+          1260
+        ],
+        [
+          380,
+          1218
+        ],
+        [
+          606,
+          1115
+        ],
+        [
+          288,
+          1055
+        ]
+      ],
+      "unrated_movies": 18,
+      "users": 610
+    },
+    "cleanup_signals": [],
+    "driver_max_heap_bytes": 805306368,
+    "java": "25.0.5.0.2+1-LTS",
+    "launcher_seconds": 36.6852116529999,
+    "peak_sampled_rss_bytes": {
+      "cgroup": 3897270272,
+      "combined": 724373504,
+      "jvm": 675524608,
+      "python": 52994048,
+      "python_worker_or_daemon": 51183616
+    },
+    "py4j": "0.10.9.9",
+    "python": "3.12.3",
+    "runtime_scratch_bytes": 49152,
+    "sampled_loopback_listener_count": 4,
+    "schemas": {
+      "movies": "struct<movieId:int,title:string,genres:string>",
+      "ratings": "struct<userId:int,movieId:int,rating:double,timestamp:bigint>"
+    },
+    "session_shutdown_seconds": 0.6788922469995669,
+    "spark": "4.3.0",
+    "startup_seconds": 9.117150278999816,
+    "synthetic_quality": {
+      "after_drop_missing": 4,
+      "after_key_deduplication": 4,
+      "filled_rating": 3.0,
+      "invalid": 3,
+      "malformed_csv_rejected": true,
+      "missing": 1,
+      "present": 4
+    },
+    "total_seconds": 15.68886885100028,
+    "workload_seconds": 9.664461901000323
+  },
+  "provenance": "Stage 2E-7 successful regression session outputs. These are separate observations from the original 2E-2, 2E-3 and 2E-4 runs.",
+  "session_smoke": {
+    "cleanup_signals": [],
+    "dataframe": {
+      "count": 3,
+      "mean_rating": 4.0,
+      "movies": 2,
+      "rating_sum": 12.0,
+      "users": 2
+    },
+    "driver_max_heap_bytes": 805306368,
+    "java": "25.0.5.0.2+1-LTS",
+    "launcher_seconds": 26.120113111000137,
+    "peak_sampled_rss_bytes": {
+      "cgroup": 3351539712,
+      "combined": 525225984,
+      "jvm": 489549824,
+      "python": 38748160,
+      "python_worker_or_daemon": 50126848
+    },
+    "py4j": "0.10.9.9",
+    "python": "3.12.3",
+    "runtime_scratch_bytes": 28672,
+    "sampled_loopback_listener_count": 4,
+    "schema": "struct<user_id:int,movie_id:int,rating:double>",
+    "session_shutdown_seconds": 0.9894961069999226,
+    "spark": "4.3.0",
+    "sql": {
+      "count": 3,
+      "mean_rating": 4.0,
+      "movies": 2,
+      "rating_sum": 12.0,
+      "users": 2
+    },
+    "startup_seconds": 11.66472805400008,
+    "worker_processes_observed": 2,
+    "worker_values": [
+      4,
+      9
+    ],
+    "worker_versions": [
+      "3.12.3"
+    ],
+    "workload_seconds": 11.750766686000134
+  }
+}

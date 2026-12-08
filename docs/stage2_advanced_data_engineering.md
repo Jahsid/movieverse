@@ -1,6 +1,6 @@
 # Stage 2 assessment: Advanced Data Engineering learning lab
 
-**Status:** Stage 2A and Stage 2B are complete in isolated labs. Stage 2B-7 passed a copied-project/dbt rebuild and read-only canonical comparison; a prior byte-level rewrite remains documented with unknown original hash and exact cause. Stages 2C Airflow and 2D Kafka are complete as isolated experiments. Stage 2E-1 is assessed below. Stage 2E-2 verified isolated PySpark 4.3.0 installation and a synthetic SparkSession smoke on the existing JDK. Stage 2E-3 verified the full read-only MovieLens DataFrame exercise in the same environment. See the [dbt experiment notes](../experiments/data_engineering/dbt/README.md) and [Stage 2B checkpoint](learning/stage2b_checkpoint.md). No experiment has been promoted; keep the serving application a modular monolith.
+**Status:** Stage 2A and Stage 2B are complete in isolated labs. Stage 2B-7 passed a copied-project/dbt rebuild and read-only canonical comparison; a prior byte-level rewrite remains documented with unknown original hash and exact cause. Stages 2C Airflow and 2D Kafka are complete as isolated experiments. Stage 2E-1 is assessed below. Stage 2E-2 verified isolated PySpark 4.3.0 installation and a synthetic SparkSession smoke on the existing JDK. Stage 2E completed its isolated PySpark experiments and final audit. Stage 2F awaits approval. See the [dbt experiment notes](../experiments/data_engineering/dbt/README.md) and [Stage 2B checkpoint](learning/stage2b_checkpoint.md). No experiment has been promoted; keep the serving application a modular monolith.
 
 ## Design rule
 
@@ -138,3 +138,21 @@ A `SparkSession` opens the entry point for DataFrames and SQL on the driver. Tra
 Structured Streaming runs incremental DataFrame queries with source offsets and checkpoints. Kafka integration requires `org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0` and its JVM dependencies. The guide covers broker 0.10.0 and higher, so Kafka 4.4.0 is within its documented broker range. The actual pinned pair still needs a bounded interoperability test. Spark tracks source offsets in its checkpoint. A writable sink and crash behavior must be checked independently before making delivery claims. [Structured Streaming Kafka integration](https://spark.apache.org/docs/4.3.0/streaming/structured-streaming-kafka-integration.html)
 
 Use investigation thresholds of **2 GiB sampled Spark process-tree RSS** and **3 GiB combined with Kafka** during any later integration, with **2 GiB scratch** for installation and the bounded runtime combined. Inspect actual package and extracted disk usage first. Record cgroup scope and abort if memory or disk approaches the threshold or repeated instability occurs. Roll back by stopping the active query and SparkSession, reaping only owned JVM/Python processes, verifying loopback listeners closed, and removing only reviewed disposable paths after preserving sanitized evidence. Source CSVs, canonical databases, system Java and serving dependencies stay outside the experiment. The Stage 2E-2 smoke passed on the documented OpenJDK 25.0.5.0.2 and Python 3.12.3. The actual fixture configuration used four shuffle partitions to verify the approved smoke settings. Later phases require separate approval. [Runbook](../experiments/data_engineering/pyspark/README.md)
+
+## Proposed Stage 2F closeout — read-only plan
+
+Stage 2E is complete. Stage 2F remains pending approval and is a cross-lab review. Stage 3 remains pending. [Stage 2E evidence index](benchmark_results/stage2e_evidence.md)
+
+| Stage | Acceptance evidence to review | Proposed disposition |
+|---|---|---|
+| 2A Parquet and DuckDB | Typed round trip, checksums, query parity, format and row-group evidence | Retain for offline analytics learning. Review a promotion only against a specific analytical requirement. |
+| 2B dbt | Ten models, 80 canonical tests, disposable rebuild, lineage and incremental reconciliation | Retain the isolated dbt lab and preserve the documented canonical-file incident. |
+| 2C Airflow | Seven-task pipeline, bounded backfill, retries, monitoring and recovery | Retain as workflow-orchestration learning. Keep it outside API startup. |
+| 2D Kafka | Historical replay, consumer commits, zero-lag reconciliation and abrupt-consumer recovery | Retain as the standalone event-streaming lab. Defer a live Spark connector exercise. |
+| 2E PySpark | Typed CSV, SQL parity, measured plans, Parquet and graceful streaming recovery | Retain as the local Spark lab. Distributed cluster and production streaming remain unverified. |
+
+1. Link the acceptance records and learning checkpoints for each lab. Audit source hashes, dependency files, launchers, cleanup ownership and core API boundaries.
+2. Separate reproducibility gaps from measured behavior. The Linux core regression remains pending. Plan a separately authorized isolated Python 3.12 run with safe database settings, and treat Windows records as historical. Do not recreate expired environments merely to improve the archive.
+3. Review storage, timings and reliability within their stated scopes. Keep local fixture timing separate from distributed operation, and Windows DuckDB measurements separate from the Spark format comparison. Document cases where plan evidence or scratch files did not survive.
+4. Review the Kafka–Spark deferral and other integration gaps. Promotion would require a concrete product use case and measured correctness, resource, failure and maintenance evidence. No tool is proposed for automatic promotion.
+5. Complete the independent exercises and use each checkpoint to prepare interview explanations. For Stage 3, propose a separate baseline for offline evaluation, dataset splits, model artifacts and reproducible training and evaluation. Preserve serving behavior until a Stage 3 implementation is approved.

@@ -211,3 +211,27 @@ The Stage 2E-3 exercise reconciled the live Spark results. Keep the original Sta
 Use temporary views, built-in DataFrame expressions and a separate standard-library reference. Compare bounded ordered results at the same grain and retain zero counts with null means for unrated movies. Use Stage 2B-style trimmed, deduplicated genre tokens and the unclassified sentinel; keep genre counts separate from unique rating counts. Apply the Stage 2A minimum of 50 ratings and deterministic sort order to the ranked comparisons. Reuse the existing local Spark resources with a 180-second analytical deadline. Keep timing comparisons descriptive and DuckDB evidence historical when the isolated environment is absent.
 
 The live three-way reconciliation passed for all fourteen queries. Retain the Stage 2A and 2B comparisons as historical semantic evidence. The analytical results matched the recorded movie ranking leaders and the genre bridge and fan-out totals. No DuckDB environment was installed or reused. [Timings and provenance](benchmarks.md#stage-2e-4-movielens-analytical-verification)
+
+Keep the bounded descriptor-sampling retry for the process-exit race seen during the standalone smoke. Recheck group membership before retrying and fail if a live process remains inaccessible. This change affects only the launcher monitor. The successful analytical and MovieLens runs supplied the verification evidence without another execution.
+
+## Stage 2E-5 isolate optimization settings and verify result equivalence
+
+Scope AQE, broadcast, CSV pushdown and shuffle changes to individual experiments and restore effective settings afterward. Keep the existing heap, local task slots and baseline shuffle count. Use independent per-key totals to verify the grouped, joined and cached workloads. Keep the synthetic skew fixture separate from MovieLens. Capture public explain output and summarize Spark 4.3 task events locally. Measure cache materialization separately and release cached data. The scenario order and small sample size limit performance conclusions.
+
+The live experiment retained the four-partition default. The single fixed-count comparison does not justify a tuning change. The final adaptive plan showed a coalesced shuffle read, both broadcast cases selected a broadcast hash join, and the controlled merge case selected sort-merge. The cached aggregates reconciled and the cache was released. CSV explain output listed pushed-filter candidates with both setting values, so the lab does not infer a physical CSV filtering effect from the plan alone. [Preserved evidence](benchmark_results/stage2e5_optimization.json)
+
+## Stage 2E-6 equivalent queries and disposable Parquet layouts
+
+Use Spark's bundled Parquet writer and footer metadata, keeping formats and codecs separate from canonical artifacts. Verify readbacks with bidirectional distributed multiset comparisons. Compare CSV and three two-file Parquet layouts with equivalent query semantics, one first observation and three rotated repetitions, four shuffle partitions, AQE disabled and no cache. Measure year-directory pruning and the 2/4/16-file Snappy layouts separately. Keep DuckDB and Windows findings historical.
+
+The verified matrix retained three repetitions and one separate first observation per pair. Use the partition-directory filter and task counters as evidence of the selected 2017 scan. Keep scan-reported pushed-filter candidates separate from unverified row-group skipping and hardware I/O. The first integration attempt exposed a Hadoop path-escaping defect in footer inspection for `rating_year=YYYY`. Passing a Java URI corrected it. The later Parquet-only run supplied the recorded results. [Benchmark evidence](benchmark_results/stage2e6_parquet.json)
+
+## Stage 2E-7 bounded file streaming and checkpoint compatibility
+
+Use immutable local input batches, isolated checkpoints and append-only Parquet for durable examples. Keep validation evidence and bounded event-ID deduplication separate. Demonstrate update and complete output only through small, compatible diagnostics. Use a separate controlled event-time fixture so late events and state eviction can be checked against actual progress. Defer live Kafka integration since the file source covers this milestone and the connector would require extra JVM artifacts and concurrent services.
+
+The live audit resumed the compatible checkpoint with the same query identity, read only newly published files, and preserved its output on the no-input restart. The window queries observed watermark drops and state cleanup. The deduplication query classified all three suppressed records as duplicate-ID drops, including the old repeat. Keep those operator-level results distinct. No live Kafka integration was performed. [Measured query progress](benchmark_results/stage2e7_streaming.json)
+
+## Stage 2E-8 retain PySpark as an isolated lab
+
+Keep the pinned workspace venv and check included allowance before restoration or live execution. Preserve only sanitized results in Git. Retain the local execution, format and checkpoint findings at their measured scope. Graceful file-query restart does not establish abrupt-crash recovery or permanent idempotency. Kafka–Spark integration remains deferred. The next Stage 2F review can assess whether any lab addresses a concrete application requirement. [PySpark checkpoint](learning/stage2e_checkpoint.md)

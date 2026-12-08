@@ -502,3 +502,102 @@ Independent CSV reference: 100,836 rating-level inner rows, 9,724 rated movies, 
 SparkSession startup took 12.467 s. Independent CSV reconciliation setup took 2.412 s, typed DataFrame and view setup took 2.851 s, Spark row validation took 2.435 s, and the six cardinality checks took 7.283 s. The analytical workload took 52.506 s including the reference and synthetic checks. Session stop took 0.993 s and total launcher time was 79.308 s including the original synthetic smoke. The driver heap was 768 MiB. Peak sampled combined RSS was 1,185.7 MiB, including JVM and Python processes. The cgroup sample peaked at 3.67 GiB and includes other Codespaces activity and cache. Runtime scratch allocation was 36 KiB before writing evidence. All sampled listeners were loopback-only and closed without forced cleanup.
 
 Each API ran once in one shared local session, with bounded result collection. Timings include Spark actions and may include reads, scheduling, and warm-up effects. RSS sampling can double-count shared pages or miss short peaks. These are initial observations. The historical DuckDB records used different runs and conditions, so the timings do not establish an engine or API speed comparison.
+
+The Stage 2E-4 query timings come from the successful analytical run in the initial live suite. The scratch JSON was available during that run and the table preserves its readings. The scratch directory expired before the standalone smoke retry on December 8. The later standalone run verifies shutdown and does not contribute to the analytical timings.
+
+## Stage 2E-5 Spark optimization verification
+
+Preflight found two logical CPUs, 5,300 MiB available RAM, 12,538 MiB workspace headroom, and 39,485 MiB scratch headroom. The existing Python 3.12.3, OpenJDK 25, PySpark 4.3.0 and Py4J 0.10.9.9 passed dependency verification. All 24 focused tests passed, including four sequential live integrations in 186.183 s. [Sanitized execution-plan and metric evidence](benchmark_results/stage2e5_optimization.json) [Runbook](../experiments/data_engineering/pyspark/README.md#stage-2e-5--partitions-plans-shuffles-and-cache)
+
+| Fixed shuffle partitions | Observed output partitions | Grouped action | Shuffle read / write bytes | Sampled combined RSS |
+|---:|---:|---:|---:|---:|
+| 2 | 2 | 1.038 s | 8,773 / 8,773 | 700.4 MiB |
+| 4 | 4 | 0.337 s | 9,680 / 9,680 | 700.9 MiB |
+| 8 | 8 | 0.538 s | 10,549 / 10,549 | 707.9 MiB |
+| 16 | 16 | 0.867 s | 11,655 / 11,655 | 722.2 MiB |
+
+Each fixed setting ran once with AQE disabled. All produced the same 610 user groups and fingerprint. With 16 configured shuffle partitions, AQE coalesced the final post-shuffle read to one partition in 0.324 s, versus 16 output partitions in 0.512 s with AQE off. The AQE event group recorded 11,655 read bytes and 23,310 write bytes, including the separate partition-count probe. Its measured action time excludes that probe. Zero memory or disk spill was recorded for the fixed shuffle and AQE cases.
+
+| Join | Final join operator | Grouped action | Shuffle read / write bytes | Sampled combined RSS |
+|---|---|---:|---:|---:|
+| Default | BroadcastHashJoin | 1.283 s | 376,964 / 376,964 | 751.8 MiB |
+| Explicit movie broadcast | BroadcastHashJoin | 0.742 s | 376,964 / 376,964 | 767.8 MiB |
+| Merge hint with AQE and autobroadcast disabled | SortMergeJoin | 1.155 s | 1,053,655 / 1,053,655 | 789.0 MiB |
+
+All three join runs matched the same 9,724 per-movie counts and half-star sums, covering 100,836 ratings totaling 353,083. The metrics include downstream aggregation. Broadcast distribution is not a shuffle byte field. No join conversion was observed for the default workload.
+
+Two uncached aggregates took 0.525 and 0.224 s. The separate cache materialization took 0.877 s. Two cached aggregates took 0.130 and 0.110 s with `InMemoryTableScan`; blocking unpersist took 0.009 s. The action order was fixed and shared JVM and filesystem warm-up. These small samples do not establish a best partition count or general cache speedup.
+
+SparkSession startup took 10.044 s, source validation and reference setup 1.027 s, and typed DataFrame setup 0.500 s. The optimization scenarios took 27.761 s. Session stop took 0.253 s and wall time including the original synthetic smoke was 50.437 s. The effective heap was 768 MiB. Peak combined sampled RSS was 867.3 MiB, peak cgroup memory was 4.14 GiB, and allocated runtime scratch was 4.38 MiB including event logs. Combined RSS is sampled across the lab process group and can double-count shared pages or miss brief peaks. Cgroup usage includes other activity and cache. Task metrics sum successful Spark event records in each scenario, including any diagnostic tasks.
+
+## Stage 2E-6 Spark Parquet verification
+
+Preflight found 2,867,574 Linux source CSV bytes, 5,253 MiB available RAM, 12,532 MiB workspace headroom and 39,467 MiB scratch headroom. The independent reference reconciled 100,836 ratings, 353,083 total stars, and 8,198 ratings in UTC year 2017 totaling 27,453.5 stars. All 30 focused tests passed across the initial suite and targeted Parquet rerun. The 96-action matrix reconciled. [Sanitized per-action records, plans and task metrics](benchmark_results/stage2e6_parquet.json). [Historical Stage 2A DuckDB evidence](benchmark_results/stage2a5_analysis.md)
+
+| Spark codec | Combined Parquet data bytes | Directory file bytes | CSV / Parquet ratio | Payload reduction | Write / exact readback seconds |
+|---|---:|---:|---:|---:|---:|
+| Uncompressed | 1,602,836 | 1,615,416 | 1.789× | 44.10% | 3.833 / 5.723 |
+| Snappy | 1,236,207 | 1,245,923 | 2.320× | 56.89% | 1.308 / 3.179 |
+| Zstandard | 941,948 | 949,364 | 3.044× | 67.15% | 1.133 / 2.612 |
+
+The denominator is 2,867,574 Linux CSV bytes. Each codec produced two movie files and two rating files with one row group per file. Footers confirmed the requested codec, and every dataset round-tripped with bidirectional `EXCEPT ALL`, unchanged logical types and no observed nullability changes. Directory file bytes include checksum and success files. The evidence records filesystem-allocated bytes separately.
+
+The historical Windows DuckDB 2.0.0 output payloads were 1,472,136, 938,669 and 667,517 bytes for uncompressed, Snappy and Zstandard. The earlier CSV total was 2,978,154 bytes. Different line endings affect the CSV denominator. Writer implementation, input order, file counts and compression settings affect output sizes. These results are separate observations from different workloads and environments.
+
+| Unordered file layout, Snappy ratings | Actual files | Data bytes | Average file bytes | Write / exact readback seconds |
+|---:|---:|---:|---:|---:|
+| 2 | 2 | 972,701 | 486,350.5 | 0.753 / 1.923 |
+| 4 | 4 | 1,010,933 | 252,733.3 | 0.766 / 1.787 |
+| 16 | 16 | 1,132,603 | 70,787.7 | 1.108 / 1.530 |
+
+The 16-file layout used about 16.4% more payload bytes than the two-file layout. The readback timings include Spark setup and exact validation and do not demonstrate a production small-file latency penalty. The UTC dataset contained 23 directories and 23 files from 1996 through 2018, totaling 804,922 payload bytes. The 2017 result was 8,198 ratings totaling 27,453.5 stars. The year arrived as an inferred integer. The plan included `PartitionFilters` for `rating_year = 2017`; the successful-task input counters were 1,938 bytes and 8,198 records for that action.
+
+| Workload | CSV | Uncompressed | Snappy | Zstandard |
+|---|---:|---:|---:|---:|
+| high ratings | 0.227 (0.202–0.278) | 0.207 (0.174–0.226) | 0.142 (0.135–0.197) | 0.196 (0.154–0.280) |
+| movie id projection | 0.177 (0.152–0.317) | 0.110 (0.077–0.116) | 0.146 (0.100–0.262) | 0.106 (0.085–0.108) |
+| movie join | 0.650 (0.414–0.655) | 0.327 (0.285–0.445) | 0.411 (0.319–0.501) | 0.536 (0.265–0.627) |
+| per user | 0.319 (0.246–0.382) | 0.191 (0.169–0.229) | 0.207 (0.207–0.220) | 0.176 (0.168–0.324) |
+| rating total | 0.181 (0.173–0.559) | 0.163 (0.092–0.167) | 0.099 (0.092–0.186) | 0.108 (0.106–0.116) |
+| utc 2017 | 0.195 (0.161–0.204) | 0.119 (0.088–0.155) | 0.105 (0.082–0.135) | 0.125 (0.125–0.136) |
+
+Values are median action seconds with min–max across three measured repetitions. The first observation per pair is stored separately in the evidence and is not a verified cold-cache run. There were 24 first observations and 72 measured repetitions. Format order was rotated and reversed. Spark used `local[2]`, 768 MiB heap, four shuffle partitions, UTC, AQE off and no cache. Input file layouts differ between CSV and Parquet. This shared-session experiment does not establish a universal format ranking.
+
+For the first measured narrow projection trial, `ReadSchema` requested only `movieId` for every format. Spark task input bytes were 2,382,886 for CSV, 10,952 uncompressed, 10,518 Snappy and 8,854 Zstandard, with 100,836 input records in every case. Threshold and date scans listed candidate pushed filters. The unpartitioned Parquet date and threshold trials reported all 100,836 input records. These metrics establish what Spark reported for the selected workloads. They do not establish specific row-group skipping or physical device reads. The historical Stage 2A sorted row-group experiment measured different data layouts and kept its own provenance.
+
+SparkSession startup took 9.306 s. Independent source and reference setup took 0.929 s, CSV DataFrame setup 0.399 s, and query construction took 0.146–0.237 s per format. The Parquet exercise took 59.007 s, session stop took 1.040 s, and the launcher took 80.497 s including the original synthetic smoke. Peak sampled combined RSS was 1,228.1 MiB and cgroup usage peaked at 4.20 GiB, including unrelated activity and cache. Scratch allocation was 17.28 MiB including 10.24 MiB of event-log files. RSS sampling can miss brief peaks and double-count shared pages.
+
+## Stage 2E-7 Spark file streaming verification
+
+Preflight verified both raw hashes, the existing pinned venv and dependencies, two logical CPUs, 5,249 MiB available RAM, 12,532 MiB workspace headroom and 39,425 MiB scratch headroom. The independent historical replay fixture contains 1,000 ratings totaling 3,669 stars. All 37 focused tests passed in 338.037 seconds, including six sequential live integrations. [Sanitized per-batch progress and reconciliation](benchmark_results/stage2e7_streaming.json)
+
+| Query run | Input rows by reported batch | Init / total seconds | Final checkpoint / state / Parquet bytes |
+|---|---|---:|---:|
+| Audit initial | 5, 4, 250, 250 | 0.516 / 7.542 | 5,525 / 0 / 97,763 |
+| Audit restart | 250, 250 | 0.031 / 1.715 | 8,259 / 0 / 177,765 |
+| Audit no-input restart | 0 | 0.033 / 0.145 | 8,259 / 0 / 177,765 |
+| Tumbling | 2, 2, 1, 1, 2, 1, 0 | 0.159 / 10.294 | 12,401 / 2,737 / 7,798 |
+| Sliding | 2, 2, 1, 1, 2, 1, 0 | 0.137 / 7.283 | 12,674 / 3,016 / 9,183 |
+| Dedup initial | 3, 0 | 0.095 / 2.491 | 3,617 / 926 / 11,257 |
+| Dedup restart | 2, 1, 2, 1, 0 | 0.018 / 4.335 | 11,890 / 2,380 / 33,884 |
+| Update diagnostic | 1, 1 | 0.139 / 2.659 | 3,708 / 915 / 0 |
+| Complete diagnostic | 1, 1 | 0.266 / 2.675 | 3,712 / 915 / 0 |
+
+Checkpoint bytes include state-store files. Values for restarts are cumulative directory snapshots. Each AvailableNow run terminated naturally. The evidence records per-batch durations, rates where reported, zero-input progress and post-termination check times. It does not infer a separate forced-stop duration for each query.
+
+The audit reported batch IDs 0–3 on initial execution, 4–5 after restart and a zero-input observation at ID 6. The sink remained at 1,009 rows after the empty restart. It contained 1,004 accepted rows totaling 3,686 stars and five rejected rows, one each for invalid rating, invalid timestamp, malformed JSON, missing field, and unsupported version. The 1,000 historical events covered seven users and 802 movies and reconciled the independent 3,669-star total and full logical fingerprint. Their user/movie IDs and UTC timestamps also matched.
+
+The tumbling and sliding queries each reported six input batches and one zero-input state batch. The early out-of-order (00:01 UTC) input contributed to the emitted window totals. Both queries had advanced to 00:22 UTC when the 00:03 UTC record arrived in batch 4 and reached 00:50 UTC in batch 6. One tumbling state-input row and two sliding state-input rows were reported dropped, because one event can expand to two sliding windows. Spark reported two and five removed state rows, respectively. The output matched two tumbling windows and five sliding windows. The deduplication progress reported three duplicate drops and zero watermark drops, with five state rows removed. It emitted six distinct event IDs from nine source rows, all for the same user/movie pair.
+
+SparkSession startup took 11.146 s, the streaming workload took 48.549 s, and session shutdown took 0.444 s. Launcher wall time was 72.732 s including the existing synthetic smoke. Effective driver heap was 768 MiB. Peak sampled combined JVM and Python RSS was 848.5 MiB, cgroup usage peaked at 3.46 GiB, and allocated scratch totaled 3.05 MiB before evidence write. The cgroup includes other activity and cache. RSS sampling can miss peaks and double-count shared pages. The results cover bounded local fixtures and graceful query restart. They establish neither abrupt-crash recovery nor permanent deduplication. Kafka integration is deferred.
+
+## Stage 2E closeout summary
+
+| Area | Verified result |
+|---|---|
+| Data processing | 100,836 ratings, 9,742 movies, 610 users, 9,724 rated movies, 18 unrated movies, 353,083 stars. Fourteen DataFrame and SQL pairs reconciled. |
+| Optimization | Fixed shuffle settings 2/4/8/16 produced the corresponding output counts. Broadcast hash and sort-merge joins matched independent sums. AQE coalesced 16 partitions to one. Salting reduced the largest synthetic four-partition bucket from 1,845 to 736. Cache materialization and cache reuse were measured separately. |
+| Parquet | 1,602,836 bytes uncompressed, 1,236,207 Snappy and 941,948 Zstandard. Zstandard payload was 67.15% smaller than Linux CSV. All 96 actions reconciled. Verified 2/4/16-file layouts and 23 UTC year directories. Year 2017 had 8,198 ratings totaling 27,453.5. |
+| Streaming | Audit runs read 509, 500 and zero rows. The sink contained 1,004 accepted and five rejected rows. The historical subset matched 1,000 events totaling 3,669. Two tumbling and five sliding windows reconciled with measured drops and cleanup. Nine deduplication inputs yielded six distinct events and three duplicate-ID drops. |
+
+The Parquet matrix includes three measured repetitions per pair and separately labeled first observations. Other workload figures are local fixture observations. Sampled JVM and Python RSS is separate from driver heap. Spark task input counters describe reader activity, with no hardware I/O measurement. DuckDB observations retain their historical provenance. The file-stream lifecycle covers graceful restart, and no Kafka integration or cluster-scale conclusion is claimed. [Evidence index](benchmark_results/stage2e_evidence.md)
