@@ -601,3 +601,7 @@ SparkSession startup took 11.146 s, the streaming workload took 48.549 s, and se
 | Streaming | Audit runs read 509, 500 and zero rows. The sink contained 1,004 accepted and five rejected rows. The historical subset matched 1,000 events totaling 3,669. Two tumbling and five sliding windows reconciled with measured drops and cleanup. Nine deduplication inputs yielded six distinct events and three duplicate-ID drops. |
 
 The Parquet matrix includes three measured repetitions per pair and separately labeled first observations. Other workload figures are local fixture observations. Sampled JVM and Python RSS is separate from driver heap. Spark task input counters describe reader activity, with no hardware I/O measurement. DuckDB observations retain their historical provenance. The file-stream lifecycle covers graceful restart, and no Kafka integration or cluster-scale conclusion is claimed. [Evidence index](benchmark_results/stage2e_evidence.md)
+
+## Stage 2F consolidated benchmark review
+
+The [unified evidence index](benchmark_results/stage2_evidence.md) compares scope, provenance and conclusions across Stage 1 PostgreSQL ETL, DuckDB/Parquet, dbt, Airflow, Kafka and PySpark, with links to exact retained measures. Row visits, output rows, throughput, memory and spill readings retain their source definitions. This is a consolidation of prior observations with fresh offline compatibility checks. There was no live rerun, conversion, database access or cross-engine speed ranking.

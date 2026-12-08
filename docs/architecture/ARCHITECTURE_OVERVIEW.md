@@ -91,3 +91,7 @@ The declarative base lives in `app/database/base.py`. Both the ORM models and ap
 ### ETL benchmark tools (Stage 1H)
 
 `scripts/benchmark_etl.py` creates deterministic, referentially valid CSV samples and changed variants, measures offline extraction/validation/transformation/fingerprinting, and can run each offline case in a fresh process. `scripts/benchmark_scenarios.py` coordinates initial, identical-replay and changed-replay calls to the existing ingestion service. `scripts/benchmark_postgres.py` is the guarded disposable-database lifecycle: dedicated URL and explicit opt-in, actual local database/role verification, empty-public-schema requirement, PostgreSQL advisory lock, Alembic head initialization and cleanup. These scripts are manual learning/performance tools; they are not imported by FastAPI and add no production-serving dependency. The [benchmark analysis](../benchmark_results/stage1h_analysis.md) contains the observed local matrix and limitations.
+
+## Stage 2 learning-lab boundary
+
+Stage 2F preserves the modular monolith and its operational PostgreSQL dependency. The experiments remain outside application requirements and startup. The [current-state diagram and technology dispositions](STAGE2_BOUNDARIES.md) describe the verified boundary and distinguish approved lab behavior from deferred integrations.
