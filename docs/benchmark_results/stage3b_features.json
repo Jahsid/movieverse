@@ -1,0 +1,467 @@
+{
+  "availability_audit": {
+    "catalog_movies_without_any_ratings": 18,
+    "catalog_movies_without_training_ratings": 2686,
+    "training_observed_movies": 7056,
+    "training_users_with_short_history": 1
+  },
+  "dataset": {
+    "cohort": {
+      "test": {
+        "evaluated_users": 9,
+        "exclusions": {
+          "cold_user": 106,
+          "short_history": 1
+        },
+        "held_out_users": 116
+      },
+      "validation": {
+        "evaluated_users": 14,
+        "exclusions": {
+          "cold_user": 69,
+          "short_history": 1
+        },
+        "held_out_users": 84
+      }
+    },
+    "contract_version": 1,
+    "cutoffs_utc": [
+      "2013-08-18T10:49:29+00:00",
+      "2016-03-22T08:26:11+00:00"
+    ],
+    "dataset_id": "movielens-latest-small:stage3a-frozen",
+    "logical_sha256": {
+      "movies": "586ef2cbc91a3d31b98a2c92db4aff6c9d308323379b6a2dcf5d78ee44b83235",
+      "ratings": "c55062e39f8482bab85765375d216e4803ff4b1c1796f98377a2fc3cf336a815"
+    },
+    "protocol": {
+      "expected_cutoffs_utc": [
+        "2013-08-18T10:49:29+00:00",
+        "2016-03-22T08:26:11+00:00"
+      ],
+      "files": {
+        "movies": [
+          "data/raw/movies.csv",
+          "c47b783f23eb304413307e1bb05335e427737da20ec8d3c0e96335567dd5f3dc"
+        ],
+        "ratings": [
+          "data/raw/ratings.csv",
+          "80da8b3393dae325bbba5a31f291a6ba55d8d4f4396de3c456f2c1635b1b70e8"
+        ]
+      },
+      "k": [
+        5,
+        10,
+        20
+      ],
+      "knn_seeds": 5,
+      "minimum_history": 5,
+      "random_seed": 314159,
+      "relevant_rating": 4,
+      "train_percent": 70,
+      "validation_end_percent": 80,
+      "version": 1
+    },
+    "quality": {
+      "blank_genre_rows": 0,
+      "duplicate_movie_keys": 0,
+      "duplicate_rating_keys": 0,
+      "invalid_records": 0,
+      "orphan_ratings": 0
+    },
+    "rating_sum": 353083.0,
+    "rows": {
+      "movies": 9742,
+      "ratings": 100836
+    },
+    "schema": {
+      "movies": {
+        "columns": {
+          "genres": "pipe-delimited string or blank",
+          "movieId": "positive int64",
+          "title": "nonblank string"
+        },
+        "key": [
+          "movieId"
+        ],
+        "nullable": [
+          "genres"
+        ]
+      },
+      "ratings": {
+        "columns": {
+          "movieId": "positive int64",
+          "rating": "decimal half stars [0.5, 5.0]",
+          "timestamp": "nonnegative UTC epoch seconds representable as datetime",
+          "userId": "positive int64"
+        },
+        "foreign_key": {
+          "movieId": "movies.movieId"
+        },
+        "key": [
+          "userId",
+          "movieId"
+        ],
+        "nullable": []
+      }
+    },
+    "sources": {
+      "movies": {
+        "byte_sha256": "c47b783f23eb304413307e1bb05335e427737da20ec8d3c0e96335567dd5f3dc",
+        "path": "data/raw/movies.csv"
+      },
+      "ratings": {
+        "byte_sha256": "80da8b3393dae325bbba5a31f291a6ba55d8d4f4396de3c456f2c1635b1b70e8",
+        "path": "data/raw/ratings.csv"
+      }
+    },
+    "splits": {
+      "test": {
+        "rows": 20168,
+        "sha256": "dbf0a68926327bcc63ad8474da70a2e1599aa62f7103508a898445422e5a4b32",
+        "utc_min_max": [
+          "2016-03-22T08:26:11+00:00",
+          "2018-09-24T14:27:30+00:00"
+        ]
+      },
+      "train": {
+        "rows": 70585,
+        "sha256": "b7bf5d4647321d0a8f65543c1a39a6f6f07b7844da673873fcf9f0b65545bb51",
+        "utc_min_max": [
+          "1996-03-29T18:36:55+00:00",
+          "2013-08-18T10:48:44+00:00"
+        ]
+      },
+      "validation": {
+        "rows": 10083,
+        "sha256": "94704c72d7eda89d7c63e8f890de464cda09fc63ead6aef0939fda72342aa86c",
+        "utc_min_max": [
+          "2013-08-18T10:49:29+00:00",
+          "2016-03-22T08:26:02+00:00"
+        ]
+      }
+    }
+  },
+  "feature_manifest_sha256": "740cc26ad535d4c60ac4f0094d0d25d5af0fd3715173d33adac19e5cebb11648",
+  "features": {
+    "configuration": {
+      "fitting_scope": "train only, timestamps strictly earlier than cutoff",
+      "metadata": "retrospective catalog; historical availability unverified",
+      "minimum_history": 5,
+      "relevant_rating": 4,
+      "variance_ddof": 0
+    },
+    "contract_version": 1,
+    "dataset_manifest_sha256": "620478fe701b62762b06a5efd0cfd906314ceceb3af77a440e1c64d8905b3d9a",
+    "genre_vocabulary": [
+      "(no genres listed)",
+      "Action",
+      "Adventure",
+      "Animation",
+      "Children",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Fantasy",
+      "Film-Noir",
+      "Horror",
+      "IMAX",
+      "Musical",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Thriller",
+      "War",
+      "Western"
+    ],
+    "provenance": {
+      "metadata": "movie grain; retrospective raw/derived metadata; no verified historical use",
+      "movies": "movie grain; train-fitted aggregate; scoring at or after reference only",
+      "users": "user grain; train-fitted aggregate; scoring at or after reference only"
+    },
+    "reference_epoch": 1376822969,
+    "reference_utc": "2013-08-18T10:49:29+00:00",
+    "schema": {
+      "metadata": {
+        "genre_indicators": {
+          "formula": "sorted unique active labels (implicit zeros)",
+          "nullable": false,
+          "source": "genres",
+          "type": "list"
+        },
+        "missing_release_year": {
+          "formula": "no parsed release year",
+          "nullable": false,
+          "source": "title",
+          "type": "bool"
+        },
+        "movie_id": {
+          "formula": "entity key",
+          "nullable": false,
+          "source": "movieId",
+          "type": "int"
+        },
+        "release_year": {
+          "formula": "trailing four-digit parenthesized year",
+          "nullable": true,
+          "source": "title",
+          "type": "int"
+        },
+        "unclassified_genre": {
+          "formula": "no classified genre labels",
+          "nullable": false,
+          "source": "genres",
+          "type": "bool"
+        }
+      },
+      "movies": {
+        "first_observed_utc": {
+          "formula": "UTC minimum",
+          "nullable": true,
+          "source": "timestamp",
+          "type": "str"
+        },
+        "interaction_count": {
+          "formula": "count",
+          "nullable": false,
+          "source": "rating rows",
+          "type": "int"
+        },
+        "last_observed_utc": {
+          "formula": "UTC maximum",
+          "nullable": true,
+          "source": "timestamp",
+          "type": "str"
+        },
+        "mean_rating": {
+          "formula": "mean",
+          "nullable": true,
+          "source": "rating",
+          "type": "float"
+        },
+        "movie_id": {
+          "formula": "entity key",
+          "nullable": false,
+          "source": "movieId",
+          "type": "int"
+        },
+        "positive_count": {
+          "formula": "count of stars >= 4",
+          "nullable": false,
+          "source": "rating",
+          "type": "int"
+        },
+        "positive_proportion": {
+          "formula": "positive_count / interaction_count",
+          "nullable": true,
+          "source": "rating",
+          "type": "float"
+        },
+        "rating_variance": {
+          "formula": "population variance",
+          "nullable": true,
+          "source": "rating",
+          "type": "float"
+        },
+        "training_observed": {
+          "formula": "interaction_count > 0",
+          "nullable": false,
+          "source": "rating rows",
+          "type": "bool"
+        }
+      },
+      "users": {
+        "first_observed_utc": {
+          "formula": "UTC minimum",
+          "nullable": true,
+          "source": "timestamp",
+          "type": "str"
+        },
+        "interaction_count": {
+          "formula": "count",
+          "nullable": false,
+          "source": "rating rows",
+          "type": "int"
+        },
+        "last_observed_utc": {
+          "formula": "UTC maximum",
+          "nullable": true,
+          "source": "timestamp",
+          "type": "str"
+        },
+        "maximum_rating": {
+          "formula": "maximum",
+          "nullable": false,
+          "source": "rating",
+          "type": "float"
+        },
+        "mean_rating": {
+          "formula": "mean",
+          "nullable": true,
+          "source": "rating",
+          "type": "float"
+        },
+        "minimum_rating": {
+          "formula": "minimum",
+          "nullable": false,
+          "source": "rating",
+          "type": "float"
+        },
+        "positive_count": {
+          "formula": "count of stars >= 4",
+          "nullable": false,
+          "source": "rating",
+          "type": "int"
+        },
+        "positive_proportion": {
+          "formula": "positive_count / interaction_count",
+          "nullable": true,
+          "source": "rating",
+          "type": "float"
+        },
+        "rating_stddev": {
+          "formula": "population standard deviation",
+          "nullable": false,
+          "source": "rating",
+          "type": "float"
+        },
+        "recency_seconds": {
+          "formula": "cutoff minus latest epoch",
+          "nullable": false,
+          "source": "timestamp",
+          "type": "int"
+        },
+        "sufficient_history": {
+          "formula": "interaction_count >= 5",
+          "nullable": false,
+          "source": "rating rows",
+          "type": "bool"
+        },
+        "user_id": {
+          "formula": "entity key",
+          "nullable": false,
+          "source": "userId",
+          "type": "int"
+        }
+      }
+    },
+    "tables": {
+      "metadata": {
+        "logical_sha256": "57eb91b465272242d4e2e0d414952d693ce2d844ab3f571895efe39f6c8206d1",
+        "missing": {
+          "genre_indicators": 0,
+          "missing_release_year": 0,
+          "movie_id": 0,
+          "release_year": 13,
+          "unclassified_genre": 0
+        },
+        "rows": 9742,
+        "unique_keys": 9742
+      },
+      "movies": {
+        "logical_sha256": "bd003a6fbfe22e93e59491e9e66c058b442f354d3504812a60d747e2307d6366",
+        "missing": {
+          "first_observed_utc": 2686,
+          "interaction_count": 0,
+          "last_observed_utc": 2686,
+          "mean_rating": 2686,
+          "movie_id": 0,
+          "positive_count": 0,
+          "positive_proportion": 2686,
+          "rating_variance": 2686,
+          "training_observed": 0
+        },
+        "rows": 9742,
+        "unique_keys": 9742
+      },
+      "users": {
+        "logical_sha256": "575d82625d0d739a97b29c3c5b984ddae3cab4d43b5564b8f078a08d08a7ed30",
+        "missing": {
+          "first_observed_utc": 0,
+          "interaction_count": 0,
+          "last_observed_utc": 0,
+          "maximum_rating": 0,
+          "mean_rating": 0,
+          "minimum_rating": 0,
+          "positive_count": 0,
+          "positive_proportion": 0,
+          "rating_stddev": 0,
+          "recency_seconds": 0,
+          "sufficient_history": 0,
+          "user_id": 0
+        },
+        "rows": 453,
+        "unique_keys": 453
+      }
+    },
+    "training_split_sha256": "b7bf5d4647321d0a8f65543c1a39a6f6f07b7844da673873fcf9f0b65545bb51"
+  },
+  "implementation": {
+    "dependencies": "stdlib",
+    "module_sha256": "e416c4a014925488a6594e106966f87ed38914930c25c7f8d552a73792256442",
+    "python": "3.14.2"
+  },
+  "runtime": {
+    "artifact_bytes": {
+      "metadata.json": 1334213,
+      "movies.json": 2411163,
+      "users.json": 161245
+    },
+    "process_rss_high_water_kib": 67488,
+    "seconds": {
+      "feature_validation": 0.08613480400003937,
+      "generation": 0.48882804599998053,
+      "source_validation": 1.5912246359999926
+    }
+  },
+  "verification": {
+    "artifact_bytes_identical": true,
+    "artifact_sha256": {
+      "metadata.json": "57eb91b465272242d4e2e0d414952d693ce2d844ab3f571895efe39f6c8206d1",
+      "movies.json": "bd003a6fbfe22e93e59491e9e66c058b442f354d3504812a60d747e2307d6366",
+      "users.json": "575d82625d0d739a97b29c3c5b984ddae3cab4d43b5564b8f078a08d08a7ed30"
+    },
+    "independent_entity_aggregates_reconciled": true,
+    "independent_training_rating_sum": 247439.5,
+    "independent_training_rows": 70585,
+    "rss_sample_interval_seconds": 0.05,
+    "rss_threshold_mib": 2048,
+    "runs": [
+      {
+        "artifact_bytes": {
+          "metadata.json": 1334213,
+          "movies.json": 2411163,
+          "users.json": 161245
+        },
+        "manifest_bytes": 11615,
+        "process_rss_high_water_kib": 67488,
+        "run": 1,
+        "sampled_peak_rss_kib": 67820,
+        "seconds": {
+          "feature_validation": 0.08613480400003937,
+          "generation": 0.48882804599998053,
+          "source_validation": 1.5912246359999926
+        },
+        "wall_seconds": 2.987508189000039
+      },
+      {
+        "artifact_bytes": {
+          "metadata.json": 1334213,
+          "movies.json": 2411163,
+          "users.json": 161245
+        },
+        "manifest_bytes": 11615,
+        "process_rss_high_water_kib": 67972,
+        "run": 2,
+        "sampled_peak_rss_kib": 68184,
+        "seconds": {
+          "feature_validation": 0.07776496600001792,
+          "generation": 0.43389040599998907,
+          "source_validation": 1.1518204879999985
+        },
+        "wall_seconds": 1.864547492999975
+      }
+    ]
+  }
+}

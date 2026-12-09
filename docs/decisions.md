@@ -239,3 +239,27 @@ Keep the pinned workspace venv and check included allowance before restoration o
 ## Stage 2F retain the modular monolith and keep learning tools isolated
 
 Retain PostgreSQL, SQLAlchemy, Alembic and the guarded Python ETL for their current serving, schema or ingestion responsibilities. Retain Parquet, DuckDB, dbt, Airflow, Kafka, PySpark and Structured Streaming as verified labs. Defer Kafka–Spark and production topology until a demonstrated need and separate approval. The isolated learning acceptance is complete. Establish a Linux regression baseline before changing inference, startup or serving. Isolated offline Stage 3 experiments may be proposed separately without application changes. [Disposition and current-state diagram](architecture/STAGE2_BOUNDARIES.md) · [Regression gate and deferred work](stage2_reproducibility.md)
+
+### Stage 3A — Freeze a global ranking protocol
+
+Use one global training snapshot for both validation and test, with ties assigned to the later partition. The evaluation measures future top-K ranking for users with at least five prior interactions and reachable positive labels. Eligibility and unreachable positives are reported alongside the scores. Candidate availability is approximated by train observations because MovieLens does not establish historical release and availability dates for every title. The sparse full-catalog cosine adapter remains an offline experiment. The intended-runtime Linux core regression remains required before changing inference or startup. [Protocol and reproduction](../experiments/ml_engineering/README.md)
+
+The frozen ranking run is the Stage 3A reference. Popularity had higher test NDCG@10 than the cosine adapter (0.0676 versus 0.0071), and only nine test users qualified. Preserve the protocol and report coverage when comparing later experiments. [Ranking evidence](benchmark_results/stage3a_baseline.md)
+
+### Stage 3B — Version entity snapshots with a fixed temporal reference
+
+Use standard-library JSON and hashed manifests for offline snapshots. Compute user and movie statistics strictly from the frozen training partition. Keep retrospective title and genre metadata separate because historical visibility is unverified. Export nulls for missing observed values and document post-cutoff use. Interaction-level model training requires a separate point-in-time contract. [Feature provenance and cold-start rules](stage3b_feature_contracts.md)
+
+The full MovieLens verification confirmed equal canonical artifact bytes over two runs and independently reconciled the 70,585 training interactions. Use the dataset and feature fingerprints as the Stage 3C input checks. [Verification evidence](benchmark_results/stage3b_features.json)
+
+### Stage 3C — Train sparse baselines against frozen inputs
+
+Build the rating matrix directly as canonical CSR, retain the Stage 3A ranking and metric code, and verify Stage 3B features without consuming them. Compare complete logical results and rankings in the same environment. Keep model identity separate from timing and execution metadata. [Training and provenance contract](stage3c_training.md)
+
+Two full training runs verified identical logical identity, exact Stage 3A regression and independently reconciled sparse state. Stage 3D may use the verified report schema as the input to a local ledger. [Training evidence](benchmark_results/stage3c_training.json)
+
+### Stage 3D — Keep run tracking local and separate from model promotion
+
+Use a versioned SQLite ledger in private scratch for transactions and indexed queries. Preserve validated reports and execution IDs, sanitize failures, and compare only matching evaluation contracts. Defer MLflow until a shared tracking service or stronger artifact-management requirements justify its added operational scope. [Architecture and assessment](stage3d_ledger.md)
+
+Historical import verification retained both original execution IDs and report hashes. UTC timestamps remain null because the source reports did not record them. Stage 3E can use the verified logical model identity as its artifact lineage key. [Ledger evidence](benchmark_results/stage3d_ledger.json)

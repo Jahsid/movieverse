@@ -605,3 +605,21 @@ The Parquet matrix includes three measured repetitions per pair and separately l
 ## Stage 2F consolidated benchmark review
 
 The [unified evidence index](benchmark_results/stage2_evidence.md) compares scope, provenance and conclusions across Stage 1 PostgreSQL ETL, DuckDB/Parquet, dbt, Airflow, Kafka and PySpark, with links to exact retained measures. Row visits, output rows, throughput, memory and spill readings retain their source definitions. This is a consolidation of prior observations with fresh offline compatibility checks. There was no live rerun, conversion, database access or cross-engine speed ranking.
+
+### Stage 3A temporal ranking baseline
+
+The [Stage 3A evidence](benchmark_results/stage3a_baseline.md) records the source and split audit, all validation and test ranking metrics, timing, RSS and deterministic repeat evidence. Ranking quality and conditional evaluation coverage are separate from serving behavior and latency.
+
+### Stage 3B feature contracts
+
+The focused suite passed 40 tests in 27.66 s on Python 3.14.2. Two full sequential materializations produced identical canonical feature bytes and matching logical manifests. Feature generation took 0.434–0.489 s, with a maximum sampled child RSS of 66.59 MiB. Each run wrote 3,906,621 bytes of feature data and an 11,615-byte report. [Measurement and reproduction context](stage3b_feature_contracts.md)
+
+### Stage 3C offline training
+
+All 56 focused tests passed in 1.60 seconds on Python 3.14.2. Both retained Stage 3B artifact sets verified before training. Two full runs took 3.694 s and 3.657 s wall time. Fitting and normalization took 0.011–0.012 s. Peak sampled RSS reached 238.41 MiB. The CSR arrays used 875,248 bytes and each report occupied about 11 KiB. Both runs exactly matched Stage 3A evaluation results. [Machine-readable measurements](benchmark_results/stage3c_training.json) [Training verification](stage3c_training.md)
+
+### Stage 3D ledger
+
+The focused suite passed 78 tests in 1.55 seconds. A single synthetic failed-run record used a 36,864-byte ledger and peaked at 23.57 MiB sampled RSS. The fixture demonstrates local storage and query overhead. Historical Stage 3C runtime measurements remain separate. [Timings and verification status](stage3d_ledger.md)
+
+The two-report historical ledger occupied 53,248 bytes and peaked at 23.45 MiB sampled RSS. Initialization took 2.417 ms, validation and registration took 1.193 ms and 4.560 ms, and fresh-process retrieval took 1.108 ms. Validation and test comparison took 0.133 ms and 0.109 ms with zero metric deltas. [Raw verification measurements](benchmark_results/stage3d_ledger.json)

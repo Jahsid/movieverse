@@ -1,0 +1,108 @@
+{
+  "import": {
+    "historical_runs_imported": 2,
+    "initialization_seconds": 0.002416932999949495,
+    "registration_seconds": 0.004560260000289418,
+    "sampled_peak_rss_kib": 23936,
+    "validation_seconds": 0.0011932090001209872,
+    "wall_seconds": 0.13871827299999495
+  },
+  "python": "3.14.2",
+  "reopen": {
+    "comparisons": {
+      "test": {
+        "all_metric_deltas_zero": true,
+        "contract_sha256": "4f889fe22e6cc1dddd3be767177a5a81881a125ba10670fb6865b87fb2702fbc",
+        "kind": "repeated_execution",
+        "seconds": 0.00010908200010817382
+      },
+      "validation": {
+        "all_metric_deltas_zero": true,
+        "contract_sha256": "dc61092315cdcb8923c4cb05be8957a5774f09c29bc285eb0b3a25913b5332ed",
+        "kind": "repeated_execution",
+        "seconds": 0.00013348799984669313
+      }
+    },
+    "conflict": "run ID conflict",
+    "filtered_history_seconds": 0.00019670199981192127,
+    "historical_ledger_bytes": 53248,
+    "historical_logical_records": 2,
+    "historical_runs": [
+      {
+        "ended_utc": null,
+        "experiment_id": "temporal-baselines",
+        "identity_sha256": "8560de8481c24c7252f4d19feb83cff371dacf2cac84c01abd5c830547e63e17",
+        "report_sha256": "2f53dfe94349cffa78a8c9f0b56e6b547b3b848e484532b89b92516c646d55e9",
+        "run_id": "9c27a16c1190440b8fc3f634a5389bce",
+        "runtime": {
+          "process_rss_high_water_kib": 243984,
+          "seconds": {
+            "dataset_validation": 1.460520686999871,
+            "environment_and_imports": 1.475822836999896,
+            "evaluation_excluding_ranking": 0.023063857999659376,
+            "feature_validation": 0.0044113589999597025,
+            "model_fitting_and_normalization": 0.01127011600010519,
+            "model_initialization": 0.026772598000206926,
+            "recommendation_generation": 0.13980615600030433,
+            "report_assembly": 0.038929127000074004,
+            "sparse_construction": 0.1136728439998933
+          },
+          "total_before_write_seconds": 3.3207861109999612
+        },
+        "started_utc": null
+      },
+      {
+        "ended_utc": null,
+        "experiment_id": "temporal-baselines",
+        "identity_sha256": "8560de8481c24c7252f4d19feb83cff371dacf2cac84c01abd5c830547e63e17",
+        "report_sha256": "6a6d62dd00eab4d321d603a6c65e6d1386a5b7691e5b62689e93ccea0be08af9",
+        "run_id": "81c3bb69912144139e46856c5f132d00",
+        "runtime": {
+          "process_rss_high_water_kib": 242764,
+          "seconds": {
+            "dataset_validation": 1.3849454539999897,
+            "environment_and_imports": 1.395186133999914,
+            "evaluation_excluding_ranking": 0.025385919999962425,
+            "feature_validation": 0.004103342000007615,
+            "model_fitting_and_normalization": 0.012000287999853754,
+            "model_initialization": 0.04000592399984271,
+            "recommendation_generation": 0.15300622299992028,
+            "report_assembly": 0.0417838999999276,
+            "sparse_construction": 0.09714457499990203
+          },
+          "total_before_write_seconds": 3.1805854720000752
+        },
+        "started_utc": null
+      }
+    ],
+    "idempotent_reimports": 2,
+    "incompatibility": "incompatible evaluation: relevant_rating",
+    "indexed_history": {
+      "dataset_sha256": "runs_dataset",
+      "evaluation_sha256": "runs_evaluation",
+      "identity_sha256": "runs_model_identity",
+      "training_sha256": "runs_training"
+    },
+    "logical_export_sha256": "c579e3f7f784f8b823dce0de826aa93b9192fbdcbae66c1b37e2876eaa914234",
+    "model_state": {
+      "csr_sha256": "0cd0ac869eb3b8522ad4278ac6f224f95f49c77f1e471500bc204cc5149b53b7",
+      "movies_sha256": "18d0942775adaaa3d6ff61d446d6e668d2222a087682addcea77aa0148182b85",
+      "popularity_sha256": "0fbbc05aee2c7b7db83c399fcd94820691947f886a49b0025b6dadbb61e3d366",
+      "users_sha256": "f688928a22482f3e798c63e8172768109d431beedfb5543210ecda4d10c6be84"
+    },
+    "prediction_signatures": {
+      "test": "b88cc22f411ab9e30791d69d2a4489d935832f0d072ecbc6b1d7a55fee793ac4",
+      "validation": "37cf3043a65571c21bd72ba0dd3129d04854e09872fd7e732ee04e61cd934a89"
+    },
+    "retrieval_seconds": 0.0011076219998358283,
+    "sampled_peak_rss_kib": 24008,
+    "synthetic_failure_categories": [
+      "configuration",
+      "dataset_fingerprint",
+      "feature_integrity"
+    ],
+    "synthetic_failure_ledger_bytes": 36864,
+    "wall_seconds": 0.10503893600025549
+  },
+  "sample_interval_seconds": 0.005
+}

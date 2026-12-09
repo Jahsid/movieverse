@@ -434,3 +434,19 @@ Entry HEAD `2cd9e30` matched the recorded upstream and directly followed `0caf8a
 Reviewed acceptance and provenance for all five completed labs. Rechecked raw hashes and dependency boundaries. Fresh offline checks passed for Kafka (47), PySpark (31 with six live skips) and Airflow (22 with five optional skips). No benchmark or lab service was rerun. The current-state architecture retains the modular monolith and all optional tools remain isolated. Linux core regression is a separate gate before core inference integration. No Stage 3 implementation began.
 
 [Acceptance evidence](benchmark_results/stage2_evidence.md) · [Architecture](architecture/STAGE2_BOUNDARIES.md) · [Environment and Linux regression gate](stage2_reproducibility.md) · [Unified checkpoint](learning/stage2_checkpoint.md) · [Resume evidence](career/stage2_resume_evidence.md) · [Stage 3 proposal](stage3_ml_engineering_plan.md)
+
+### Stage 3A — Temporal evaluation baseline
+
+The isolated experiment implements a frozen global temporal split and training-only popularity, seeded random and sparse cosine baselines. The full MovieLens CSV audit verified both Linux source fingerprints and split 100,836 ratings into 70,585 training, 10,083 validation and 20,168 test rows. Seventeen focused tests passed under Linux Python 3.14.2. The implementation preserves the existing FastAPI startup and inference paths. Two bounded ranking runs reproduced the complete logical report and ranking fingerprints. Fourteen validation users and nine test users qualified. The Python 3.14.2 core run hit Alembic collection errors and an independently reproduced TestClient stall. The diagnostic offline subset returned 81 passed, eight failed due to absent Alembic, and two skipped. The intended-runtime Linux serving gate remains open. [Experiment runbook](../experiments/ml_engineering/README.md) · [Evidence](benchmark_results/stage3a_baseline.md)
+
+### Stage 3B — Dataset contracts and temporal feature provenance
+
+Implemented typed CSV contracts, frozen Stage 3A split verification, JSON manifests, training-only entity aggregates and a separate retrospective metadata snapshot. All 40 focused tests passed, including the 17 existing ranking tests and 23 feature checks. Two full-data materializations reproduced the manifest fingerprints and canonical JSON bytes. Independent training totals and entity aggregates reconciled. [Full-data evidence](benchmark_results/stage3b_features.json) The Linux Python 3.12 serving gate remains open. [Stage 3B contracts and restoration assessment](stage3b_feature_contracts.md)
+
+### Stage 3C — Reproducible offline training
+
+Implemented a versioned training configuration and an offline entry point that verifies Stage 3A and 3B contracts before fitting. All 56 focused tests passed, including repeated synthetic model and prediction signature checks. Two full-data runs matched each other and the exact Stage 3A rankings and metrics. An independent CSV-derived CSR and popularity check matched the model-state signatures. [Runtime evidence](benchmark_results/stage3c_training.json) [Training pipeline](stage3c_training.md)
+
+### Stage 3D — Local experiment tracking
+
+Implemented a standard-library SQLite ledger for validated Stage 3C reports. All 78 focused tests passed, including conflict handling, schema and fingerprint checks, partition-specific comparisons, sanitized failures and process interruption rollback. Both original Stage 3C reports were imported and retrieved after a process restart. Exact payloads and timing provenance matched, repeat imports added zero rows, and validation and test comparisons both returned zero deltas. [Runtime evidence](benchmark_results/stage3d_ledger.json) [Ledger runbook](stage3d_ledger.md)

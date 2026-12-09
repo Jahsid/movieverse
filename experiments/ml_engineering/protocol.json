@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "files": {
+    "movies": ["data/raw/movies.csv", "c47b783f23eb304413307e1bb05335e427737da20ec8d3c0e96335567dd5f3dc"],
+    "ratings": ["data/raw/ratings.csv", "80da8b3393dae325bbba5a31f291a6ba55d8d4f4396de3c456f2c1635b1b70e8"]
+  },
+  "train_percent": 70,
+  "validation_end_percent": 80,
+  "expected_cutoffs_utc": ["2013-08-18T10:49:29+00:00", "2016-03-22T08:26:11+00:00"],
+  "minimum_history": 5,
+  "relevant_rating": 4,
+  "knn_seeds": 5,
+  "random_seed": 314159,
+  "k": [5, 10, 20]
+}

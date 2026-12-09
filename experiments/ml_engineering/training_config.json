@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "model": {
+    "id": "movieverse-stage3a-baselines",
+    "implementation_version": 1,
+    "similarity": "cosine",
+    "algorithm": "brute",
+    "knn_seeds": 5,
+    "random_seed": 314159,
+    "score_decimals": 12
+  },
+  "inputs": {
+    "dataset_manifest_sha256": "620478fe701b62762b06a5efd0cfd906314ceceb3af77a440e1c64d8905b3d9a",
+    "feature_manifest_sha256": "740cc26ad535d4c60ac4f0094d0d25d5af0fd3715173d33adac19e5cebb11648",
+    "training_split_sha256": "b7bf5d4647321d0a8f65543c1a39a6f6f07b7844da673873fcf9f0b65545bb51",
+    "training_rows": 70585,
+    "training_rating_sum": 247439.5
+  },
+  "evaluation": {
+    "candidate_policy": "training-observed movies minus user training history",
+    "minimum_history": 5,
+    "relevant_rating": 4,
+    "k": [5, 10, 20],
+    "cutoffs_utc": ["2013-08-18T10:49:29+00:00", "2016-03-22T08:26:11+00:00"]
+  },
+  "resources": {"numerical_threads": 1, "timeout_seconds": 60, "sampled_rss_limit_mib": 2048}
+}

@@ -75,7 +75,7 @@ This is the approved **sequence and learning scope**, not a claim that future fe
 
 ## Stage 3 — ML Engineering and MLOps
 
-**Status:** Read-only preparation completed. Implementation awaits approval. The Linux core regression is a prerequisite to changing startup, inference or serving, and isolated offline experiments may be approved independently. [Proposed phases and gates](docs/stage3_ml_engineering_plan.md)
+**Status:** Stage 3A offline ranking baseline is verified. Stage 3B contracts and full-data reproducibility are verified. Stage 3C offline training and full-data reproducibility are verified. Stage 3D local tracking and historical report persistence are verified. Stage 3E and later phases await approval. The Linux core regression is a prerequisite to changing startup, inference or serving, and isolated offline experiments may be approved independently. [Proposed phases and gates](docs/stage3_ml_engineering_plan.md)
 
 - **Objective:** Make model training, evaluation, selection, and serving reproducible.
 - **Learn:** Data splits, leakage, baselines, experiment tracking, artifact compatibility, and rollback.
