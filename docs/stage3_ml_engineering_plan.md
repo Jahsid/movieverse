@@ -1,6 +1,6 @@
 # Proposed Stage 3 — ML Engineering and MLOps
 
-Stage 3A implements the isolated temporal baseline. Stage 3B adds the isolated dataset and feature contracts. Stage 3C isolated training and exact full-data regression are verified. Stage 3D local tracking and historical import are verified. Stage 3E and later phases, dependency changes and serving changes require separate approval.
+Stage 3A implements the isolated temporal baseline. Stage 3B adds the isolated dataset and feature contracts. Stage 3C isolated training and exact full-data regression are verified. Stage 3D local tracking and historical import are verified. Stage 3E verified isolated artifact publication, full MovieLens state reconciliation, and fresh-process ranking parity. Stage 3F verified the local registry, disposable MovieLens activation and synthetic rollback. Stage 3G-1/2 verified the pinned Linux core environment and SQLite/mock regression in the authorized local context. Stage 3G-3 completed the [read-only serving audit](stage3g3_serving_audit.md). Stage 3G-4 proposes an isolated Python 3.12 item-similarity artifact and parity prototype. Prototyping, serving changes and later phases require separate approval.
 
 ## Current baseline
 
@@ -16,9 +16,9 @@ The serving recommender is item-based collaborative filtering. `app/recommender/
 | **3B — Dataset and feature contracts** | Define manifest and feature interfaces with typed schemas, rating uniqueness, catalog availability assumptions and explicit time provenance. Reject boundary violations with small independent fixtures. Preserve the Stage 3A baseline for comparison. [Implemented contract](stage3b_feature_contracts.md) |
 | **3C — Reproducible training** | Add an offline training entry point and run manifest. Verify dataset and training split fingerprints before fitting. Reproduce bounded prediction signatures. Any model trained with interaction-level features requires as-of checks before fitting. [Training runbook](stage3c_training.md) |
 | **3D — Experiment tracking** | Use a local SQLite ledger to validate reports and retain dataset, split, configuration, dependencies, timings and metrics. Compare compatible partitions and preserve execution identity. [Runbook](stage3d_ledger.md) |
-| **3E — Artifact versioning** | Preserve sparse data and index mappings with a versioned schema and checksums. Verify fresh-process load and corruption rejection. |
-| **3F — Registry and promotion** | Define review, acceptance and rollback using a local pointer first. Add a registry only for a demonstrated requirement and with approval. |
-| **3G — Artifact-based serving** | Gate on the intended Linux runtime regression and preserve endpoint contracts, readiness and rollback. PostgreSQL integration requires a separately approved disposable database. |
+| **3E — Artifact versioning** | Preserve sparse data and index mappings with a versioned schema and checksums. Verify fresh-process load and corruption rejection. [Artifact runbook](stage3e_artifacts.md) |
+| **3F — Registry and promotion** | Define review, acceptance and rollback using a local pointer first. Use a private, transactional SQLite registry for local lifecycle management. Keep serving separately gated. [Registry runbook](stage3f_registry.md) |
+| **3G — Artifact-based serving** | Gate on the intended Linux runtime regression and preserve endpoint contracts, readiness and rollback. PostgreSQL integration requires a separately approved disposable database. [Linux core gate](stage3g_linux_core.md) |
 | **3H — ML regression and CI** | Exercise deterministic prediction fixtures, missing artifacts, stale IDs, version mismatches and API compatibility within the approved budget. |
 | **3I — Monitoring and quality** | Compare startup time, sampled RSS, p50/p95 local inference latency, coverage and failure diagnostics with appropriately matched baselines. |
 | **3J — Verification and learning checkpoint** | Verify rollback, evidence provenance, reproducibility and resource costs before considering rollout. |

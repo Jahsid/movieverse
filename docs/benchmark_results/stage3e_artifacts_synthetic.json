@@ -1,0 +1,74 @@
+{
+  "fresh_process": {
+    "artifact_sha256": "6fd6b0fd3e744897d67029c922fc2b68c649c2ae8d1313ba9b5a528c241aa97a",
+    "file_bytes": {
+      "contexts.json": 31,
+      "data.npy": 152,
+      "indices.npy": 140,
+      "indptr.npy": 144,
+      "manifest.json": 3394,
+      "movies.npy": 152,
+      "users.npy": 144
+    },
+    "model_identity_sha256": "e0e726eea4cb7341d18c7aa38126384b1617f272686a0103e212ab4892140d84",
+    "nonzero": 3,
+    "predictions": {
+      "test": "935a1ad9975353248d8c32e3c33e958ce434174a978a6af37c4f23c428dfd800",
+      "validation": "4643d1c94efb281e082520f94ca01243bdbbef268e7f89e7d2760171e65112c2"
+    },
+    "process_rss_high_water_kib": 188596,
+    "rating_sum": 12.0,
+    "request_counts": {
+      "test": 1,
+      "validation": 1
+    },
+    "sampled_peak_rss_kib": 188892,
+    "seconds": {
+      "integrity_validation": 0.011589135000122042,
+      "recommendation_generation": 0.0010285410000960837,
+      "runtime_reconstruction": 0.011435555999923963,
+      "state_loading": 0.0007249989998854289
+    },
+    "shape": [
+      3,
+      2
+    ],
+    "source_run": {
+      "report_sha256": "eee437b08abedd704911250120b46c1a82b05fa44734fc1801712c692d3161af",
+      "revision": "0000000000000000000000000000000000000000",
+      "run_id": "11111111111111111111111111111111",
+      "training_source_sha256": "547241a3bd9d829e7c3a05dba06868253f108ecf8e5d98694b9d2f023f8d002d"
+    },
+    "total_before_report_seconds": 0.04128438700013248,
+    "wall_seconds": 1.7673081869997986
+  },
+  "publication": {
+    "artifact_sha256": "6fd6b0fd3e744897d67029c922fc2b68c649c2ae8d1313ba9b5a528c241aa97a",
+    "file_bytes": {
+      "contexts.json": 31,
+      "data.npy": 152,
+      "indices.npy": 140,
+      "indptr.npy": 144,
+      "manifest.json": 3394,
+      "movies.npy": 152,
+      "users.npy": 144
+    },
+    "model_identity_sha256": "e0e726eea4cb7341d18c7aa38126384b1617f272686a0103e212ab4892140d84",
+    "sampled_peak_rss_kib": 197244,
+    "seconds": {
+      "publication_validation_and_parity": 0.031193632999929832,
+      "serialization": 0.004843951999873752,
+      "writing": 0.0030191450000529585
+    },
+    "source_run": {
+      "report_sha256": "eee437b08abedd704911250120b46c1a82b05fa44734fc1801712c692d3161af",
+      "revision": "0000000000000000000000000000000000000000",
+      "run_id": "11111111111111111111111111111111",
+      "training_source_sha256": "547241a3bd9d829e7c3a05dba06868253f108ecf8e5d98694b9d2f023f8d002d"
+    },
+    "wall_seconds": 1.6796128310002132
+  },
+  "rss_investigation_threshold_mib": 2048,
+  "rss_sample_interval_seconds": 0.01,
+  "scope": "synthetic 3-movie, 2-user fixture; source run and revision are fixture placeholders"
+}

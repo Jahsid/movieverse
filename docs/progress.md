@@ -450,3 +450,35 @@ Implemented a versioned training configuration and an offline entry point that v
 ### Stage 3D — Local experiment tracking
 
 Implemented a standard-library SQLite ledger for validated Stage 3C reports. All 78 focused tests passed, including conflict handling, schema and fingerprint checks, partition-specific comparisons, sanitized failures and process interruption rollback. Both original Stage 3C reports were imported and retrieved after a process restart. Exact payloads and timing provenance matched, repeat imports added zero rows, and validation and test comparisons both returned zero deltas. [Runtime evidence](benchmark_results/stage3d_ledger.json) [Ledger runbook](stage3d_ledger.md)
+
+### Project and career tracker initialization (2026-12-09)
+
+Added [master principles](../PROJECT_MASTER.md), a [capability inventory](project_inventory.md), and a [career evidence bank](career/movieverse_resume_master.md) while retaining the existing evidence and milestone history. Corrected the Stage 2A runbook's distinct-rated-movie count from 97,424 to 9,724. The count correction is documentation-only.
+
+### Stage 3E — Offline model artifacts
+
+Implemented a private data-only CSR package, guarded atomic publication, bounded numeric validation, and artifact-only fresh-process ranking. All 103 focused tests passed. One full MovieLens reconstruction produced a 939,521-byte package. A guarded fresh-process load matched the frozen validation and test ranking signatures exactly. [Full verification evidence](benchmark_results/stage3e_artifacts_full.json) [Artifact runbook](stage3e_artifacts.md)
+
+### Stage 3F — Offline model registry
+
+Implemented immutable registry versions, lineage and parity gates, explicit local approval, revision-checked alias updates and transactional rollback. All 112 focused tests passed. Two synthetic versions completed promotion, fresh-process resolution and rollback. The original MovieLens artifact was separately registered, validated, approved and activated at revision one under a disposable alias. Fresh-process resolution and idempotent import passed. [Full verification](benchmark_results/stage3f_registry_full.json) [Runbook](stage3f_registry.md)
+
+### Stage 3G-1 — Linux Python 3.12 core environment preflight
+
+Verified the host interpreter, venv tooling, missing ensurepip, index and raw hashes. A read-only PyPI metadata walk found 64 pinned Linux-compatible candidate wheels totaling 194,308,208 bytes. Environment creation and verification await included allowance confirmation. Stage 3G-2 remains gated on a successful environment and TestClient smoke test. [Core runbook](stage3g_linux_core.md)
+
+#### Stage 3G-1 installation and smoke attempt
+
+Installed all 64 SHA-256-verified wheels in an isolated CPython 3.12.3 venv. The local resolution, exact pins, pip check, Alembic and required imports passed. The minimal TestClient stalled in lifespan entry and was terminated at the 25-second bound. Stage 3G-2 did not start. [Attempt record](benchmark_results/stage3g_linux312_attempt.json)
+
+#### Stage 3G-1R execution-context diagnosis
+
+Reproduced EPERM on a local Unix socket-pair send in both Python environments under the default sandbox. The unchanged Python 3.12 environment passed cross-thread asyncio, AnyIO portal and TestClient lifespan probes in a separately authorized context. No core regression or dependency changes were made. [Diagnostic runbook](stage3g_linux_core.md#stage-3g-1r-bounded-portal-diagnosis)
+
+### Stage 3G-2 — Linux Python 3.12 core regression
+
+The narrowly authorized local context passed the guarded TestClient lifespan smoke. Core collection found 168 items and the complete `tests/` run returned 165 passed, three opt-in PostgreSQL skips and one deprecation warning. Alembic, schema, API and readiness coverage passed. The pinned Linux SQLite/mock regression gate passed. Stage 3G serving remains pending. [Runtime evidence](benchmark_results/stage3g2_linux312_regression.json)
+
+### 2026-12-09 · Stage 3G-3 serving contract audit
+
+Completed the read-only source and retained-evidence review of the current FastAPI startup and similar-item endpoint. Recorded the offline ranking differences, exact-runtime incompatibility and the proposed parity, rollback and benchmark contracts. The prior Linux SQLite/mock gate remains passed within its scope. Stage 3G-4 requires separate approval for an isolated item-similarity prototype. R01–R11 and personal mastery status are unchanged. [Serving audit](stage3g3_serving_audit.md)

@@ -1,0 +1,203 @@
+{
+  "alembic": "1.20.1",
+  "collected": 168,
+  "installed_pins_match": true,
+  "isolation": {
+    "additional_guards": [
+      "sanitized environment with unreachable PostgreSQL placeholder and opt-in unset",
+      "psycopg live connection entry points reject attempted DB access",
+      "existing SQLite and mock fixtures"
+    ],
+    "execution": "approved local-only comparison context; process-scoped inherited seccomp",
+    "verified": [
+      "Unix socketpair send/receive allowed",
+      "IPv4 and IPv6 sockets denied",
+      "native connect denied",
+      "Python name resolution denied"
+    ]
+  },
+  "measurements": "wall time includes wrapper and imports; RSS sampled by process group; scratch uses allocated bytes",
+  "module_results": {
+    "tests.test_analytics": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 14,
+      "skipped": 0
+    },
+    "tests.test_benchmark_etl": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 8,
+      "skipped": 0
+    },
+    "tests.test_benchmark_postgres": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 3,
+      "skipped": 0
+    },
+    "tests.test_benchmark_scenarios": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0
+    },
+    "tests.test_database": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 5,
+      "skipped": 0
+    },
+    "tests.test_evaluation": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0
+    },
+    "tests.test_frontend_integration": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 7,
+      "skipped": 0
+    },
+    "tests.test_health": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 9,
+      "skipped": 0
+    },
+    "tests.test_ingestion": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 42,
+      "skipped": 0
+    },
+    "tests.test_loader_revision": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 8,
+      "skipped": 0
+    },
+    "tests.test_manifest": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 14,
+      "skipped": 0
+    },
+    "tests.test_migration_baseline": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 15,
+      "skipped": 2
+    },
+    "tests.test_movies": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4,
+      "skipped": 0
+    },
+    "tests.test_postgres_integration": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4,
+      "skipped": 1
+    },
+    "tests.test_quality_report": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 8,
+      "skipped": 0
+    },
+    "tests.test_recommendation_api": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4,
+      "skipped": 0
+    },
+    "tests.test_recommender_quality": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4,
+      "skipped": 0
+    },
+    "tests.test_watchlist": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 5,
+      "skipped": 0
+    }
+  },
+  "package_count": 64,
+  "phases": {
+    "collect": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 263176,
+      "peak_sampled_scratch_allocated_bytes": 877248512,
+      "process_group_drained": true,
+      "stop_reason": null,
+      "wall_seconds": 11.005664099999876
+    },
+    "regression": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 389388,
+      "peak_sampled_scratch_allocated_bytes": 877916160,
+      "process_group_drained": true,
+      "stop_reason": null,
+      "wall_seconds": 20.4721350289999
+    },
+    "smoke": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 54516,
+      "peak_sampled_scratch_allocated_bytes": 877228032,
+      "process_group_drained": true,
+      "stop_reason": null,
+      "wall_seconds": 1.4029184670000632
+    }
+  },
+  "pip_check": "passed",
+  "pytest": "9.2.0",
+  "pytest_reported_seconds": {
+    "collection": 1.23,
+    "regression": 10.01
+  },
+  "python": "3.12.3",
+  "results": {
+    "deliberate_exclusions": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 165,
+    "reported_subtests": 0,
+    "skipped": 3,
+    "warning_count": 1
+  },
+  "scope": "complete Linux tests/ under pinned isolated Python 3.12.3; no live PostgreSQL opt-in",
+  "skip_details": [
+    {
+      "module": "tests.test_migration_baseline",
+      "reason": "requires dedicated local PostgreSQL opt-in",
+      "test": "test_guarded_local_baseline[fresh]"
+    },
+    {
+      "module": "tests.test_migration_baseline",
+      "reason": "requires dedicated local PostgreSQL opt-in",
+      "test": "test_guarded_local_baseline[legacy-adoption]"
+    },
+    {
+      "module": "tests.test_postgres_integration",
+      "reason": "Set MOVIEVERSE_RUN_POSTGRES_INTEGRATION=1 for the opt-in local test",
+      "test": "test_local_postgres_schema_and_transactions"
+    }
+  ],
+  "smoke": {
+    "clean_exit": true,
+    "expected_json": true,
+    "shutdown": true,
+    "startup": true,
+    "status_code": 200
+  },
+  "static_estimate": 168,
+  "status": "passed",
+  "warnings": [
+    "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "environment": {
+    "alembic_cli": "alembic 1.20.1",
+    "app_import_without_lifespan": true,
+    "architecture": "x86_64",
+    "isolated": true,
+    "packages": {
+      "alembic": "1.20.1",
+      "altair": "6.3.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "fastapi": "0.165.0",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httptools": "0.9.0",
+      "httpx": "0.28.1",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "itsdangerous": "2.2.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "mako": "1.4.3",
+      "markupsafe": "3.0.4",
+      "narwhals": "2.29.0",
+      "numpy": "2.5.5",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.4",
+      "pandas": "3.1.1",
+      "pillow": "13.0.0",
+      "pip": "24.0",
+      "plotly": "7.1.0",
+      "pluggy": "1.7.0",
+      "protobuf": "7.36.2",
+      "psycopg": "3.3.9",
+      "psycopg-binary": "3.3.9",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydeck": "0.9.3",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.34",
+      "pyyaml": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "sqlalchemy": "2.1.9",
+      "starlette": "1.10.0",
+      "streamlit": "1.67.0",
+      "threadpoolctl": "3.8.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.54.0",
+      "uvloop": "0.23.0",
+      "watchdog": "7.1.1",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4"
+    },
+    "pip_check": "No broken requirements found.",
+    "platform": "Linux",
+    "python": "3.12.3",
+    "test_client": "starlette.testclient"
+  },
+  "limits": {
+    "download_mib": 350,
+    "sampled_rss_gib": 2,
+    "scratch_gib": 1.5
+  },
+  "measurement_scope": "RSS sums sampled child process-group RSS; storage uses du allocated bytes; wheel bytes are verified payload, not total network transfer",
+  "phases": {
+    "alembic": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 54096,
+      "peak_sampled_scratch_allocated_bytes": 877187072,
+      "stop_reason": null,
+      "wall_seconds": 1.6537516920000144
+    },
+    "download": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 236716,
+      "peak_sampled_scratch_allocated_bytes": 389259264,
+      "stop_reason": null,
+      "wall_seconds": 15.589142952999964
+    },
+    "imports": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 281772,
+      "peak_sampled_scratch_allocated_bytes": 877199360,
+      "stop_reason": null,
+      "wall_seconds": 11.640440380999962
+    },
+    "install": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 97740,
+      "peak_sampled_scratch_allocated_bytes": 877187072,
+      "stop_reason": null,
+      "wall_seconds": 11.929848660000061
+    },
+    "pip-check": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 50920,
+      "peak_sampled_scratch_allocated_bytes": 877178880,
+      "stop_reason": null,
+      "wall_seconds": 2.118269578999957
+    },
+    "resolve": {
+      "exit": 0,
+      "peak_sampled_process_group_rss_kib": 97168,
+      "peak_sampled_scratch_allocated_bytes": 195407872,
+      "stop_reason": null,
+      "wall_seconds": 3.7601593289999755
+    },
+    "smoke": {
+      "exit": -15,
+      "peak_sampled_process_group_rss_kib": 56748,
+      "peak_sampled_scratch_allocated_bytes": 877207552,
+      "stop_reason": "timeout",
+      "wall_seconds": 25.14934967099998
+    }
+  },
+  "resolver_matches_verified_pins": true,
+  "smoke_diagnostic": {
+    "http_response_verified": false,
+    "lifespan_cleanup_verified": false,
+    "main_thread": "Starlette TestClient.__enter__ -> AnyIO start_task_soon -> concurrent.futures result wait",
+    "portal_thread": "asyncio selector wait",
+    "root_cause": "not established",
+    "scope": "minimal FastAPI in-process app; no MovieVerse import, database connection or external services",
+    "termination": "SIGTERM",
+    "timeout_seconds": 25,
+    "trace_after_seconds": 10,
+    "warning": "Starlette deprecates HTTPX in TestClient in favor of HTTPX2"
+  },
+  "stage3e_artifact_availability": "prior scratch package paths absent at entry; retained evidence unchanged; not reconstructed",
+  "status": {
+    "stage_3g_1": "blocked: TestClient lifespan entry timed out",
+    "stage_3g_2": "not started"
+  },
+  "storage": {
+    "installed_venv_allocated_bytes": 681820160,
+    "scratch_allocated_bytes_after": 877211648,
+    "tmp_available_bytes_after": 41384411136,
+    "tmp_available_bytes_before": 42323374080,
+    "wheelhouse_allocated_bytes": 194437120
+  },
+  "wheels": {
+    "hashes_verified": true,
+    "uncompressed_member_bytes": 647048186,
+    "wheel_bytes": 194308208,
+    "wheel_count": 64
+  }
+}

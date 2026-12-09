@@ -176,7 +176,7 @@ this scale are too small to infer large-table behavior.
 Actual CLI run with DuckDB 2.0.0 and one thread:
 
 - All four formats produced equivalent results at `1e-12` floating-point tolerance.
-- Full source counts were 9,742 movies, 100,836 ratings, 610 users and 97,424 distinct movie IDs with ratings; 18 movies were unrated.
+- Full source counts were 9,742 movies, 100,836 ratings, 610 users and 9,724 distinct movie IDs with ratings; 18 movies were unrated.
 - Overall average rating was `3.5015569836`. Average ratings per active user was `165.3049`; median was `70.5`, and the most active user had 2,698 ratings.
 - Most-rated results began with Forrest Gump (329), The Shawshank Redemption (317), and Pulp Fiction (307).
 - With a 50-rating threshold, the highest average began with The Shawshank Redemption (`4.4290`, 317 ratings), followed by The Godfather (`4.2891`, 192).

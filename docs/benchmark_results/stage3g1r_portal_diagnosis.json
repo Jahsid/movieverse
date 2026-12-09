@@ -1,0 +1,317 @@
+{
+  "additional_nonblocking_debug_probe": {
+    "result": "clean exit; asyncio selector debug recorded EPERM inside _write_to_self even though call_soon_threadsafe returned a Handle",
+    "timeout_seconds": 5
+  },
+  "cases": {
+    "alternate_client": [
+      {
+        "case": "request",
+        "exit": 0,
+        "markers": [
+          "case.start request",
+          "request.before",
+          "request.handler.started",
+          "request.response.verified",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 41092,
+        "process_group_drained": true,
+        "seconds": 0.6361069470001439,
+        "stop": null
+      },
+      {
+        "case": "context",
+        "exit": 0,
+        "markers": [
+          "case.start context",
+          "context.enter.before",
+          "context.enter.after",
+          "context.exit.before",
+          "context.exit.after",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 41056,
+        "process_group_drained": true,
+        "seconds": 0.5504353129999799,
+        "stop": null
+      },
+      {
+        "case": "lifespan",
+        "exit": 0,
+        "markers": [
+          "case.start lifespan",
+          "context.enter.before",
+          "lifespan.startup",
+          "context.enter.after",
+          "request.handler.started",
+          "request.response.verified",
+          "context.exit.before",
+          "lifespan.shutdown",
+          "context.exit.after",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 40888,
+        "process_group_drained": true,
+        "seconds": 0.5469848319999073,
+        "stop": null
+      }
+    ],
+    "alternate_loop": [
+      {
+        "case": "wakeup",
+        "exit": 0,
+        "markers": [
+          "case.start wakeup",
+          "loop.worker.running",
+          "threadsafe.schedule.before",
+          "threadsafe.schedule.after",
+          "threadsafe.callback.started",
+          "loop.worker.joined",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 20296,
+        "process_group_drained": true,
+        "seconds": 0.16371467099997972,
+        "stop": null
+      },
+      {
+        "case": "portal",
+        "exit": 0,
+        "markers": [
+          "case.start portal",
+          "portal.enter.before",
+          "portal.enter.after",
+          "portal.worker.running=True",
+          "portal.exit.before",
+          "portal.exit.after",
+          "portal.worker.joined",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 32852,
+        "process_group_drained": true,
+        "seconds": 0.308438618000082,
+        "stop": null
+      },
+      {
+        "case": "submission",
+        "exit": 0,
+        "markers": [
+          "case.start submission",
+          "portal.enter.before",
+          "portal.enter.after",
+          "portal.worker.running=True",
+          "submission.before",
+          "coroutine.started",
+          "coroutine.completed",
+          "submission.future.created",
+          "submission.future.completed",
+          "portal.exit.before",
+          "portal.exit.after",
+          "portal.worker.joined",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 33820,
+        "process_group_drained": true,
+        "seconds": 0.24104391899982147,
+        "stop": null
+      }
+    ],
+    "alternate_primitive": [
+      {
+        "case": "socketpair",
+        "exit": 0,
+        "markers": [
+          "case.start socketpair",
+          "socketpair.created",
+          "socketpair.send.before",
+          "socketpair.send.after",
+          "socketpair.recv.after",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 18156,
+        "process_group_drained": true,
+        "seconds": 0.0837472970001727,
+        "stop": null
+      }
+    ],
+    "default312": [
+      {
+        "case": "thread",
+        "exit": 0,
+        "markers": [
+          "case.start thread",
+          "thread.started",
+          "thread.join.before",
+          "thread.join.after",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 17328,
+        "process_group_drained": true,
+        "seconds": 0.12241593600015221,
+        "stop": null
+      },
+      {
+        "case": "asyncio",
+        "exit": 0,
+        "markers": [
+          "case.start asyncio",
+          "coroutine.started",
+          "coroutine.completed",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 20540,
+        "process_group_drained": true,
+        "seconds": 0.11726458399994044,
+        "stop": null
+      },
+      {
+        "case": "anyio",
+        "exit": 0,
+        "markers": [
+          "case.start anyio",
+          "coroutine.started",
+          "coroutine.completed",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 29816,
+        "process_group_drained": true,
+        "seconds": 0.24944975000016711,
+        "stop": null
+      },
+      {
+        "case": "portal",
+        "exit": -15,
+        "markers": [
+          "case.start portal",
+          "portal.enter.before",
+          "portal.enter.after",
+          "portal.worker.running=True",
+          "portal.exit.before"
+        ],
+        "peak_sampled_process_group_rss_kib": 33604,
+        "process_group_drained": true,
+        "seconds": 7.043185916000084,
+        "stop": "timeout"
+      },
+      {
+        "case": "submission",
+        "exit": -15,
+        "markers": [
+          "case.start submission",
+          "portal.enter.before",
+          "portal.enter.after",
+          "portal.worker.running=True",
+          "submission.before"
+        ],
+        "peak_sampled_process_group_rss_kib": 34008,
+        "process_group_drained": true,
+        "seconds": 7.027865050000173,
+        "stop": "timeout"
+      }
+    ],
+    "isolation312": [
+      {
+        "case": "socketpair",
+        "exit": 1,
+        "markers": [
+          "case.start socketpair",
+          "socketpair.created",
+          "socketpair.send.before",
+          "socketpair.send.errno=1"
+        ],
+        "peak_sampled_process_group_rss_kib": 20104,
+        "process_group_drained": true,
+        "seconds": 0.11892734899993229,
+        "stop": null
+      },
+      {
+        "case": "wakeup",
+        "exit": -15,
+        "markers": [
+          "case.start wakeup",
+          "loop.worker.running",
+          "threadsafe.schedule.before",
+          "threadsafe.schedule.after"
+        ],
+        "peak_sampled_process_group_rss_kib": 20504,
+        "process_group_drained": true,
+        "seconds": 7.041625055000168,
+        "stop": "timeout"
+      },
+      {
+        "case": "async_transport",
+        "exit": 0,
+        "markers": [
+          "case.start async_transport",
+          "request.handler.started",
+          "request.response.verified",
+          "case.completed"
+        ],
+        "peak_sampled_process_group_rss_kib": 34208,
+        "process_group_drained": true,
+        "seconds": 0.37741227999981675,
+        "stop": null
+      }
+    ],
+    "isolation314": [
+      {
+        "case": "socketpair",
+        "exit": 1,
+        "markers": [
+          "case.start socketpair",
+          "socketpair.created",
+          "socketpair.send.before",
+          "socketpair.send.errno=1"
+        ],
+        "peak_sampled_process_group_rss_kib": 21680,
+        "process_group_drained": true,
+        "seconds": 1.2156823469999836,
+        "stop": null
+      }
+    ]
+  },
+  "diagnostic_subprocess_wall_seconds": 25.844299864000504,
+  "limits": {
+    "per_probe_timeout_seconds": 7,
+    "sampled_rss_threshold_mib": 2048,
+    "traceback_after_seconds": 3
+  },
+  "limits_of_result": "The exact sandbox rule was not inspected. Python 3.14 comparison was limited to the smallest socketpair probe. Core regression was not run.",
+  "no_external_connections": true,
+  "observed_failure": "AF_UNIX socketpair creation succeeded and send returned EPERM in the default sandbox under both interpreters",
+  "peak_sampled_process_group_rss_kib": 41092,
+  "skip_reason": "portal and standard-library wakeup failure were already established before those higher layers",
+  "skipped_in_default_context": [
+    "TestClient request without context",
+    "TestClient context without custom lifespan",
+    "TestClient custom lifespan repeat"
+  ],
+  "stack_summary": {
+    "main": "AnyIO _spawn_task_from_thread -> run_sync_from_thread -> concurrent.futures result wait",
+    "worker": "asyncio selector blocked while its event loop was running"
+  },
+  "stage": "3G-1R",
+  "versions": {
+    "python312": {
+      "anyio": "4.16.0",
+      "fastapi": "0.165.0",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "python": "3.12.3",
+      "starlette": "1.10.0",
+      "uvloop": "0.23.0"
+    },
+    "python314": {
+      "anyio": "4.15.1",
+      "fastapi": "0.165.0",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "python": "3.14.2",
+      "starlette": "1.10.0",
+      "uvloop": "0.23.0"
+    }
+  }
+}

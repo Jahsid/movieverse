@@ -78,3 +78,13 @@ Full-data verification matched state and ranking signatures across two runs and 
 The separate SQLite ledger validates Stage 3C reports, preserves run IDs and supports partition-specific comparisons under matching evaluation contracts. [Ledger runbook and MLflow assessment](../../docs/stage3d_ledger.md)
 
 The two original Stage 3C reports persisted across process reopen, and duplicate imports added no rows. [Ledger verification evidence](../../docs/benchmark_results/stage3d_ledger.json)
+
+## Stage 3E offline model artifacts
+
+The artifact lab writes numeric CSR arrays and canonical metadata to private scratch and verifies offline ranking parity in a fresh process. See the format, security checks, commands, and full-data gate in the [artifact runbook](../../docs/stage3e_artifacts.md).
+
+## Stage 3F local model registry
+
+The private SQLite registry connects immutable artifact versions to verified run lineage, separates local approval from alias selection, and keeps promotion and rollback decisions in the same transaction as pointer changes. [Registry runbook and Stage 3G readiness assessment](../../docs/stage3f_registry.md)
+
+The original Stage 3E artifact was registered, approved and resolved from a fresh process under a disposable offline alias. [Full registry evidence](../../docs/benchmark_results/stage3f_registry_full.json)

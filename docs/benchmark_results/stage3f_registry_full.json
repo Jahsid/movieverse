@@ -1,0 +1,146 @@
+{
+  "fresh_resolve": {
+    "result": {
+      "alias": "stage3f-disposable-offline",
+      "artifact_sha256": "c7810b3a65bf52d90a48658c2034538065d466cfd84b55eb154267a286ce22aa",
+      "checks": {
+        "approval": true,
+        "compatible": true,
+        "evaluation_sha256": "dd12a02cca1166f0c8e9ec060e98782e2185eb3d07316448905d1e3a59c0aec5",
+        "integrity": true,
+        "parity_receipt_sha256": "47e772ab224de3426b3f2ebd9f6e2f2dea5ea3c984ac427ec76119486bb146b2",
+        "policy_version": "offline-reproducibility-v1",
+        "source_report_sha256": "0f4fe88aed6d604c0ba65a5cc3c5b06eda79c7abee67d40a5b612efddb43e900"
+      },
+      "last_decision_id": 1,
+      "model": "movieverse-baseline",
+      "model_sha256": "8560de8481c24c7252f4d19feb83cff371dacf2cac84c01abd5c830547e63e17",
+      "revision": 1,
+      "source_run": {
+        "report_sha256": "0f4fe88aed6d604c0ba65a5cc3c5b06eda79c7abee67d40a5b612efddb43e900",
+        "revision": "af4694a04a7b2c589ad4ec85f37c3488ce127830",
+        "run_id": "70dfa52d29054658930e334056561737",
+        "training_source_sha256": "547241a3bd9d829e7c3a05dba06868253f108ecf8e5d98694b9d2f023f8d002d"
+      },
+      "version": "stage3e-v1"
+    },
+    "sampled_peak_rss_kib": 192568,
+    "seconds": 0.07569254700001693,
+    "wall_seconds": 1.622084526000208
+  },
+  "retained_test_evidence": "112 focused tests passed before full registry verification",
+  "rss_threshold_mib": 2048,
+  "sample_interval_seconds": 0.01,
+  "scope": "one original full MovieLens package; disposable local alias only",
+  "verification": {
+    "activation": {
+      "active_version": "stage3e-v1",
+      "checks": {
+        "approval": true,
+        "compatible": true,
+        "evaluation_sha256": "dd12a02cca1166f0c8e9ec060e98782e2185eb3d07316448905d1e3a59c0aec5",
+        "integrity": true,
+        "parity_receipt_sha256": "47e772ab224de3426b3f2ebd9f6e2f2dea5ea3c984ac427ec76119486bb146b2",
+        "policy_version": "offline-reproducibility-v1",
+        "source_report_sha256": "0f4fe88aed6d604c0ba65a5cc3c5b06eda79c7abee67d40a5b612efddb43e900"
+      },
+      "decision_id": 1,
+      "outcome": "success",
+      "previous_version": null,
+      "revision": 1
+    },
+    "artifact_bytes": 939521,
+    "artifact_copies_created": 0,
+    "artifact_sha256": "c7810b3a65bf52d90a48658c2034538065d466cfd84b55eb154267a286ce22aa",
+    "corrupted_registration_rejection": "file checksum mismatch: data.npy",
+    "corruption_method": "single in-memory byte flip during checksum read; the original package stayed unchanged",
+    "csr_sha256": "0cd0ac869eb3b8522ad4278ac6f224f95f49c77f1e471500bc204cc5149b53b7",
+    "duplicate_label_rejection": "artifact already registered under another version",
+    "history": [
+      {
+        "alias": "stage3f-disposable-offline",
+        "checks_json": "{\"approval\":true,\"compatible\":true,\"evaluation_sha256\":\"dd12a02cca1166f0c8e9ec060e98782e2185eb3d07316448905d1e3a59c0aec5\",\"integrity\":true,\"parity_receipt_sha256\":\"47e772ab224de3426b3f2ebd9f6e2f2dea5ea3c984ac427ec76119486bb146b2\",\"policy_version\":\"offline-reproducibility-v1\",\"source_report_sha256\":\"0f4fe88aed6d604c0ba65a5cc3c5b06eda79c7abee67d40a5b612efddb43e900\"}",
+        "decision_id": 1,
+        "expected_revision": 0,
+        "model": "movieverse-baseline",
+        "observed_revision": 0,
+        "operation": "promote",
+        "outcome": "success",
+        "policy_version": "offline-reproducibility-v1",
+        "previous_version": null,
+        "reason": "Disposable Stage 3F offline verification only",
+        "target_version": "stage3e-v1",
+        "timestamp_utc": "2026-12-09T15:25:23.285429+00:00"
+      }
+    ],
+    "idempotent_inserted": false,
+    "inputs": {
+      "dataset_manifest_sha256": "620478fe701b62762b06a5efd0cfd906314ceceb3af77a440e1c64d8905b3d9a",
+      "feature_manifest_sha256": "740cc26ad535d4c60ac4f0094d0d25d5af0fd3715173d33adac19e5cebb11648",
+      "training_rating_sum": 247439.5,
+      "training_rows": 70585,
+      "training_split_sha256": "b7bf5d4647321d0a8f65543c1a39a6f6f07b7844da673873fcf9f0b65545bb51"
+    },
+    "lifecycle": [
+      {
+        "event_id": 1,
+        "model": "movieverse-baseline",
+        "reason": "trusted artifact and source report validated",
+        "state": "registered",
+        "timestamp_utc": "2026-12-09T15:25:23.012806+00:00",
+        "version": "stage3e-v1"
+      },
+      {
+        "event_id": 2,
+        "model": "movieverse-baseline",
+        "reason": "Original Stage 3E artifact and lineage verified",
+        "state": "validated",
+        "timestamp_utc": "2026-12-09T15:25:23.078187+00:00",
+        "version": "stage3e-v1"
+      },
+      {
+        "event_id": 3,
+        "model": "movieverse-baseline",
+        "reason": "User approved disposable Stage 3F offline verification only",
+        "state": "approved",
+        "timestamp_utc": "2026-12-09T15:25:23.141177+00:00",
+        "version": "stage3e-v1"
+      }
+    ],
+    "model_identity_sha256": "8560de8481c24c7252f4d19feb83cff371dacf2cac84c01abd5c830547e63e17",
+    "no_implicit_alias_before_explicit_promotion": true,
+    "policy": {
+      "approval": true,
+      "compatible": true,
+      "evaluation_sha256": "dd12a02cca1166f0c8e9ec060e98782e2185eb3d07316448905d1e3a59c0aec5",
+      "integrity": true,
+      "parity_receipt_sha256": "47e772ab224de3426b3f2ebd9f6e2f2dea5ea3c984ac427ec76119486bb146b2",
+      "policy_version": "offline-reproducibility-v1",
+      "source_report_sha256": "0f4fe88aed6d604c0ba65a5cc3c5b06eda79c7abee67d40a5b612efddb43e900"
+    },
+    "predictions": {
+      "test": "b88cc22f411ab9e30791d69d2a4489d935832f0d072ecbc6b1d7a55fee793ac4",
+      "validation": "37cf3043a65571c21bd72ba0dd3129d04854e09872fd7e732ee04e61cd934a89"
+    },
+    "registry_bytes": 69632,
+    "sampled_peak_rss_kib": 194468,
+    "seconds": {
+      "activation_including_commit": 0.08265121900012673,
+      "approval_including_commit": 0.062158069000133764,
+      "artifact_integrity_verification": 0.07271750200015958,
+      "idempotent_reimport_including_commit": 0.061077431000057913,
+      "promotion_policy_evaluation": 0.060671162000062395,
+      "registration_including_commit": 0.08984952799983148,
+      "registry_initialization": 0.002057511999964845,
+      "validation_including_commit": 0.06456694500002413
+    },
+    "source_run": {
+      "report_sha256": "0f4fe88aed6d604c0ba65a5cc3c5b06eda79c7abee67d40a5b612efddb43e900",
+      "revision": "af4694a04a7b2c589ad4ec85f37c3488ce127830",
+      "run_id": "70dfa52d29054658930e334056561737",
+      "training_source_sha256": "547241a3bd9d829e7c3a05dba06868253f108ecf8e5d98694b9d2f023f8d002d"
+    },
+    "version_count": 1,
+    "wall_seconds": 2.3363929909999115
+  }
+}

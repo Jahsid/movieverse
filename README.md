@@ -96,6 +96,7 @@ The recorded local matrix covered 2,439/5,000, 5,611/25,000, and 9,742/100,836 m
 - [docs/progress.md](docs/progress.md): implemented work and stage status.
 - [Stage 2C Airflow checkpoint](docs/learning/stage2c_checkpoint.md) covers orchestration, scheduling, and recovery. The [Airflow runbook](experiments/data_engineering/airflow/README.md) documents the isolated setup and verification.
 - [docs/benchmarks.md](docs/benchmarks.md): measurement method and verified results only.
+- [Project master](PROJECT_MASTER.md), [capability inventory](docs/project_inventory.md), and [career evidence bank](docs/career/movieverse_resume_master.md).
 - [AGENTS.md](AGENTS.md): persistent contribution and safety instructions.
 
 The project targets zero additional expenditure and a Windows Intel i3/8 GB development machine. Computationally intensive learning experiments may use free Google Colab resources when available; production behavior must remain independently maintainable.

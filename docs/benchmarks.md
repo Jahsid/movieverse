@@ -623,3 +623,25 @@ All 56 focused tests passed in 1.60 seconds on Python 3.14.2. Both retained Stag
 The focused suite passed 78 tests in 1.55 seconds. A single synthetic failed-run record used a 36,864-byte ledger and peaked at 23.57 MiB sampled RSS. The fixture demonstrates local storage and query overhead. Historical Stage 3C runtime measurements remain separate. [Timings and verification status](stage3d_ledger.md)
 
 The two-report historical ledger occupied 53,248 bytes and peaked at 23.45 MiB sampled RSS. Initialization took 2.417 ms, validation and registration took 1.193 ms and 4.560 ms, and fresh-process retrieval took 1.108 ms. Validation and test comparison took 0.133 ms and 0.109 ms with zero metric deltas. [Raw verification measurements](benchmark_results/stage3d_ledger.json)
+
+### Stage 3E artifact verification
+
+The three-interaction synthetic artifact occupied 4,157 bytes. The independent loading process took 1.767 s wall time including imports, with 184.46 MiB peak sampled RSS, and reproduced both synthetic rank signatures. The 103 focused tests passed. Full-data measurements are recorded separately below. [Synthetic record](benchmark_results/stage3e_artifacts_synthetic.json)
+
+The full package occupied 939,521 bytes. One reconstruction took 7.182 s through report assembly (31.277 s build wall time including startup and publication). Fresh-process verification took 2.580 s wall time and peaked at 191.04 MiB sampled RSS. Both frozen ranking signatures matched exactly. [Full measurements](benchmark_results/stage3e_artifacts_full.json)
+
+### Stage 3F synthetic registry
+
+Two fixture packages occupied 8,314 bytes combined and the registry used 81,920 bytes. The fresh process resolved v2 at revision two in 2.073 s wall time and rollback restored v1 at revision three. Highest sampled process RSS was 193.56 MiB. These observations are separate from Stage 3E artifact inference and MovieLens training. [Measurements](benchmark_results/stage3f_registry_synthetic.json)
+
+The one-version MovieLens registry occupied 69,632 bytes, with no copies of the 939,521-byte artifact. Registration took 89.850 ms and activation took 82.651 ms including their commits. Fresh resolution took 75.693 ms inside the CLI and 1.622 s wall time. Verification peak sampled RSS was 189.91 MiB. [Full registry measurements](benchmark_results/stage3f_registry_full.json)
+
+### Stage 3G-1 Linux wheel proposal
+
+A 2.478-second read-only metadata walk identified 64 candidate wheels, totaling 194,308,208 listed bytes. This is metadata, not a package download, installation, or runtime measurement. Installed size, smoke test timing and Linux regression metrics remain pending. [Candidate evidence](benchmark_results/stage3g_linux312_proposal.json)
+
+The verified Linux wheel payload was 194,308,208 bytes. Offline resolution took 3.760 s, installation 11.930 s, and the venv occupied 681,820,160 allocated bytes. Peak sampled process-group RSS was 275.17 MiB during imports. The TestClient smoke was terminated after 25.149 s. No regression run was performed. [Observed attempt](benchmark_results/stage3g_linux312_attempt.json)
+
+### Stage 3G-2 Linux core regression
+
+The TestClient smoke took 1.403 s wall time. Complete collection took 11.006 s for 168 items, and the regression took 20.472 s wall time (10.01 s reported by pytest) for 165 passes and three expected PostgreSQL opt-in skips. Peak sampled process-group RSS was 380.26 MiB and peak observed scratch allocation was 877,916,160 bytes. [Measurements and module counts](benchmark_results/stage3g2_linux312_regression.json)

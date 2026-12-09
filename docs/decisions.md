@@ -263,3 +263,29 @@ Two full training runs verified identical logical identity, exact Stage 3A regre
 Use a versioned SQLite ledger in private scratch for transactions and indexed queries. Preserve validated reports and execution IDs, sanitize failures, and compare only matching evaluation contracts. Defer MLflow until a shared tracking service or stronger artifact-management requirements justify its added operational scope. [Architecture and assessment](stage3d_ledger.md)
 
 Historical import verification retained both original execution IDs and report hashes. UTC timestamps remain null because the source reports did not record them. Stage 3E can use the verified logical model identity as its artifact lineage key. [Ledger evidence](benchmark_results/stage3d_ledger.json)
+
+### Stage 3E — Keep offline model state data-only
+
+Publish canonical JSON with bounded numeric NPY files and verify trusted manifest and model fingerprints before reconstruction. Derive popularity and history from CSR and preserve source execution identity separately. Exact runtime compatibility applies to the offline lab. Registry and serving remain separate gates. [Artifact contract](stage3e_artifacts.md)
+
+Full MovieLens verification bound the artifact to a new originating report and reproduced ranking signatures without raw data or database access during the artifact-only call. Preserve that provenance separately from historical runs and future promotion decisions. [Full verification](benchmark_results/stage3e_artifacts_full.json)
+
+### Stage 3F — Separate approval from the local active alias
+
+Use SQLite for immutable version and event records and a single revisioned alias. Reference the exact private artifact and revalidate it on resolution and transition. Pin the reproducibility contract and require a trusted parity receipt plus explicit local approval. Keep recommendation-quality selection and serving integration in later approved work. [Registry policy](stage3f_registry.md)
+
+The full MovieLens activation was scoped only to the disposable offline alias. The exact package was referenced without copying and the registry preserved the verified originating report and working-source fingerprint. Synthetic packages remain the multi-version rollback evidence. [Full verification](benchmark_results/stage3f_registry_full.json)
+
+### Stage 3G-1 — Resolve Linux core dependencies in disposable isolation
+
+Use the host Python 3.12.3 interpreter with a private venv and the existing pip target-interpreter bootstrap. Retain platform-specific wheel hashes in evidence and leave existing dependency declarations intact. Gate application regression on dependency checks and a bounded TestClient lifespan smoke test. [Proposal](stage3g_linux_core.md)
+
+Keep the Linux serving gate open. A verified installation and import check do not establish TestClient or application lifecycle compatibility. The Python 3.12 smoke reproduced a portal wait with no established root cause. [Linux core attempt](stage3g_linux_core.md#observed-installation-and-gate-decision)
+
+### Stage 3G-2 — Verify core behavior in a guarded local context
+
+Permit local socket-pair wakeups in the specifically authorized test process while retaining a process-scoped inherited filter for IP sockets and connect, Python DNS checks, and PostgreSQL connection guards. The resulting regression closes the pinned Linux SQLite/mock gate. Keep serving artifact compatibility, production endpoint parity, and live PostgreSQL verification as separate decisions. [Regression evidence](benchmark_results/stage3g2_linux312_regression.json)
+
+### Stage 3G-3 · Preserve startup fitting while assessing artifact parity
+
+Keep current startup fitting as the reference and operating design. A proposed isolated Python 3.12 item-similarity package needs a distinct contract, source execution, manifest identity and parity receipt. The offline personalized ranking artifact and registry alias remain scoped to offline reproducibility. Startup failure policy, fallback and serving activation require separate approval. [Serving audit and decision gate](stage3g3_serving_audit.md)

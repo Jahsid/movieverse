@@ -151,8 +151,11 @@ class TrainingBaselines(Baselines):
         self.popularity = sorted(movies, key=lambda movie: (-self.counts[movie], movie))
         self.knn = knn
         self.ranking_seconds = 0.0
+        self.ranking_users = None
 
     def rankings(self, user):
+        if self.ranking_users is not None:
+            self.ranking_users.append(user)
         started = perf_counter()
         result = super().rankings(user)
         self.ranking_seconds += perf_counter() - started
@@ -187,7 +190,7 @@ def source_provenance():
     }}
 
 
-def train(output, artifact_dir, started):
+def train(output, artifact_dir, started, *, capture=None):
     from importlib.metadata import version
 
     import numpy as np
@@ -241,8 +244,15 @@ def train(output, artifact_dir, started):
         models.normalized = normalize(matrix)
         seconds["model_fitting_and_normalization"] = perf_counter() - start
         start = perf_counter()
-        predictions = {name: evaluate(models, rows, protocol)
-                       for name, rows in (("validation", validation), ("test", test))}
+        predictions = {}
+        contexts = {}
+        for name, rows in (("validation", validation), ("test", test)):
+            if capture is not None:
+                models.ranking_users = []
+            predictions[name] = evaluate(models, rows, protocol)
+            if capture is not None:
+                contexts[name] = models.ranking_users
+        models.ranking_users = None
         verify_regression(predictions, baseline)
         seconds["recommendation_generation"] = models.ranking_seconds
         seconds["evaluation_excluding_ranking"] = perf_counter() - start - models.ranking_seconds
@@ -264,13 +274,16 @@ def train(output, artifact_dir, started):
         "limitations": LIMITATIONS,
     }
     seconds["report_assembly"] = perf_counter() - start
+    if capture is not None:
+        capture(matrix, users, movies, contexts)
     return report, seconds
 
 
-def run(output, artifact_dir, started):
+def run(output, artifact_dir, started, *, capture=None):
     run_id = uuid4().hex
     try:
-        report, seconds = train(output, artifact_dir, started)
+        report, seconds = (train(output, artifact_dir, started) if capture is None
+                           else train(output, artifact_dir, started, capture=capture))
     except (ValueError, OSError, KeyError, TypeError, RuntimeError, ImportError, subprocess.SubprocessError) as error:
         report = {"status": "failure", "error_type": type(error).__name__, "error": str(error)}
         seconds = {}
