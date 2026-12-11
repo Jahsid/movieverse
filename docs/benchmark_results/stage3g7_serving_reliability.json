@@ -1,0 +1,82 @@
+{
+  "application_code_modified": false,
+  "date": "2026-12-10",
+  "dependency_pins": 64,
+  "full_dataset_fits": 0,
+  "guards": "authorized Unix socket-pair wakeup and TestClient smoke; IP/Unix socket creation, native connect, io_uring_setup and psycopg connections blocked; live PostgreSQL opt-in disabled",
+  "matrix": {
+    "canonical_order": 1,
+    "compatibility": 8,
+    "configuration": 5,
+    "filesystem_integrity": 13,
+    "live_storage_loss_readiness_and_fit_rollback": 1,
+    "narrow_exception_injection": 8,
+    "permission": 1,
+    "persisted_population_and_query": 6,
+    "restored_inputs": 4
+  },
+  "measurement_scope": "20 ms target sampling of direct worker RSS and additional scratch; retained full-data packages excluded",
+  "migrated_manifest_sha256": "bfe9914f0bc43ce88a620dae440200b5dbb7676cf5d840cfc6e2b6b012bfd2d7",
+  "parent_manifest_sha256": "830028f8ca975d4f6cd317a04fcfaf26c198c3b5a604409a7c69f4b680767089",
+  "permission_observation": "actual OS PermissionError on disposable chmod-000 data.npy",
+  "phases": {
+    "collection": {
+      "peak_sampled_rss_kib": 250016,
+      "peak_sampled_scratch_bytes": 32768,
+      "returncode": 0,
+      "wall_seconds": 9.16697172899967
+    },
+    "core_health": {
+      "peak_sampled_rss_kib": 265156,
+      "peak_sampled_scratch_bytes": 1945600,
+      "returncode": 0,
+      "wall_seconds": 10.904395556000054
+    },
+    "faults": {
+      "peak_sampled_rss_kib": 268508,
+      "peak_sampled_scratch_bytes": 1802240,
+      "returncode": 0,
+      "wall_seconds": 10.455012916000214
+    },
+    "recovery": {
+      "peak_sampled_rss_kib": 267172,
+      "peak_sampled_scratch_bytes": 2007040,
+      "returncode": 0,
+      "wall_seconds": 10.642999634999796
+    },
+    "smoke": {
+      "peak_sampled_rss_kib": 66500,
+      "peak_sampled_scratch_bytes": 20480,
+      "returncode": 0,
+      "wall_seconds": 1.551845892000074
+    }
+  },
+  "python": "3.12.3",
+  "recovery_context": "same isolated FastAPI application object, new TestClient lifespan and startup SQLite session",
+  "recovery_seconds_restore_through_shutdown": {
+    "corrupted": 0.052446755999881134,
+    "missing": 0.09001362800017887,
+    "population": 0.05170768399966619,
+    "reconstruction": 0.04889407000018764
+  },
+  "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+  "status": "passed",
+  "test_source_sha256": "9f85971e25f1112a8a2fb25cbfa2e6a0a4dd383ef3eb950f4af82b9e4e591f66",
+  "tests": {
+    "core_health_collected_and_passed": 9,
+    "deliberately_not_repeated": [
+      "Stage 3G-6 full-data lifespan comparison",
+      "full Linux core regression, no app changes"
+    ],
+    "errors": 0,
+    "experiment_collection": 59,
+    "failures": 0,
+    "fault_phase_existing_startup": 11,
+    "fault_phase_new": 42,
+    "new_reliability_collected_and_passed": 47,
+    "recovery_phase_new": 5,
+    "skips": 0,
+    "unique_passed": 67,
+    "warnings": "one existing Starlette TestClient HTTPX adapter deprecation per pytest phase"
+  }
+}

@@ -494,3 +494,11 @@ Completed one full-source reference fit and publication and one guarded fresh-pr
 ### 2026-12-10 · Stage 3G-5 isolated endpoint parity
 
 Six focused tests passed across synthetic/lifecycle and full-source runs. The unchanged route and service matched all 96 full-data pairs on the original and restored models. Stage 3G-6 production integration requires separate approval. [Runbook](stage3g5_item_http_parity.md)
+
+### 2026-12-10 · Stage 3G-6 standalone artifact initialization
+
+Completed byte-preserving migration, fresh prediction verification, 96 actual-lifespan HTTP pairs and the Linux core regression. The production default remains startup fitting. Stage 3G-7 requires separate approval. [Runbook](stage3g6_serving_integration.md)
+
+### 2026-12-10 · Stage 3G-7 reliability and recovery
+
+Passed 47 new isolated reliability and recovery cases, 11 existing startup cases and nine core health/startup tests. Both retained packages were preserved and application code was unchanged. Stage 3G-8 requires separate approval. [Runbook](stage3g7_serving_reliability.md)

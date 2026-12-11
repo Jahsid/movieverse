@@ -56,6 +56,8 @@ pip install -r requirements.txt
 
 Set `DATABASE_URL` in a local `.env` to a PostgreSQL connection string for the isolated database. `.env` is ignored by Git. Confirm the target before any write. The loader needs the existing Alembic tooling (`pip install -r requirements-migrations.txt`). Before importing either CSV it verifies the target's public schema and ledger against the configured migration head. Empty, unversioned or incompatible databases require separate migration review. See the [migration runbook](migrations/README.md).
 
+Application startup fits the recommendation model from persisted ratings by default. The explicit artifact initialization option, trusted digest settings and restart rollback procedure are documented in the [serving integration runbook](docs/stage3g6_serving_integration.md).
+
 ```powershell
 python load_data.py
 uvicorn app.main:app --reload

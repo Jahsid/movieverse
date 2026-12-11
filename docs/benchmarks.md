@@ -657,3 +657,11 @@ One 1,333,709-byte package reproduced 96 exact ordered results across 32 IDs, wi
 ### Stage 3G-5 service and HTTP parity
 
 All 96 full-data service pairs and all 96 HTTP pairs matched. The full verification worker took 12.578 s with 412,304 KiB peak sampled RSS. This is a verification workload with fixture, service and HTTP work, without production latency claims. [Receipt](benchmark_results/stage3g5_item_http_parity.json)
+
+### Stage 3G-6 application lifespan parity
+
+One byte-preserving migration produced a 1,333,959-byte package. The actual lifespan matched 96/96 full-source HTTP pairs. Peak sampled RSS was 503,740 KiB in the full-data worker. These are isolated verification measurements. [Exact receipt](benchmark_results/stage3g6_serving_integration.json)
+
+### Stage 3G-7 isolated artifact fault and recovery tests
+
+The fault worker completed in 10.455 s at 268,508 KiB peak sampled RSS. Four local input-restoration and shutdown observations ranged from 48.894 to 90.014 ms. These are fixture timings. [Verification receipt](benchmark_results/stage3g7_serving_reliability.json)

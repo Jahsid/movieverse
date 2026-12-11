@@ -301,3 +301,11 @@ The Python 3.12 item-similarity package reproduced the existing estimator’s fu
 ### Stage 3G-5 · Endpoint parity accepted in isolation
 
 Identical SQLite fixtures verified both model paths through the existing HTTP route. The tested artifact injection and original startup lifespan were exercised separately. An explicit serving opt-in, trusted manifest configuration and rollback require Stage 3G-6 approval. [Runbook](stage3g5_item_http_parity.md)
+
+### Stage 3G-6 · Explicit artifact initialization and snapshot verification
+
+Retain fit as the default and allow a trusted v2 artifact only through explicit configuration. Artifact mode verifies the actual persisted interaction snapshot and fails startup if validation fails. Preserve the old loader bytes and parent identity. Rollback uses an explicit configuration switch and restart. [Runbook](stage3g6_serving_integration.md)
+
+### Stage 3G-7 · Artifact lifetime and restart behavior
+
+Preserve the loaded in-memory model until process restart. Database readiness remains required. Artifact-mode restart fails closed if the trusted package is no longer available. Restore valid inputs or deliberately restart in fit mode. [Verified recovery behavior](stage3g7_serving_reliability.md)

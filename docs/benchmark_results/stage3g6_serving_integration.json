@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-10",
+  "exact_dependency_pins": 64,
+  "fresh_verification": {
+    "comparisons": 96,
+    "cutoff_tie_matches": 33,
+    "exact_ordered_results": 96,
+    "load_seconds": 0.19857130400032474,
+    "manifest_sha256": "bfe9914f0bc43ce88a620dae440200b5dbb7676cf5d840cfc6e2b6b012bfd2d7",
+    "max_distance_delta": 0.0,
+    "parity_seconds": 0.19492355099964698,
+    "tie_group_observations": 76
+  },
+  "full_lifespan": {
+    "artifact_sha256": "bfe9914f0bc43ce88a620dae440200b5dbb7676cf5d840cfc6e2b6b012bfd2d7",
+    "artifact_startup_seconds": 0.7778106569999181,
+    "comparisons": 96,
+    "default_startup_seconds": 0.8022612760000811,
+    "fixture_seconds": 5.761121376999654,
+    "http_cutoff_tie_observations": 33,
+    "http_tie_group_observations": 76,
+    "rated_200": 90,
+    "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+    "unknown_404": 3,
+    "unrated_200": 3
+  },
+  "full_source_training": {
+    "fresh_verify": 0,
+    "full_integration_artifact_estimator_reconstruction": 1,
+    "full_integration_default_fit": 1,
+    "migration": 0
+  },
+  "http_and_core_guard": "narrow authorization with socketpair probe, native socket/connect/uring denial and psycopg guard, SQLite or mocks, no inherited credentials",
+  "limits": {
+    "max_scratch_bytes": 134217728,
+    "measurement_scope": "direct worker RSS; sampled scratch includes run root and new Stage 3G-4 temporary directories, excluding retained parent and small synthetic v2 fixture roots",
+    "rss_investigation_kib": 2097152,
+    "sampling_interval_target_seconds": 0.02
+  },
+  "mig_and_fresh_guard": "seccomp: socket/socketpair/connect/io_uring_setup denied; Python audit: raw CSV and SQLite connect denied",
+  "migration": {
+    "file_bytes": {
+      "data.npy": 806816,
+      "indices.npy": 403472,
+      "indptr.npy": 39028,
+      "manifest.json": 1715,
+      "movies.npy": 77920,
+      "users.npy": 5008
+    },
+    "manifest": {
+      "configuration": {
+        "algorithm": "brute",
+        "metric": "cosine"
+      },
+      "contract": "movieverse-item-similarity-v2",
+      "files": {
+        "data.npy": {
+          "bytes": 806816,
+          "sha256": "3b2e1c86954d3a6acfe75dd6655c594308a41a36f2a7c481a31618f0c973689c"
+        },
+        "indices.npy": {
+          "bytes": 403472,
+          "sha256": "810097e0368be0efec011368b3c52d07b4f4fb11247f848e8939757f3544a77c"
+        },
+        "indptr.npy": {
+          "bytes": 39028,
+          "sha256": "6a8cfbd1e9913ea01cc9907231b9e454b0ef6c73a41a8ab5e2d6f5ea57bf7e47"
+        },
+        "movies.npy": {
+          "bytes": 77920,
+          "sha256": "ba2dfe20820afc550befa3afcf20d116bfc8ebad921d433cbfa9d7577ad00bc2"
+        },
+        "users.npy": {
+          "bytes": 5008,
+          "sha256": "d18a6e67bfb0e77b12b9312d3d57dbf6b6181c66ed87413c13e40f87eb409664"
+        }
+      },
+      "format": "item-csr-npy-v1",
+      "interaction_sha256": "6be3a77b63635b4c2e3641929e7d1c8e2d466a9d646ca471e0656f7f70439596",
+      "migration": {
+        "execution": "4ca727d496ac41c69b899000acdbb5c1",
+        "parent_sha256": "830028f8ca975d4f6cd317a04fcfaf26c198c3b5a604409a7c69f4b680767089",
+        "published_at": "2026-12-10T00:42:03.361693+00:00",
+        "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+        "tool_sha256": "690563f3893a4227ccde5459532d76edab9cb5b1f79183d54d033e8e59f20773"
+      },
+      "nonzero": 100836,
+      "runtime": {
+        "machine": "x86_64",
+        "packages": {
+          "numpy": "2.5.5",
+          "pandas": "3.1.1",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.18.1",
+          "threadpoolctl": "3.8.0"
+        },
+        "python": "3.12.3",
+        "source_sha256": {
+          "model.py": "7e52b0934c72ca6f5c6c2b01cb516f1db474036e2a99de39b6d8e529f8ec15d6",
+          "serving_artifact.py": "6d79adef450f795a4214db1da05a67d673d0eb988715e4631b37a56543ed7c6a"
+        },
+        "system": "Linux"
+      },
+      "shape": [
+        9724,
+        610
+      ],
+      "source": {
+        "dataset": "movielens-full-source",
+        "execution": "859939e2d6e145a491389fe14f210a62",
+        "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e"
+      },
+      "state_sha256": "fefb846818ae6060ee619766ea8735b470639970f24ecdf4d1fd8937f81a2bd9",
+      "version": 2
+    },
+    "manifest_sha256": "bfe9914f0bc43ce88a620dae440200b5dbb7676cf5d840cfc6e2b6b012bfd2d7",
+    "parent_validation_seconds": 0.21325739300027635,
+    "publication_seconds": 0.2255553830000281
+  },
+  "phases": {
+    "collection": {
+      "peak_sampled_rss_kib": 251716,
+      "peak_sampled_scratch_bytes": 1413120,
+      "returncode": 0,
+      "wall_seconds": 8.401540732000285
+    },
+    "core": {
+      "peak_sampled_rss_kib": 357484,
+      "peak_sampled_scratch_bytes": 2084864,
+      "returncode": 0,
+      "wall_seconds": 19.006679351999992
+    },
+    "focused": {
+      "peak_sampled_rss_kib": 267828,
+      "peak_sampled_scratch_bytes": 1458176,
+      "returncode": 0,
+      "wall_seconds": 15.989225755000007
+    },
+    "full": {
+      "peak_sampled_rss_kib": 503740,
+      "peak_sampled_scratch_bytes": 1433600,
+      "returncode": 0,
+      "wall_seconds": 17.914110159000302
+    },
+    "migration": {
+      "peak_sampled_rss_kib": 213372,
+      "peak_sampled_scratch_bytes": 1380352,
+      "returncode": 0,
+      "wall_seconds": 6.069266297000013
+    },
+    "smoke": {
+      "peak_sampled_rss_kib": 66352,
+      "peak_sampled_scratch_bytes": 1400832,
+      "returncode": 0,
+      "wall_seconds": 1.2935950639998737
+    },
+    "verification": {
+      "peak_sampled_rss_kib": 211188,
+      "peak_sampled_scratch_bytes": 1388544,
+      "returncode": 0,
+      "wall_seconds": 6.5291502449999825
+    }
+  },
+  "pip_check": "passed",
+  "python": "3.12.3",
+  "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+  "source_sha256": {
+    "app/main.py": "059427b128f41030025281b6e5c9f1b10a9ab534599a96aa3ef714aebe98f882",
+    "app/recommender/model.py": "7e52b0934c72ca6f5c6c2b01cb516f1db474036e2a99de39b6d8e529f8ec15d6",
+    "app/recommender/serving_artifact.py": "6d79adef450f795a4214db1da05a67d673d0eb988715e4631b37a56543ed7c6a",
+    "experiments/ml_engineering/migrate_item_artifact.py": "690563f3893a4227ccde5459532d76edab9cb5b1f79183d54d033e8e59f20773",
+    "experiments/ml_engineering/test_serving_startup.py": "3b41c24b23dcc7ee1e44e37eb9f9936821020d63dfb6302a68728ca71e9cc838"
+  },
+  "status": "passed",
+  "tests": {
+    "core_collected": 168,
+    "core_deliberate_exclusions": 0,
+    "core_errors": 0,
+    "core_failed": 0,
+    "core_passed": 165,
+    "core_pytest_seconds": 10.04,
+    "core_skip_reasons": [
+      "two dedicated live PostgreSQL migration cases are opt-in",
+      "one live PostgreSQL integration case is opt-in"
+    ],
+    "core_skipped": 3,
+    "focused_collected": 40,
+    "focused_failed": 0,
+    "focused_passed": 38,
+    "focused_skipped": 0,
+    "full_integration_passed": 1,
+    "full_stage3g5_case_retained_not_repeated": 1,
+    "warnings": "one existing Starlette HTTPX adapter deprecation per pytest phase"
+  }
+}

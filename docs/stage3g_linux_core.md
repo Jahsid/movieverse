@@ -126,3 +126,7 @@ The 64-wheel environment was restored privately under Git-ignored `.venv/core-py
 ### Stage 3G-5 guarded endpoint checks
 
 The original lifespan and both isolated model paths passed the [bounded service and HTTP suite](stage3g5_item_http_parity.md) with the existing pinned Linux environment and local-only TestClient execution. The historical core regression was preserved without rerunning it.
+
+### Stage 3G-6 core rerun
+
+After the narrow lifespan modification, all 165 required SQLite/mock tests passed. Three live PostgreSQL opt-in cases skipped, with the known Starlette warning. [Runbook and measured evidence](stage3g6_serving_integration.md)

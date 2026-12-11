@@ -1,4 +1,6 @@
 import logging
+import os
+import re
 from contextlib import asynccontextmanager
 
 import pandas as pd
@@ -24,9 +26,35 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.recommender = None
+    mode = os.getenv("MOVIEVERSE_MODEL_MODE", "fit")
+    if mode not in {"fit", "artifact"}:
+        raise ValueError("MOVIEVERSE_MODEL_MODE must be fit or artifact")
+    if mode == "artifact":
+        root = os.getenv("MOVIEVERSE_ARTIFACT_ROOT", "")
+        expected = os.getenv("MOVIEVERSE_ARTIFACT_SHA256", "")
+        if not os.path.isabs(root) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise ValueError("Artifact mode requires an absolute root and trusted SHA-256")
     db = SessionLocal()
 
     try:
+        if mode == "artifact":
+            from app.recommender.serving_artifact import MAX_NONZERO, interaction_fingerprint, load
+
+            try:
+                ratings = db.query(Rating.user_id, Rating.movie_id, Rating.rating).limit(
+                    MAX_NONZERO + 1
+                ).all()
+                population = interaction_fingerprint(ratings)
+                recommender, _ = load(root, expected, population_sha256=population)
+            except MemoryError:
+                raise
+            except Exception:
+                raise RuntimeError("Artifact model initialization failed") from None
+            app.state.recommender = recommender
+            logger.info("Verified item-similarity artifact initialized: %s", expected)
+            yield
+            return
+
         print("Loading ratings from PostgreSQL...")
 
         records = db.query(
