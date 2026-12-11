@@ -1,0 +1,4794 @@
+{
+  "fixture": {
+    "bytes": 4091904,
+    "counts": {
+      "duplicates": 0,
+      "invalid_ratings": 0,
+      "missing_movie_references": 0,
+      "movies": 9742,
+      "rated_movies": 9724,
+      "rating_sum": 353083.0,
+      "ratings": 100836,
+      "unrated_movies": 18,
+      "users": 610
+    },
+    "seconds": 1.5223380999996152,
+    "sha256": "6497afbef0610ca4d44a6848ecf71362efad167a4cb87a73cfd7cea968b07080",
+    "unchanged_after_workers": true
+  },
+  "fresh_artifact_verification": {
+    "cutoff_tie_matches": 33,
+    "internal_seconds": 0.4215405790000659,
+    "max_unrounded_distance_delta": 0.0,
+    "ordered_results": 96,
+    "prediction_sha256": "c249255dbb9ce9819a01a3dc2cbb5b02b302a82d66174b8ea791715f14b3e0d4",
+    "tie_group_observations": 76
+  },
+  "guards": {
+    "artifact_only": "process-local seccomp denied sockets and audit denied raw CSV and SQLite access",
+    "benchmark": "process-local seccomp denied socket creation, native connect and io_uring_setup; local Unix socketpair and verified psycopg denial"
+  },
+  "other_phases": {
+    "collection": {
+      "peak_sampled_rss_kib": 249384,
+      "peak_sampled_scratch_bytes": 2772992,
+      "returncode": 0,
+      "wall_seconds": 13.457483971000329
+    },
+    "fixture": {
+      "peak_sampled_rss_kib": 262372,
+      "peak_sampled_scratch_bytes": 7106560,
+      "returncode": 0,
+      "wall_seconds": 6.999347158000091
+    },
+    "restore": {
+      "peak_sampled_rss_kib": 342400,
+      "peak_sampled_scratch_bytes": 2740224,
+      "returncode": 0,
+      "wall_seconds": 33.98013205400002
+    },
+    "rollback": {
+      "peak_sampled_rss_kib": 261824,
+      "peak_sampled_scratch_bytes": 3002368,
+      "returncode": 0,
+      "wall_seconds": 10.993260170998838
+    },
+    "smoke": {
+      "peak_sampled_rss_kib": 65492,
+      "peak_sampled_scratch_bytes": 2764800,
+      "returncode": 0,
+      "wall_seconds": 3.3564247579997755
+    },
+    "verify": {
+      "peak_sampled_rss_kib": 210804,
+      "peak_sampled_scratch_bytes": 2748416,
+      "returncode": 0,
+      "wall_seconds": 6.0630737400001635
+    }
+  },
+  "paired_delta_artifact_minus_fit_seconds": [
+    0.13642951899964828,
+    -0.3844142269990698,
+    -0.9505707480002457
+  ],
+  "protocol": {
+    "cache_state": "fresh worker processes, OS cache warmth unmeasured",
+    "dependency_pins": 64,
+    "interpreter": "CPython 3.12.3",
+    "numerical_threads": 1,
+    "quantile_method": "nearest-rank p95, first request excluded from group summaries",
+    "rss_measurement": "20 ms target, direct process RSS",
+    "worker_timeout_seconds": 120
+  },
+  "requests_per_worker": 96,
+  "restoration": {
+    "counts": {
+      "duplicates": 0,
+      "invalid_ratings": 0,
+      "missing_movie_references": 0,
+      "movies": 9742,
+      "rated_movies": 9724,
+      "rating_sum": 353083.0,
+      "ratings": 100836,
+      "unrated_movies": 18,
+      "users": 610
+    },
+    "dtypes": {
+      "data.npy": "<f8",
+      "indices.npy": "<i4",
+      "indptr.npy": "<i4",
+      "movies.npy": "<i8",
+      "users.npy": "<i8"
+    },
+    "execution": "3e63d6f8eb564a9f8eb332e213dbb244",
+    "harness_source_sha256": "9b2f462396f9258decf1179d0568a2d9c6f560d920474db31e3b37f2bf806bdd",
+    "interaction_sha256": "6be3a77b63635b4c2e3641929e7d1c8e2d466a9d646ca471e0656f7f70439596",
+    "manifests": [
+      "830028f8ca975d4f6cd317a04fcfaf26c198c3b5a604409a7c69f4b680767089",
+      "bfe9914f0bc43ce88a620dae440200b5dbb7676cf5d840cfc6e2b6b012bfd2d7"
+    ],
+    "payloads": {
+      "data.npy": {
+        "bytes": 806816,
+        "sha256": "3b2e1c86954d3a6acfe75dd6655c594308a41a36f2a7c481a31618f0c973689c"
+      },
+      "indices.npy": {
+        "bytes": 403472,
+        "sha256": "810097e0368be0efec011368b3c52d07b4f4fb11247f848e8939757f3544a77c"
+      },
+      "indptr.npy": {
+        "bytes": 39028,
+        "sha256": "6a8cfbd1e9913ea01cc9907231b9e454b0ef6c73a41a8ab5e2d6f5ea57bf7e47"
+      },
+      "movies.npy": {
+        "bytes": 77920,
+        "sha256": "ba2dfe20820afc550befa3afcf20d116bfc8ebad921d433cbfa9d7577ad00bc2"
+      },
+      "users.npy": {
+        "bytes": 5008,
+        "sha256": "d18a6e67bfb0e77b12b9312d3d57dbf6b6181c66ed87413c13e40f87eb409664"
+      }
+    },
+    "phase_seconds": {
+      "input_preparation": 0.2795774699998219,
+      "reference_train_pivot_csr_and_fit": 0.40258217800010243
+    },
+    "recorded_at": "2026-12-10T12:19:29.528626+00:00",
+    "reference_fit_count": 1,
+    "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+    "shape": [
+      9724,
+      610
+    ],
+    "sources": {
+      "app/recommender/model.py": "7e52b0934c72ca6f5c6c2b01cb516f1db474036e2a99de39b6d8e529f8ec15d6",
+      "app/recommender/serving_artifact.py": "6d79adef450f795a4214db1da05a67d673d0eb988715e4631b37a56543ed7c6a",
+      "experiments/ml_engineering/artifacts.py": "bcdbd6d475dacc752382cfb569788bcd010a128595ddc9e7deddb9ccf306086d",
+      "experiments/ml_engineering/item_artifact.py": "03bfd8fd546b47f58682c0e64a800969a85a51d1234b803bdf09b95774f57f6a"
+    },
+    "state_sha256": "fefb846818ae6060ee619766ea8735b470639970f24ecdf4d1fd8937f81a2bd9",
+    "total_internal_seconds": 1.8500463830000626
+  },
+  "rollback": {
+    "a": "e03c633a3ea8b3583e8971bfe82d066e47eb5a0854326af684c6d1a775185f10",
+    "a_migration": {
+      "execution": "9d7bf16cb4884f529404f24846756091",
+      "parent_sha256": "cb2db20311dd4238b897374fc3df124517b20397c770a4cab3949fde29320245",
+      "published_at": "2026-12-10T13:54:52.981371+00:00",
+      "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+      "tool_sha256": "690563f3893a4227ccde5459532d76edab9cb5b1f79183d54d033e8e59f20773"
+    },
+    "b": "6e90c5a5727b2ae5db6b62f2bd1470a9364ebfb06de7bc684b9d89a44037ef66",
+    "b_migration": {
+      "execution": "ea416677fd00493399479c786725add1",
+      "parent_sha256": "cb2db20311dd4238b897374fc3df124517b20397c770a4cab3949fde29320245",
+      "published_at": "2026-12-10T13:54:53.023447+00:00",
+      "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+      "tool_sha256": "690563f3893a4227ccde5459532d76edab9cb5b1f79183d54d033e8e59f20773"
+    },
+    "invalid_targets": 6,
+    "recovered_valid_restarts": 6,
+    "sequence": [
+      "A",
+      "B",
+      "A"
+    ],
+    "source": {
+      "dataset": "synthetic-rollback",
+      "execution": "48def3afc3924a84a61d0d629e843c4b",
+      "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e"
+    },
+    "state": "402dff3b6cb48af408d1efed3d54c71923122b9527fe2506cef25d7c780e09b7"
+  },
+  "rollback_tests": {
+    "collected": 3,
+    "failed": 0,
+    "passed": 3,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "seed_ids": 32,
+  "startup_median_change_percent": -26.445363280357515,
+  "status": "passed",
+  "storage": {
+    "benchmark_package_bytes": 1333959,
+    "max_additional_sampled_scratch_bytes": 7208960,
+    "private_root": ".venv/serving-artifacts",
+    "removed_after_verification": [
+      "disposable benchmark database",
+      "temporary restoration copies",
+      "synthetic test packages"
+    ],
+    "retained_package_bytes": 2667668,
+    "retained_workspace_allocated_bytes": 2707456
+  },
+  "summary": {
+    "artifact": {
+      "first_request_seconds": {
+        "max": 0.014982512999267783,
+        "mean": 0.013457812333096323,
+        "median": 0.013198100999943563,
+        "min": 0.012192823000077624,
+        "n": 3,
+        "p95": 0.014982512999267783
+      },
+      "max_sampled_rss_kib": 293044,
+      "rated_request_seconds": {
+        "max": 0.02262587900077051,
+        "mean": 0.008106230558055342,
+        "median": 0.007306696999876294,
+        "min": 0.005290548999255407,
+        "n": 267,
+        "p95": 0.01383175599949027
+      },
+      "startup_inclusive_subphase_medians_seconds": {
+        "artifact_bounded_file_reads": 0.0010444110030221054,
+        "artifact_load_inclusive": 0.29592447399954835,
+        "artifact_read_and_validate_inclusive": 0.2822575660011353,
+        "estimator_fit_or_rebuild": 0.007758028999887756,
+        "npy_decode": 0.0003148680025333306,
+        "population_fingerprint": 0.3644158940005582,
+        "rating_query_and_materialization": 0.225569328000347,
+        "startup_session_factory": 4.7960000301827677e-05,
+        "validate_artifact_state": 0.23423354999977164
+      },
+      "startup_seconds": {
+        "max": 1.4168331769997167,
+        "mean": 1.0938054183328252,
+        "median": 0.9531533289991785,
+        "min": 0.9114297489995806,
+        "n": 3,
+        "p95": 1.4168331769997167
+      },
+      "time_to_ready_seconds": {
+        "max": 1.4358063359995867,
+        "mean": 1.1147262999996503,
+        "median": 0.9781220229997416,
+        "min": 0.9302505409996229,
+        "n": 3,
+        "p95": 1.4358063359995867
+      },
+      "unknown_404_seconds": {
+        "max": 0.004431457000464434,
+        "mean": 0.0037440358891116274,
+        "median": 0.003888956000082544,
+        "min": 0.0030375130008906126,
+        "n": 9,
+        "p95": 0.004431457000464434
+      },
+      "unrated_200_seconds": {
+        "max": 0.004870396998740034,
+        "mean": 0.003712198777268188,
+        "median": 0.003643166999609093,
+        "min": 0.003209143998901709,
+        "n": 9,
+        "p95": 0.004870396998740034
+      }
+    },
+    "fit": {
+      "first_request_seconds": {
+        "max": 0.013750631998846075,
+        "mean": 0.01281194866654308,
+        "median": 0.012767025000357535,
+        "min": 0.011918189000425627,
+        "n": 3,
+        "p95": 0.013750631998846075
+      },
+      "max_sampled_rss_kib": 393932,
+      "rated_request_seconds": {
+        "max": 0.013979649998873356,
+        "mean": 0.007321631621700417,
+        "median": 0.006830991000242648,
+        "min": 0.0053160289990046294,
+        "n": 267,
+        "p95": 0.011567565001314506
+      },
+      "startup_inclusive_subphase_medians_seconds": {
+        "dense_pivot": 0.1056790180009557,
+        "estimator_fit_or_rebuild": 0.006845575000625104,
+        "fit_csr": 0.040771027001028415,
+        "rating_query_and_materialization": 0.23370138700011012,
+        "reference_train_inclusive": 0.24559328500072297,
+        "startup_session_factory": 4.499399983615149e-05
+      },
+      "startup_seconds": {
+        "max": 1.9037240769994241,
+        "mean": 1.4933239036660477,
+        "median": 1.2958439759986504,
+        "min": 1.2804036580000684,
+        "n": 3,
+        "p95": 1.9037240769994241
+      },
+      "time_to_ready_seconds": {
+        "max": 1.9198934889991506,
+        "mean": 1.5108303263332346,
+        "median": 1.3137601559992618,
+        "min": 1.2988373340012913,
+        "n": 3,
+        "p95": 1.9198934889991506
+      },
+      "unknown_404_seconds": {
+        "max": 0.006419757999537978,
+        "mean": 0.003911792333181236,
+        "median": 0.003551201998561737,
+        "min": 0.002967111999168992,
+        "n": 9,
+        "p95": 0.006419757999537978
+      },
+      "unrated_200_seconds": {
+        "max": 0.01174440499926277,
+        "mean": 0.006117895333065664,
+        "median": 0.004659361999074463,
+        "min": 0.0032599980004306417,
+        "n": 9,
+        "p95": 0.01174440499926277
+      }
+    }
+  },
+  "workers": [
+    {
+      "calls": {
+        "dense_pivot": 1,
+        "estimator_fit_or_rebuild": 1,
+        "fit_csr": 1,
+        "rating_query_and_materialization": 1,
+        "reference_train_inclusive": 1,
+        "startup_session_factory": 1
+      },
+      "execution_index": 1,
+      "first_request": {
+        "group": "rated_200",
+        "k": 1,
+        "movie_id": 49,
+        "seconds": 0.011918189000425627,
+        "status": 200
+      },
+      "mode": "fit",
+      "pair": 1,
+      "peak_sampled_rss_kib": 392792,
+      "peak_sampled_scratch_bytes": 7127040,
+      "requests": [
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 49,
+          "seconds": 0.011918189000425627,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 49,
+          "seconds": 0.006588815998838982,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 49,
+          "seconds": 0.006794472999899881,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 55,
+          "seconds": 0.006267042999752448,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 55,
+          "seconds": 0.005549524999878486,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 55,
+          "seconds": 0.005928725999183371,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 77,
+          "seconds": 0.00886961399919528,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 77,
+          "seconds": 0.006392157998561743,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 77,
+          "seconds": 0.006650170000284561,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 83,
+          "seconds": 0.006093922000218299,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 83,
+          "seconds": 0.006203595999977551,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 83,
+          "seconds": 0.00577473700104747,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 96,
+          "seconds": 0.006833422999989125,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 96,
+          "seconds": 0.00880620800126053,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 96,
+          "seconds": 0.0072450320003554225,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 106,
+          "seconds": 0.005464664000101038,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 106,
+          "seconds": 0.005421294999905513,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 106,
+          "seconds": 0.006724980999933905,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 108,
+          "seconds": 0.007422135000524577,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 108,
+          "seconds": 0.00786789499943552,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 108,
+          "seconds": 0.008265786000265507,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 117,
+          "seconds": 0.009451011999772163,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 117,
+          "seconds": 0.009208850000504754,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 117,
+          "seconds": 0.006164974000057555,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 128,
+          "seconds": 0.0063675130004412495,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 128,
+          "seconds": 0.006774343999495613,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 128,
+          "seconds": 0.007195649001005222,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 129,
+          "seconds": 0.006263577000936493,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 129,
+          "seconds": 0.006335916001262376,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 129,
+          "seconds": 0.005834126999616274,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2331,
+          "seconds": 0.005879610998817952,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2331,
+          "seconds": 0.006149716000436456,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2331,
+          "seconds": 0.0070371440015151165,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2347,
+          "seconds": 0.006139184999483405,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2347,
+          "seconds": 0.005835922000187566,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2347,
+          "seconds": 0.008735394998439006,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2363,
+          "seconds": 0.00785538899981475,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2363,
+          "seconds": 0.0061997590000828495,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2363,
+          "seconds": 0.008199944999432773,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2385,
+          "seconds": 0.005437204999907408,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2385,
+          "seconds": 0.006604275000427151,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2385,
+          "seconds": 0.007294463999642176,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2439,
+          "seconds": 0.005884853999305051,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2439,
+          "seconds": 0.009094754999750876,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2439,
+          "seconds": 0.007366709000052651,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2442,
+          "seconds": 0.006384967000485631,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2442,
+          "seconds": 0.007546282000475912,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2442,
+          "seconds": 0.008977748000688734,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2448,
+          "seconds": 0.0067970649997732835,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2448,
+          "seconds": 0.006029160998878069,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2448,
+          "seconds": 0.006322319000901189,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2453,
+          "seconds": 0.006049117999282316,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2453,
+          "seconds": 0.006135399000413599,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2453,
+          "seconds": 0.0068488639990391675,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2460,
+          "seconds": 0.006115541998951812,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2460,
+          "seconds": 0.005454157000713167,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2460,
+          "seconds": 0.005757963999712956,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2465,
+          "seconds": 0.005819377998705022,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2465,
+          "seconds": 0.007613718000357039,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2465,
+          "seconds": 0.0058686409993242705,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 527,
+          "seconds": 0.005653351001456031,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 527,
+          "seconds": 0.006894537000334822,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 527,
+          "seconds": 0.009562187000483391,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 589,
+          "seconds": 0.007503605000238167,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 589,
+          "seconds": 0.012991544999749749,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 589,
+          "seconds": 0.007347193000896368,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 110,
+          "seconds": 0.0062033859994699014,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 110,
+          "seconds": 0.008917305000068154,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 110,
+          "seconds": 0.00601185099912982,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 480,
+          "seconds": 0.005503878999661538,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 480,
+          "seconds": 0.007178816000305233,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 480,
+          "seconds": 0.007621894999829237,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 260,
+          "seconds": 0.0059605520000332035,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 260,
+          "seconds": 0.007026495000900468,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 260,
+          "seconds": 0.005887385001187795,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2571,
+          "seconds": 0.005464555999424192,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2571,
+          "seconds": 0.0055605860015930375,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2571,
+          "seconds": 0.009977956000511767,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 593,
+          "seconds": 0.008810446001007222,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 593,
+          "seconds": 0.00599404500098899,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 593,
+          "seconds": 0.012314269000853528,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 296,
+          "seconds": 0.00589055999989796,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 296,
+          "seconds": 0.0066780229990399675,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 296,
+          "seconds": 0.008479248999719857,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 318,
+          "seconds": 0.011724668000169913,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 318,
+          "seconds": 0.007206496999060619,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 318,
+          "seconds": 0.006561575000887387,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 356,
+          "seconds": 0.0066522469987830846,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 356,
+          "seconds": 0.0063270569989981595,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 356,
+          "seconds": 0.009367466000185232,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 1,
+          "movie_id": 1076,
+          "seconds": 0.003379742998731672,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 5,
+          "movie_id": 1076,
+          "seconds": 0.0062104389999149134,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 20,
+          "movie_id": 1076,
+          "seconds": 0.0032599980004306417,
+          "status": 200
+        },
+        {
+          "group": "unknown_404",
+          "k": 1,
+          "movie_id": 193610,
+          "seconds": 0.0031835959998716135,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 5,
+          "movie_id": 193610,
+          "seconds": 0.003551201998561737,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 20,
+          "movie_id": 193610,
+          "seconds": 0.002967111999168992,
+          "status": 404
+        }
+      ],
+      "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+      "returncode": 0,
+      "seconds": {
+        "first_ready_from_entry": 1.2988373340012913,
+        "fixture_binding": 0.0019283019992144546,
+        "lifespan_entry": 1.2804036580000684,
+        "shutdown": 0.011560269000256085,
+        "startup_subphases": {
+          "dense_pivot": 0.1056790180009557,
+          "estimator_fit_or_rebuild": 0.006845575000625104,
+          "fit_csr": 0.040771027001028415,
+          "rating_query_and_materialization": 0.23080206099984935,
+          "reference_train_inclusive": 0.24559328500072297,
+          "startup_session_factory": 4.275900028005708e-05
+        },
+        "worker_imports": 6.499843186000362
+      },
+      "status": "passed",
+      "subsequent_latency_seconds": {
+        "rated_200": {
+          "max": 0.012991544999749749,
+          "mean": 0.007050202179792843,
+          "median": 0.006604275000427151,
+          "min": 0.005421294999905513,
+          "n": 89,
+          "p95": 0.009562187000483391
+        },
+        "unknown_404": {
+          "max": 0.003551201998561737,
+          "mean": 0.003233969999200781,
+          "median": 0.0031835959998716135,
+          "min": 0.002967111999168992,
+          "n": 3,
+          "p95": 0.003551201998561737
+        },
+        "unrated_200": {
+          "max": 0.0062104389999149134,
+          "mean": 0.004283393333025742,
+          "median": 0.003379742998731672,
+          "min": 0.0032599980004306417,
+          "n": 3,
+          "p95": 0.0062104389999149134
+        }
+      },
+      "wall_seconds": 9.221569690000251
+    },
+    {
+      "calls": {
+        "artifact_bounded_file_reads": 6,
+        "artifact_load_inclusive": 1,
+        "artifact_read_and_validate_inclusive": 1,
+        "estimator_fit_or_rebuild": 1,
+        "npy_decode": 5,
+        "population_fingerprint": 1,
+        "rating_query_and_materialization": 1,
+        "startup_session_factory": 1,
+        "validate_artifact_state": 1
+      },
+      "execution_index": 2,
+      "first_request": {
+        "group": "rated_200",
+        "k": 1,
+        "movie_id": 49,
+        "seconds": 0.012192823000077624,
+        "status": 200
+      },
+      "mode": "artifact",
+      "pair": 1,
+      "peak_sampled_rss_kib": 293044,
+      "peak_sampled_scratch_bytes": 7143424,
+      "requests": [
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 49,
+          "seconds": 0.012192823000077624,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 49,
+          "seconds": 0.006407717999536544,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 49,
+          "seconds": 0.00852861900057178,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 55,
+          "seconds": 0.006230513999980758,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 55,
+          "seconds": 0.006168302999867592,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 55,
+          "seconds": 0.0060614780013565905,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 77,
+          "seconds": 0.005885373000637628,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 77,
+          "seconds": 0.00590012199972989,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 77,
+          "seconds": 0.007608519999848795,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 83,
+          "seconds": 0.005685078000169597,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 83,
+          "seconds": 0.00949516400032735,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 83,
+          "seconds": 0.006326086000626674,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 96,
+          "seconds": 0.008907636998628732,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 96,
+          "seconds": 0.006162990999655449,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 96,
+          "seconds": 0.006585036999240401,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 106,
+          "seconds": 0.005464307998408913,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 106,
+          "seconds": 0.007878455000536633,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 106,
+          "seconds": 0.007986693999555428,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 108,
+          "seconds": 0.006284768000114127,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 108,
+          "seconds": 0.005881885001144838,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 108,
+          "seconds": 0.006616747999942163,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 117,
+          "seconds": 0.0054100239995023,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 117,
+          "seconds": 0.007709850000537699,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 117,
+          "seconds": 0.007349526998950751,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 128,
+          "seconds": 0.008246913001130451,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 128,
+          "seconds": 0.0058890790005534654,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 128,
+          "seconds": 0.0069462840001506265,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 129,
+          "seconds": 0.006639560999246896,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 129,
+          "seconds": 0.00672807499904593,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 129,
+          "seconds": 0.005904998999540112,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2331,
+          "seconds": 0.007312538000405766,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2331,
+          "seconds": 0.007107704999725684,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2331,
+          "seconds": 0.007091226998454658,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2347,
+          "seconds": 0.005452733999845805,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2347,
+          "seconds": 0.0070676699997420656,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2347,
+          "seconds": 0.006912089000252308,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2363,
+          "seconds": 0.005472421000376926,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2363,
+          "seconds": 0.007382178000625572,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2363,
+          "seconds": 0.006650040000749868,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2385,
+          "seconds": 0.00677485300002445,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2385,
+          "seconds": 0.0061640730000362964,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2385,
+          "seconds": 0.00654693800061068,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2439,
+          "seconds": 0.0060409130001062294,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2439,
+          "seconds": 0.006706947000566288,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2439,
+          "seconds": 0.006573768001544522,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2442,
+          "seconds": 0.006861703999675228,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2442,
+          "seconds": 0.005401989001256879,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2442,
+          "seconds": 0.006605316999412025,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2448,
+          "seconds": 0.008979641999758314,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2448,
+          "seconds": 0.006388802999936161,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2448,
+          "seconds": 0.009005940999486484,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2453,
+          "seconds": 0.012750354000672814,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2453,
+          "seconds": 0.009725226000227849,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2453,
+          "seconds": 0.011245763998886105,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2460,
+          "seconds": 0.005610459000308765,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2460,
+          "seconds": 0.005722046998926089,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2460,
+          "seconds": 0.007270430000062333,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2465,
+          "seconds": 0.006034170000930317,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2465,
+          "seconds": 0.0056132420013454976,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2465,
+          "seconds": 0.0064605669995216886,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 527,
+          "seconds": 0.008125045000269893,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 527,
+          "seconds": 0.007521356999859563,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 527,
+          "seconds": 0.006434236998757115,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 589,
+          "seconds": 0.008072139000432799,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 589,
+          "seconds": 0.005737385999964317,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 589,
+          "seconds": 0.005752754999775789,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 110,
+          "seconds": 0.007792524000251433,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 110,
+          "seconds": 0.008318787999087363,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 110,
+          "seconds": 0.007366018000539043,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 480,
+          "seconds": 0.008981685999970068,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 480,
+          "seconds": 0.006581091000043671,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 480,
+          "seconds": 0.007682546000069124,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 260,
+          "seconds": 0.00698759100123425,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 260,
+          "seconds": 0.0063323769991256995,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 260,
+          "seconds": 0.006548442999701365,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2571,
+          "seconds": 0.00550213400128996,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2571,
+          "seconds": 0.006661632000032114,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2571,
+          "seconds": 0.008176153000022168,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 593,
+          "seconds": 0.006035873999280739,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 593,
+          "seconds": 0.00761236799917242,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 593,
+          "seconds": 0.005858603000888252,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 296,
+          "seconds": 0.009471977999055525,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 296,
+          "seconds": 0.009422918999916874,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 296,
+          "seconds": 0.007306696999876294,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 318,
+          "seconds": 0.006070327000998077,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 318,
+          "seconds": 0.006579930000953027,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 318,
+          "seconds": 0.0059444050002639415,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 356,
+          "seconds": 0.0068129840001347475,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 356,
+          "seconds": 0.007351210000706487,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 356,
+          "seconds": 0.008264523999969242,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 1,
+          "movie_id": 1076,
+          "seconds": 0.0038308950006467057,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 5,
+          "movie_id": 1076,
+          "seconds": 0.0032353349997720215,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 20,
+          "movie_id": 1076,
+          "seconds": 0.003209143998901709,
+          "status": 200
+        },
+        {
+          "group": "unknown_404",
+          "k": 1,
+          "movie_id": 193610,
+          "seconds": 0.003145425000184332,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 5,
+          "movie_id": 193610,
+          "seconds": 0.004431457000464434,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 20,
+          "movie_id": 193610,
+          "seconds": 0.004195745999822975,
+          "status": 404
+        }
+      ],
+      "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+      "returncode": 0,
+      "seconds": {
+        "first_ready_from_entry": 1.4358063359995867,
+        "fixture_binding": 0.0017504690003988799,
+        "lifespan_entry": 1.4168331769997167,
+        "shutdown": 0.010393299999122974,
+        "startup_subphases": {
+          "artifact_bounded_file_reads": 0.28263785500166705,
+          "artifact_load_inclusive": 0.5325610809995851,
+          "artifact_read_and_validate_inclusive": 0.522385715999917,
+          "estimator_fit_or_rebuild": 0.007604762999108061,
+          "npy_decode": 0.0003148680025333306,
+          "population_fingerprint": 0.44579935500041756,
+          "rating_query_and_materialization": 0.3606061310001678,
+          "startup_session_factory": 4.953300049237441e-05,
+          "validate_artifact_state": 0.23302007699930982
+        },
+        "worker_imports": 6.201311797000017
+      },
+      "status": "passed",
+      "subsequent_latency_seconds": {
+        "rated_200": {
+          "max": 0.012750354000672814,
+          "mean": 0.007023902022512957,
+          "median": 0.006650040000749868,
+          "min": 0.005401989001256879,
+          "n": 89,
+          "p95": 0.009471977999055525
+        },
+        "unknown_404": {
+          "max": 0.004431457000464434,
+          "mean": 0.00392420933349058,
+          "median": 0.004195745999822975,
+          "min": 0.003145425000184332,
+          "n": 3,
+          "p95": 0.004431457000464434
+        },
+        "unrated_200": {
+          "max": 0.0038308950006467057,
+          "mean": 0.0034251246664401456,
+          "median": 0.0032353349997720215,
+          "min": 0.003209143998901709,
+          "n": 3,
+          "p95": 0.0038308950006467057
+        }
+      },
+      "wall_seconds": 9.217571265000515
+    },
+    {
+      "calls": {
+        "artifact_bounded_file_reads": 6,
+        "artifact_load_inclusive": 1,
+        "artifact_read_and_validate_inclusive": 1,
+        "estimator_fit_or_rebuild": 1,
+        "npy_decode": 5,
+        "population_fingerprint": 1,
+        "rating_query_and_materialization": 1,
+        "startup_session_factory": 1,
+        "validate_artifact_state": 1
+      },
+      "execution_index": 3,
+      "first_request": {
+        "group": "rated_200",
+        "k": 1,
+        "movie_id": 49,
+        "seconds": 0.014982512999267783,
+        "status": 200
+      },
+      "mode": "artifact",
+      "pair": 2,
+      "peak_sampled_rss_kib": 292832,
+      "peak_sampled_scratch_bytes": 7159808,
+      "requests": [
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 49,
+          "seconds": 0.014982512999267783,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 49,
+          "seconds": 0.00593639799990342,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 49,
+          "seconds": 0.008205968000766006,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 55,
+          "seconds": 0.005528014000447001,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 55,
+          "seconds": 0.00646014299854869,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 55,
+          "seconds": 0.009046248000231571,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 77,
+          "seconds": 0.0067777690001094015,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 77,
+          "seconds": 0.005473059998621466,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 77,
+          "seconds": 0.005810462000226835,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 83,
+          "seconds": 0.008411972999965656,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 83,
+          "seconds": 0.007174318998295348,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 83,
+          "seconds": 0.008166191999407602,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 96,
+          "seconds": 0.007984252999449382,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 96,
+          "seconds": 0.0066452510000090115,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 96,
+          "seconds": 0.007047753000733792,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 106,
+          "seconds": 0.006232559999261866,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 106,
+          "seconds": 0.006184371000927058,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 106,
+          "seconds": 0.006305045000772225,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 108,
+          "seconds": 0.005718099999285187,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 108,
+          "seconds": 0.006873207999888109,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 108,
+          "seconds": 0.005752101000325638,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 117,
+          "seconds": 0.006253539000681485,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 117,
+          "seconds": 0.008272731000033673,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 117,
+          "seconds": 0.007891129998824908,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 128,
+          "seconds": 0.0075873709993175,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 128,
+          "seconds": 0.005887326000447501,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 128,
+          "seconds": 0.010125040998900658,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 129,
+          "seconds": 0.007176222999987658,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 129,
+          "seconds": 0.006220605999260442,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 129,
+          "seconds": 0.0076719890003005276,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2331,
+          "seconds": 0.007741339000858716,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2331,
+          "seconds": 0.008712184000614798,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2331,
+          "seconds": 0.006659028000285616,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2347,
+          "seconds": 0.010311918000297737,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2347,
+          "seconds": 0.013550089999625925,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2347,
+          "seconds": 0.007192332999693463,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2363,
+          "seconds": 0.006487396998636541,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2363,
+          "seconds": 0.009383736000017961,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2363,
+          "seconds": 0.010656422999090864,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2385,
+          "seconds": 0.006917430000612512,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2385,
+          "seconds": 0.010716935999880661,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2385,
+          "seconds": 0.007670647000850295,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2439,
+          "seconds": 0.007269507001183229,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2439,
+          "seconds": 0.013612594000733225,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2439,
+          "seconds": 0.0074178939994453685,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2442,
+          "seconds": 0.006524215999888838,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2442,
+          "seconds": 0.01261688399972627,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2442,
+          "seconds": 0.008288029999675928,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2448,
+          "seconds": 0.014543081999363494,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2448,
+          "seconds": 0.014490554000076372,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2448,
+          "seconds": 0.021753019000243512,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2453,
+          "seconds": 0.007971177999934298,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2453,
+          "seconds": 0.009569894000378554,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2453,
+          "seconds": 0.015021667000837624,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2460,
+          "seconds": 0.008973850999609567,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2460,
+          "seconds": 0.012799014999473002,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2460,
+          "seconds": 0.014491346000795602,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2465,
+          "seconds": 0.012063321000823635,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2465,
+          "seconds": 0.006750357999408152,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2465,
+          "seconds": 0.013378657000430394,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 527,
+          "seconds": 0.012574045000292244,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 527,
+          "seconds": 0.009726784999656957,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 527,
+          "seconds": 0.007739614999081823,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 589,
+          "seconds": 0.005763777000538539,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 589,
+          "seconds": 0.00784344700150541,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 589,
+          "seconds": 0.006787246000385494,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 110,
+          "seconds": 0.0069087840001884615,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 110,
+          "seconds": 0.006658304999291431,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 110,
+          "seconds": 0.00714924199928646,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 480,
+          "seconds": 0.009595812000043225,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 480,
+          "seconds": 0.006769764000637224,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 480,
+          "seconds": 0.0069846249989495846,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 260,
+          "seconds": 0.011173269000209984,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 260,
+          "seconds": 0.013789295999231399,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 260,
+          "seconds": 0.011178365000887425,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2571,
+          "seconds": 0.008299670998894726,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2571,
+          "seconds": 0.009323593998487922,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2571,
+          "seconds": 0.007723706001343089,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 593,
+          "seconds": 0.00874337999994168,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 593,
+          "seconds": 0.014830129000984016,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 593,
+          "seconds": 0.012858235999374301,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 296,
+          "seconds": 0.00894085900108621,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 296,
+          "seconds": 0.013698766999368672,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 296,
+          "seconds": 0.008749552000153926,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 318,
+          "seconds": 0.010218886000075145,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 318,
+          "seconds": 0.008614829999714857,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 318,
+          "seconds": 0.009417258999746991,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 356,
+          "seconds": 0.006227742000191938,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 356,
+          "seconds": 0.008131955999488127,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 356,
+          "seconds": 0.008130385000185925,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 1,
+          "movie_id": 1076,
+          "seconds": 0.003753402999791433,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 5,
+          "movie_id": 1076,
+          "seconds": 0.004118769998967764,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 20,
+          "movie_id": 1076,
+          "seconds": 0.003643166999609093,
+          "status": 200
+        },
+        {
+          "group": "unknown_404",
+          "k": 1,
+          "movie_id": 193610,
+          "seconds": 0.003750412000954384,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 5,
+          "movie_id": 193610,
+          "seconds": 0.004076413999428041,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 20,
+          "movie_id": 193610,
+          "seconds": 0.003888956000082544,
+          "status": 404
+        }
+      ],
+      "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+      "returncode": 0,
+      "seconds": {
+        "first_ready_from_entry": 0.9302505409996229,
+        "fixture_binding": 0.0016900669997994555,
+        "lifespan_entry": 0.9114297489995806,
+        "shutdown": 0.008956468000178575,
+        "startup_subphases": {
+          "artifact_bounded_file_reads": 0.0010444110030221054,
+          "artifact_load_inclusive": 0.2555560760010849,
+          "artifact_read_and_validate_inclusive": 0.24473423300150898,
+          "estimator_fit_or_rebuild": 0.007758028999887756,
+          "npy_decode": 0.00044194600195623934,
+          "population_fingerprint": 0.36266569500003243,
+          "rating_query_and_materialization": 0.22460968599989428,
+          "startup_session_factory": 4.7960000301827677e-05,
+          "validate_artifact_state": 0.23423354999977164
+        },
+        "worker_imports": 6.4030574900007196
+      },
+      "status": "passed",
+      "subsequent_latency_seconds": {
+        "rated_200": {
+          "max": 0.021753019000243512,
+          "mean": 0.008886573044906122,
+          "median": 0.007984252999449382,
+          "min": 0.005473059998621466,
+          "n": 89,
+          "p95": 0.014491346000795602
+        },
+        "unknown_404": {
+          "max": 0.004076413999428041,
+          "mean": 0.0039052606668216563,
+          "median": 0.003888956000082544,
+          "min": 0.003750412000954384,
+          "n": 3,
+          "p95": 0.004076413999428041
+        },
+        "unrated_200": {
+          "max": 0.004118769998967764,
+          "mean": 0.0038384466661227634,
+          "median": 0.003753402999791433,
+          "min": 0.003643166999609093,
+          "n": 3,
+          "p95": 0.004118769998967764
+        }
+      },
+      "wall_seconds": 8.928699195999798
+    },
+    {
+      "calls": {
+        "dense_pivot": 1,
+        "estimator_fit_or_rebuild": 1,
+        "fit_csr": 1,
+        "rating_query_and_materialization": 1,
+        "reference_train_inclusive": 1,
+        "startup_session_factory": 1
+      },
+      "execution_index": 4,
+      "first_request": {
+        "group": "rated_200",
+        "k": 1,
+        "movie_id": 49,
+        "seconds": 0.012767025000357535,
+        "status": 200
+      },
+      "mode": "fit",
+      "pair": 2,
+      "peak_sampled_rss_kib": 384508,
+      "peak_sampled_scratch_bytes": 7176192,
+      "requests": [
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 49,
+          "seconds": 0.012767025000357535,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 49,
+          "seconds": 0.009052094999788096,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 49,
+          "seconds": 0.00675457500074117,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 55,
+          "seconds": 0.006390706999809481,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 55,
+          "seconds": 0.006763942999896244,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 55,
+          "seconds": 0.0058215329991071485,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 77,
+          "seconds": 0.005451842000184115,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 77,
+          "seconds": 0.006398362000254565,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 77,
+          "seconds": 0.009297405000324943,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 83,
+          "seconds": 0.006570642000951921,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 83,
+          "seconds": 0.006197304999659536,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 83,
+          "seconds": 0.009523074000753695,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 96,
+          "seconds": 0.006582235999303521,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 96,
+          "seconds": 0.006267713999477564,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 96,
+          "seconds": 0.008374814000490005,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 106,
+          "seconds": 0.005425662999186898,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 106,
+          "seconds": 0.005398162000346929,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 106,
+          "seconds": 0.009406618999491911,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 108,
+          "seconds": 0.009706658998766216,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 108,
+          "seconds": 0.005435479999505333,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 108,
+          "seconds": 0.005696621999959461,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 117,
+          "seconds": 0.007021792000159621,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 117,
+          "seconds": 0.007949757000460522,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 117,
+          "seconds": 0.00698958499924629,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 128,
+          "seconds": 0.007235593999212142,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 128,
+          "seconds": 0.00944131500000367,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 128,
+          "seconds": 0.007198373999926844,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 129,
+          "seconds": 0.007088829999702284,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 129,
+          "seconds": 0.005703322000044864,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 129,
+          "seconds": 0.006334978999802843,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2331,
+          "seconds": 0.005340015999536263,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2331,
+          "seconds": 0.009091668000110076,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2331,
+          "seconds": 0.0060970799986534985,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2347,
+          "seconds": 0.005478131999552716,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2347,
+          "seconds": 0.00731697699848155,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2347,
+          "seconds": 0.005673747000400908,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2363,
+          "seconds": 0.008323586000187788,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2363,
+          "seconds": 0.009830519999013632,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2363,
+          "seconds": 0.010306047999620205,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2385,
+          "seconds": 0.012882798999271472,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2385,
+          "seconds": 0.005395378999310196,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2385,
+          "seconds": 0.006228551001186133,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2439,
+          "seconds": 0.008312266998473206,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2439,
+          "seconds": 0.005378034999012016,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2439,
+          "seconds": 0.005795080998723279,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2442,
+          "seconds": 0.007769744001052459,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2442,
+          "seconds": 0.006906669999807491,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2442,
+          "seconds": 0.006944900998860248,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2448,
+          "seconds": 0.005368354999518488,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2448,
+          "seconds": 0.008445203999144724,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2448,
+          "seconds": 0.0074310889995103935,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2453,
+          "seconds": 0.006149394999738433,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2453,
+          "seconds": 0.006792837000830332,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2453,
+          "seconds": 0.0072892259995569475,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2460,
+          "seconds": 0.005393192999690655,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2460,
+          "seconds": 0.011834630999146611,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2460,
+          "seconds": 0.008325831999172806,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2465,
+          "seconds": 0.005410584999481216,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2465,
+          "seconds": 0.005493110000315937,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2465,
+          "seconds": 0.009202978000757867,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 527,
+          "seconds": 0.00641691499913577,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 527,
+          "seconds": 0.005979608000416192,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 527,
+          "seconds": 0.012769049000780797,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 589,
+          "seconds": 0.008657058000608231,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 589,
+          "seconds": 0.013979649998873356,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 589,
+          "seconds": 0.011881690999871353,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 110,
+          "seconds": 0.011550744000487612,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 110,
+          "seconds": 0.011030211000615964,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 110,
+          "seconds": 0.007207863000076031,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 480,
+          "seconds": 0.006858206999822869,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 480,
+          "seconds": 0.005514418999155168,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 480,
+          "seconds": 0.008227537000493612,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 260,
+          "seconds": 0.00809921700056293,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 260,
+          "seconds": 0.011567565001314506,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 260,
+          "seconds": 0.007899504000306479,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2571,
+          "seconds": 0.010457594000399695,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2571,
+          "seconds": 0.005701395999494707,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2571,
+          "seconds": 0.007159685001170146,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 593,
+          "seconds": 0.005702309999833233,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 593,
+          "seconds": 0.006229543001609272,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 593,
+          "seconds": 0.008814065000478877,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 296,
+          "seconds": 0.007977387000210001,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 296,
+          "seconds": 0.005609937999906833,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 296,
+          "seconds": 0.005905140000322717,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 318,
+          "seconds": 0.007765647000269382,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 318,
+          "seconds": 0.007131166999897687,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 318,
+          "seconds": 0.007724055998551194,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 356,
+          "seconds": 0.006571885000084876,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 356,
+          "seconds": 0.00590779400044994,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 356,
+          "seconds": 0.00890316100048949,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 1,
+          "movie_id": 1076,
+          "seconds": 0.0035452619995339774,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 5,
+          "movie_id": 1076,
+          "seconds": 0.004659361999074463,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 20,
+          "movie_id": 1076,
+          "seconds": 0.0033970349995797733,
+          "status": 200
+        },
+        {
+          "group": "unknown_404",
+          "k": 1,
+          "movie_id": 193610,
+          "seconds": 0.004060062999997172,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 5,
+          "movie_id": 193610,
+          "seconds": 0.0032536570015508914,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 20,
+          "movie_id": 193610,
+          "seconds": 0.0030001409995747963,
+          "status": 404
+        }
+      ],
+      "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+      "returncode": 0,
+      "seconds": {
+        "first_ready_from_entry": 1.3137601559992618,
+        "fixture_binding": 0.0015631000005669193,
+        "lifespan_entry": 1.2958439759986504,
+        "shutdown": 0.013803301000734791,
+        "startup_subphases": {
+          "dense_pivot": 0.1463710509997327,
+          "estimator_fit_or_rebuild": 0.00866536399917095,
+          "fit_csr": 0.03993359400010377,
+          "rating_query_and_materialization": 0.23370138700011012,
+          "reference_train_inclusive": 0.28799606599932304,
+          "startup_session_factory": 4.499399983615149e-05
+        },
+        "worker_imports": 6.4628157789993566
+      },
+      "status": "passed",
+      "subsequent_latency_seconds": {
+        "rated_200": {
+          "max": 0.013979649998873356,
+          "mean": 0.007538052157195104,
+          "median": 0.007021792000159621,
+          "min": 0.005340015999536263,
+          "n": 89,
+          "p95": 0.011834630999146611
+        },
+        "unknown_404": {
+          "max": 0.004060062999997172,
+          "mean": 0.003437953667040953,
+          "median": 0.0032536570015508914,
+          "min": 0.0030001409995747963,
+          "n": 3,
+          "p95": 0.004060062999997172
+        },
+        "unrated_200": {
+          "max": 0.004659361999074463,
+          "mean": 0.003867219666062738,
+          "median": 0.0035452619995339774,
+          "min": 0.0033970349995797733,
+          "n": 3,
+          "p95": 0.004659361999074463
+        }
+      },
+      "wall_seconds": 9.337618273999396
+    },
+    {
+      "calls": {
+        "dense_pivot": 1,
+        "estimator_fit_or_rebuild": 1,
+        "fit_csr": 1,
+        "rating_query_and_materialization": 1,
+        "reference_train_inclusive": 1,
+        "startup_session_factory": 1
+      },
+      "execution_index": 5,
+      "first_request": {
+        "group": "rated_200",
+        "k": 1,
+        "movie_id": 49,
+        "seconds": 0.013750631998846075,
+        "status": 200
+      },
+      "mode": "fit",
+      "pair": 3,
+      "peak_sampled_rss_kib": 393932,
+      "peak_sampled_scratch_bytes": 7192576,
+      "requests": [
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 49,
+          "seconds": 0.013750631998846075,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 49,
+          "seconds": 0.007268555000337074,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 49,
+          "seconds": 0.008408482999584521,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 55,
+          "seconds": 0.00796121200073685,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 55,
+          "seconds": 0.006345539000903955,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 55,
+          "seconds": 0.006712480000715004,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 77,
+          "seconds": 0.006459030999394599,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 77,
+          "seconds": 0.005645004001053167,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 77,
+          "seconds": 0.006258729001274332,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 83,
+          "seconds": 0.008571361999202054,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 83,
+          "seconds": 0.008576156000344781,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 83,
+          "seconds": 0.009164926999801537,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 96,
+          "seconds": 0.006575420999070047,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 96,
+          "seconds": 0.006364015000144718,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 96,
+          "seconds": 0.0072984710004675435,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 106,
+          "seconds": 0.006226829998922767,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 106,
+          "seconds": 0.006480333000581595,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 106,
+          "seconds": 0.0071559649986738805,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 108,
+          "seconds": 0.006494211000244832,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 108,
+          "seconds": 0.005886093000299297,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 108,
+          "seconds": 0.007415387999571976,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 117,
+          "seconds": 0.0053160289990046294,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 117,
+          "seconds": 0.005391971000790363,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 117,
+          "seconds": 0.006830991000242648,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 128,
+          "seconds": 0.0071038180012692465,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 128,
+          "seconds": 0.005850387000464252,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 128,
+          "seconds": 0.006088428999646567,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 129,
+          "seconds": 0.008935548999943421,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 129,
+          "seconds": 0.00814419100061059,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 129,
+          "seconds": 0.007072010001138551,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2331,
+          "seconds": 0.005949341999439639,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2331,
+          "seconds": 0.006090265000239015,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2331,
+          "seconds": 0.00731558400002541,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2347,
+          "seconds": 0.006016686998918885,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2347,
+          "seconds": 0.008667958998557879,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2347,
+          "seconds": 0.006082457999582402,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2363,
+          "seconds": 0.005526023998754681,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2363,
+          "seconds": 0.005984183999316883,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2363,
+          "seconds": 0.0057424879996688105,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2385,
+          "seconds": 0.006379462998665986,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2385,
+          "seconds": 0.00591126300059841,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2385,
+          "seconds": 0.008701007998752175,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2439,
+          "seconds": 0.006312990999504109,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2439,
+          "seconds": 0.006224695000128122,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2439,
+          "seconds": 0.007199084999228944,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2442,
+          "seconds": 0.007172317998993094,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2442,
+          "seconds": 0.0054862369997863425,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2442,
+          "seconds": 0.007594041000629659,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2448,
+          "seconds": 0.005386593000366702,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2448,
+          "seconds": 0.005497017000379856,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2448,
+          "seconds": 0.005832262999319937,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2453,
+          "seconds": 0.00955503399927693,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2453,
+          "seconds": 0.00691826399997808,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2453,
+          "seconds": 0.006965128999581793,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2460,
+          "seconds": 0.0066520950003905455,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2460,
+          "seconds": 0.006991649001065525,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2460,
+          "seconds": 0.006907792001584312,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2465,
+          "seconds": 0.006592714000362321,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2465,
+          "seconds": 0.006230777999007842,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2465,
+          "seconds": 0.006650319000982563,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 527,
+          "seconds": 0.005535330999919097,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 527,
+          "seconds": 0.010609966000629356,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 527,
+          "seconds": 0.006912708000527346,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 589,
+          "seconds": 0.006383552999977837,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 589,
+          "seconds": 0.008207200999095221,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 589,
+          "seconds": 0.007347891998506384,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 110,
+          "seconds": 0.007558327000879217,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 110,
+          "seconds": 0.006784340999729466,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 110,
+          "seconds": 0.005769375000454602,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 480,
+          "seconds": 0.006506794999950216,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 480,
+          "seconds": 0.012002924999251263,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 480,
+          "seconds": 0.008566280001105042,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 260,
+          "seconds": 0.006877446001453791,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 260,
+          "seconds": 0.007167317000494222,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 260,
+          "seconds": 0.008509913999660057,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2571,
+          "seconds": 0.006131200998424902,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2571,
+          "seconds": 0.00766287199985527,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2571,
+          "seconds": 0.009417900000698864,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 593,
+          "seconds": 0.011216279001018847,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 593,
+          "seconds": 0.006696156000543851,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 593,
+          "seconds": 0.007530745000622119,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 296,
+          "seconds": 0.0080545759992674,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 296,
+          "seconds": 0.008540601000277093,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 296,
+          "seconds": 0.011868376999700558,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 318,
+          "seconds": 0.012570428001708933,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 318,
+          "seconds": 0.012383187999148504,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 318,
+          "seconds": 0.008406009999816888,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 356,
+          "seconds": 0.012816398000722984,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 356,
+          "seconds": 0.010708912001064164,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 356,
+          "seconds": 0.007240674000058789,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 1,
+          "movie_id": 1076,
+          "seconds": 0.01174440499926277,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 5,
+          "movie_id": 1076,
+          "seconds": 0.010647286000676104,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 20,
+          "movie_id": 1076,
+          "seconds": 0.008217528000386665,
+          "status": 200
+        },
+        {
+          "group": "unknown_404",
+          "k": 1,
+          "movie_id": 193610,
+          "seconds": 0.006419757999537978,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 5,
+          "movie_id": 193610,
+          "seconds": 0.003706262999912724,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 20,
+          "movie_id": 193610,
+          "seconds": 0.00506433900045522,
+          "status": 404
+        }
+      ],
+      "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+      "returncode": 0,
+      "seconds": {
+        "first_ready_from_entry": 1.9198934889991506,
+        "fixture_binding": 0.00144815500061668,
+        "lifespan_entry": 1.9037240769994241,
+        "shutdown": 0.014478962000794127,
+        "startup_subphases": {
+          "dense_pivot": 0.05596693100051198,
+          "estimator_fit_or_rebuild": 0.005822995999551495,
+          "fit_csr": 0.04092895399844565,
+          "rating_query_and_materialization": 0.4177826579998509,
+          "reference_train_inclusive": 0.2228474149997055,
+          "startup_session_factory": 7.209499926830176e-05
+        },
+        "worker_imports": 6.521682758000679
+      },
+      "status": "passed",
+      "subsequent_latency_seconds": {
+        "rated_200": {
+          "max": 0.012816398000722984,
+          "mean": 0.0073766405281133025,
+          "median": 0.006912708000527346,
+          "min": 0.0053160289990046294,
+          "n": 89,
+          "p95": 0.011868376999700558
+        },
+        "unknown_404": {
+          "max": 0.006419757999537978,
+          "mean": 0.0050634533333019744,
+          "median": 0.00506433900045522,
+          "min": 0.003706262999912724,
+          "n": 3,
+          "p95": 0.006419757999537978
+        },
+        "unrated_200": {
+          "max": 0.01174440499926277,
+          "mean": 0.010203073000108512,
+          "median": 0.010647286000676104,
+          "min": 0.008217528000386665,
+          "n": 3,
+          "p95": 0.01174440499926277
+        }
+      },
+      "wall_seconds": 9.89459092099969
+    },
+    {
+      "calls": {
+        "artifact_bounded_file_reads": 6,
+        "artifact_load_inclusive": 1,
+        "artifact_read_and_validate_inclusive": 1,
+        "estimator_fit_or_rebuild": 1,
+        "npy_decode": 5,
+        "population_fingerprint": 1,
+        "rating_query_and_materialization": 1,
+        "startup_session_factory": 1,
+        "validate_artifact_state": 1
+      },
+      "execution_index": 6,
+      "first_request": {
+        "group": "rated_200",
+        "k": 1,
+        "movie_id": 49,
+        "seconds": 0.013198100999943563,
+        "status": 200
+      },
+      "mode": "artifact",
+      "pair": 3,
+      "peak_sampled_rss_kib": 292608,
+      "peak_sampled_scratch_bytes": 7208960,
+      "requests": [
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 49,
+          "seconds": 0.013198100999943563,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 49,
+          "seconds": 0.006576551999387448,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 49,
+          "seconds": 0.008740205001231516,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 55,
+          "seconds": 0.007420167999953264,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 55,
+          "seconds": 0.007153321001169388,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 55,
+          "seconds": 0.0076554279985430185,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 77,
+          "seconds": 0.007563637000203016,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 77,
+          "seconds": 0.007146206999095739,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 77,
+          "seconds": 0.007308057000045665,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 83,
+          "seconds": 0.006357764999847859,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 83,
+          "seconds": 0.005427578000308131,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 83,
+          "seconds": 0.007054016999973101,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 96,
+          "seconds": 0.006922810000105528,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 96,
+          "seconds": 0.0076617900012934115,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 96,
+          "seconds": 0.008635377998871263,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 106,
+          "seconds": 0.00854747499943187,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 106,
+          "seconds": 0.009077725000679493,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 106,
+          "seconds": 0.009324114000264672,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 108,
+          "seconds": 0.006959218000702094,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 108,
+          "seconds": 0.012816807999115554,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 108,
+          "seconds": 0.010170114999709767,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 117,
+          "seconds": 0.01519512999948347,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 117,
+          "seconds": 0.00961889300015173,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 117,
+          "seconds": 0.014553992999935872,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 128,
+          "seconds": 0.009038652000526781,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 128,
+          "seconds": 0.010008805000325083,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 128,
+          "seconds": 0.0062922630004322855,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 129,
+          "seconds": 0.005611530999885872,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 129,
+          "seconds": 0.005857979000211344,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 129,
+          "seconds": 0.011769204000302125,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2331,
+          "seconds": 0.005290548999255407,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2331,
+          "seconds": 0.006539185000292491,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2331,
+          "seconds": 0.007793957000103546,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2347,
+          "seconds": 0.006216830000994378,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2347,
+          "seconds": 0.006561865999174188,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2347,
+          "seconds": 0.006156480998470215,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2363,
+          "seconds": 0.0073279259995615575,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2363,
+          "seconds": 0.012700901001153397,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2363,
+          "seconds": 0.006121641001300304,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2385,
+          "seconds": 0.006004106000546017,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2385,
+          "seconds": 0.006266001000767574,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2385,
+          "seconds": 0.009629173999201157,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2439,
+          "seconds": 0.006721503999870038,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2439,
+          "seconds": 0.007028029000139213,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2439,
+          "seconds": 0.006796803998440737,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2442,
+          "seconds": 0.005338080000001355,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2442,
+          "seconds": 0.005412478998550796,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2442,
+          "seconds": 0.00987491099840554,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2448,
+          "seconds": 0.005894871999771567,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2448,
+          "seconds": 0.0061455579998437315,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2448,
+          "seconds": 0.007814405000317493,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2453,
+          "seconds": 0.015353406000940595,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2453,
+          "seconds": 0.02262587900077051,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2453,
+          "seconds": 0.014124049999736599,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2460,
+          "seconds": 0.00872730999981286,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2460,
+          "seconds": 0.0053605220000463305,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2460,
+          "seconds": 0.00569896399974823,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2465,
+          "seconds": 0.00907904500127188,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2465,
+          "seconds": 0.00575383900104498,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2465,
+          "seconds": 0.00628416799918341,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 527,
+          "seconds": 0.00646731899905717,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 527,
+          "seconds": 0.011006025000824593,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 527,
+          "seconds": 0.00851359899934323,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 589,
+          "seconds": 0.0065882070011866745,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 589,
+          "seconds": 0.006602419000046211,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 589,
+          "seconds": 0.007718635999481194,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 110,
+          "seconds": 0.006014001999574248,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 110,
+          "seconds": 0.007307089999812888,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 110,
+          "seconds": 0.0065975100005744025,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 480,
+          "seconds": 0.005452184999739984,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 480,
+          "seconds": 0.005928222000875394,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 480,
+          "seconds": 0.0075033439989056205,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 260,
+          "seconds": 0.005907821998334839,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 260,
+          "seconds": 0.0064302199989469955,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 260,
+          "seconds": 0.01383175599949027,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 2571,
+          "seconds": 0.01383722399987164,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 2571,
+          "seconds": 0.014323549999971874,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 2571,
+          "seconds": 0.009285292000640766,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 593,
+          "seconds": 0.010642365999956382,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 593,
+          "seconds": 0.008001604999662959,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 593,
+          "seconds": 0.010096899000927806,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 296,
+          "seconds": 0.0062842389997967985,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 296,
+          "seconds": 0.0077305989998421865,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 296,
+          "seconds": 0.011701594999976805,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 318,
+          "seconds": 0.005790876000901335,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 318,
+          "seconds": 0.013688106000699918,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 318,
+          "seconds": 0.008990591999463504,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 1,
+          "movie_id": 356,
+          "seconds": 0.009763445999851683,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 5,
+          "movie_id": 356,
+          "seconds": 0.011195558001418249,
+          "status": 200
+        },
+        {
+          "group": "rated_200",
+          "k": 20,
+          "movie_id": 356,
+          "seconds": 0.008023715001399978,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 1,
+          "movie_id": 1076,
+          "seconds": 0.0034773150000546593,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 5,
+          "movie_id": 1076,
+          "seconds": 0.004870396998740034,
+          "status": 200
+        },
+        {
+          "group": "unrated_200",
+          "k": 20,
+          "movie_id": 1076,
+          "seconds": 0.0032713629989302717,
+          "status": 200
+        },
+        {
+          "group": "unknown_404",
+          "k": 1,
+          "movie_id": 193610,
+          "seconds": 0.0030375130008906126,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 5,
+          "movie_id": 193610,
+          "seconds": 0.003182641999956104,
+          "status": 404
+        },
+        {
+          "group": "unknown_404",
+          "k": 20,
+          "movie_id": 193610,
+          "seconds": 0.00398775800022122,
+          "status": 404
+        }
+      ],
+      "response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+      "returncode": 0,
+      "seconds": {
+        "first_ready_from_entry": 0.9781220229997416,
+        "fixture_binding": 0.0017572119995747926,
+        "lifespan_entry": 0.9531533289991785,
+        "shutdown": 0.012486431000070297,
+        "startup_subphases": {
+          "artifact_bounded_file_reads": 0.0010343819994886871,
+          "artifact_load_inclusive": 0.29592447399954835,
+          "artifact_read_and_validate_inclusive": 0.2822575660011353,
+          "estimator_fit_or_rebuild": 0.007966320999912568,
+          "npy_decode": 0.0003045979974558577,
+          "population_fingerprint": 0.3644158940005582,
+          "rating_query_and_materialization": 0.225569328000347,
+          "startup_session_factory": 3.579700023692567e-05,
+          "validate_artifact_state": 0.2736419439988822
+        },
+        "worker_imports": 6.766255219001323
+      },
+      "status": "passed",
+      "subsequent_latency_seconds": {
+        "rated_200": {
+          "max": 0.02262587900077051,
+          "mean": 0.008408216606746944,
+          "median": 0.007420167999953264,
+          "min": 0.005290548999255407,
+          "n": 89,
+          "p95": 0.014323549999971874
+        },
+        "unknown_404": {
+          "max": 0.00398775800022122,
+          "mean": 0.0034026376670226455,
+          "median": 0.003182641999956104,
+          "min": 0.0030375130008906126,
+          "n": 3,
+          "p95": 0.00398775800022122
+        },
+        "unrated_200": {
+          "max": 0.004870396998740034,
+          "mean": 0.003873024999241655,
+          "median": 0.0034773150000546593,
+          "min": 0.0032713629989302717,
+          "n": 3,
+          "p95": 0.004870396998740034
+        }
+      },
+      "wall_seconds": 9.32218876800107
+    }
+  ]
+}

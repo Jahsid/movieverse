@@ -502,3 +502,11 @@ Completed byte-preserving migration, fresh prediction verification, 96 actual-li
 ### 2026-12-10 · Stage 3G-7 reliability and recovery
 
 Passed 47 new isolated reliability and recovery cases, 11 existing startup cases and nine core health/startup tests. Both retained packages were preserved and application code was unchanged. Stage 3G-8 requires separate approval. [Runbook](stage3g7_serving_reliability.md)
+
+### 2026-12-10 · Stage 3G-8 serving rollback and benchmark
+
+Restored both exact historical packages to private Git-ignored workspace storage. Verified synthetic A → B → A restarts, six invalid targets and all six matched full-source workers. Stage 3G-9 requires separate approval. [Runbook](stage3g8_rollback_benchmark.md)
+
+### 2026-12-10 · Stage 3G-9 model serving closeout
+
+Reconciled retained acceptance records, both persistent package identities and all 576 benchmark responses with no new execution. Stage 3G is complete at isolated scope, bringing Stage 3 to seven of ten milestones. MV-11 and R12 record the supported capability. Stage 3H remains pending separate approval. [Closeout](stage3g_serving_closeout.md)

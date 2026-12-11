@@ -309,3 +309,11 @@ Retain fit as the default and allow a trusted v2 artifact only through explicit 
 ### Stage 3G-7 · Artifact lifetime and restart behavior
 
 Preserve the loaded in-memory model until process restart. Database readiness remains required. Artifact-mode restart fails closed if the trusted package is no longer available. Restore valid inputs or deliberately restart in fit mode. [Verified recovery behavior](stage3g7_serving_reliability.md)
+
+### Stage 3G-8 · Fit default and optional verified artifact
+
+Keep the default fit path and explicit artifact configuration. The matched SQLite runs showed lower median artifact startup but one slower artifact pair and higher pooled rated request latency. Keep rollback restart-based and defer optimization. [Results and limitations](stage3g8_rollback_benchmark.md)
+
+### Stage 3G-9 · Serving closeout
+
+Preserve default fit, opt-in artifact verification, fail-closed startup, database readiness and explicit restart rollback. Accept isolated application verification and keep deployment approval separate. The three local benchmark pairs do not justify changing defaults or relaxing integrity checks. [Closeout and rollout gates](stage3g_serving_closeout.md)

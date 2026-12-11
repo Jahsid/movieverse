@@ -16,10 +16,11 @@ Resume wording below describes verified **project** implementations. The contrib
 
 | **R10** | Packaged **70,585 MovieLens interactions** in a **939,521-byte** versioned sparse model artifact and reproduced both frozen ranking signatures in a fresh offline process. | The numeric CSR package binds ordered mappings, checksums and originating execution metadata. A guarded load reproduced validation and test signatures without raw CSV or database access during verification. [Artifact implementation](../../experiments/ml_engineering/artifacts.py) · [E09](../benchmark_results/stage3e_artifacts_full.json) | Lab; MLOps, ML platform and recommendation systems. Exact parity in one installed environment with a small warm-user cohort. AI-assisted project work; personal contribution unassessed. |
 | **R11** | Implemented a local SQLite model registry that verified lineage for a **939,521-byte MovieLens artifact**, activated it under a revisioned offline alias, and verified transactional rollback with two synthetic versions. | Immutable versions bind report, manifest and parity hashes. Real registration and fresh resolution preserved the originating execution. Synthetic promotion and rollback covered compare-and-swap conflicts and interrupted updates. [Registry](../../experiments/ml_engineering/registry.py) · [E10](../benchmark_results/stage3f_registry_full.json) · [Synthetic evidence](../benchmark_results/stage3f_registry_synthetic.json) | Lab; MLOps and ML platform. Single real package, rollback verified with synthetic versions. AI-assisted project work; personal contribution unassessed. |
+| **R12** | Integrated opt-in artifact-based item-similarity serving into FastAPI for **100,836 MovieLens rating interactions**, with exact parity across **96 full-source HTTP comparisons** in SQLite and verified fail-closed startup, population compatibility and restart rollback. | The standalone loader reconstructs numeric CSR state and checks the persisted snapshot before publication. Synthetic A → B → A and six rejected targets verified controlled restart behavior. [Implementation](../../app/recommender/serving_artifact.py) · [E11](../stage3g_serving_closeout.md) | Core implementation, isolated application verification. Backend, MLOps and ML platform. Production deployment and production performance remain unverified. AI-assisted project work; personal contribution unassessed. |
 
 R02 is additionally supported by the pinned Linux Python 3.12 SQLite/mock regression: 165 tests passed and three live PostgreSQL cases were skipped by their existing guards. This supports verified API and lifecycle regression coverage in the local test context. Serving artifact work remains pending. [Linux test evidence](../benchmark_results/stage3g2_linux312_regression.json)
 
-All R01–R11 personal mastery entries are **Not assessed**. Use the following questions and demonstrations to establish the evidence independently.
+All R01–R12 personal mastery entries are **Not assessed**. Use the following questions and demonstrations to establish the evidence independently.
 
 | ID | Interview question | Independent demonstration |
 |---|---|---|
@@ -34,6 +35,7 @@ All R01–R11 personal mastery entries are **Not assessed**. Use the following q
 | R09 | Which contract fields must match before metric deltas can be compared? | Import a fixture twice, reopen SQLite, and diagnose a rejected comparison with a changed relevance threshold. |
 | R10 | How do checksum integrity, model identity, and execution provenance differ? | Restore a synthetic artifact in a clean process and demonstrate that changing a CSR payload fails validation. |
 | R11 | How do SQL transactions and pointer revisions prevent half-promotions and stale writes? | Promote two toy versions, race updates at one expected revision, and explain the resulting decision history and rollback. |
+| R12 | Why does an artifact-backed startup still query ratings, and what makes its rollback explicit? | Trace the startup snapshot check, show a toy population mismatch, and verify a synthetic prior version after a controlled restart. |
 
 ## Role-specific short selections
 
@@ -42,13 +44,13 @@ Each ID denotes the complete bullet above. Review the purpose, implementation, m
 | Role | Select these bullets |
 |---|---|
 | Software Engineer | **R02, R01, R09** |
-| Python Backend Engineer | **R02, R01, R09** |
+| Python Backend Engineer | **R02, R01, R12** |
 | Data Engineer | **R01, R04, R05, R06** |
 | ETL Developer | **R01, R04, R03** |
 | Analytics Engineer | **R03, R06, R01** |
 | Machine Learning Engineer | **R07, R08, R09** |
-| MLOps Engineer | **R11, R09, R10, R08** |
-| ML Platform Engineer | **R11, R10, R08, R09** |
+| MLOps Engineer | **R12, R11, R10, R09** |
+| ML Platform Engineer | **R12, R11, R10, R08** |
 | Recommendation Systems Engineer | **R07, R08, R02** |
 | Forward Deployed Engineer | **R02, R01, R09** as application demonstration and reproducible diagnosis. Customer deployment and adoption achievements are pending. |
 | AI Solutions Engineer | **R02, R07, R09** as adjacent implementation and evaluation evidence. Delivered AI solutions are pending. |
@@ -81,3 +83,13 @@ The former Stage 3E and 3F opportunities were promoted to R10 and R11 after thei
 | Live project demonstration | Not assessed | Reproduce idempotent registration and describe Kafka replay and Spark checkpoint recovery. |
 
 [Stage 1 walkthrough](../learning/stage1_checkpoint.md) · [Stage 2 checkpoints](../learning/stage2_checkpoint.md) · [ML runbooks](../../experiments/ml_engineering/README.md)
+
+Stage 3G-5 adds isolated endpoint parity evidence to R02. The 96 full-source HTTP pairs matched and the existing SQLite-backed lifespan cases passed. R01–R11 remain unchanged, artifact-backed production serving remains unverified, and personal mastery remains Not assessed. [Parity evidence](../benchmark_results/stage3g5_item_http_parity.json)
+
+Stage 3G-6 adds isolated evidence for explicit, population-verified artifact initialization and 96/96 actual-lifespan HTTP matches. R01–R11 remain unchanged. Broader production release and recovery achievements remain provisional. Personal mastery remains Not assessed. [Acceptance record](../stage3g6_serving_integration.md)
+
+Stage 3G-7 adds isolated failure and restart verification evidence to R02. R01–R11 remain unchanged. Production incident recovery is unverified and personal mastery remains Not assessed. [Reliability runbook](../stage3g7_serving_reliability.md)
+
+**Stage 3G-8 provisional entry, resolved in Stage 3G-9 as R12.** Backend / MLOps evidence supported a candidate achievement on opt-in, population-verified item-model initialization with restart rollback. The existing app matched 96 full-source requests and rejected six invalid rollback targets in SQLite, with three paired measurements. The isolated claim is now accepted. Deployment and production performance claims remain unsupported. R01–R11 and Not assessed mastery status are preserved. [Stage 3G-8 evidence](../stage3g8_rollback_benchmark.md)
+
+**Supporting benchmark wording for R12.** In three matched local SQLite/TestClient startup pairs, observed a **26.4% lower median initialization time** and **25.6% lower maximum sampled worker RSS** in artifact mode. Artifact startup was slower in one pair and pooled rated-request median and P95 were higher. This evidence covers a local sequential benchmark, with production performance still unverified. [Recomputed results](../benchmark_results/stage3g9_closeout.json)

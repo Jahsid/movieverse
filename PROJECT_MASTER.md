@@ -10,7 +10,7 @@ MovieVerse is a portfolio application and an engineering learning project. Impro
 - [Benchmarks](docs/benchmarks.md) summarize measurements retained in [benchmark results](docs/benchmark_results/).
 - [Project inventory](docs/project_inventory.md) links capabilities to implementation, evidence, and outstanding issues.
 - [Career evidence bank](docs/career/movieverse_resume_master.md) owns resume wording, role selections, potential achievements, and personal assessment status.
-- [Learning checkpoints](docs/learning/) own walkthroughs and exercises.
+- [Learning checkpoints](docs/learning/) own walkthroughs and exercises, including the [model-serving checkpoint](docs/learning/stage3g_checkpoint.md).
 
 Reconcile disagreements using source, tests, and retained execution evidence. Preserve relevant history and report uncertainty when evidence is incomplete.
 

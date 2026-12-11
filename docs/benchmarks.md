@@ -665,3 +665,11 @@ One byte-preserving migration produced a 1,333,959-byte package. The actual life
 ### Stage 3G-7 isolated artifact fault and recovery tests
 
 The fault worker completed in 10.455 s at 268,508 KiB peak sampled RSS. Four local input-restoration and shutdown observations ranged from 48.894 to 90.014 ms. These are fixture timings. [Verification receipt](benchmark_results/stage3g7_serving_reliability.json)
+
+### Stage 3G-8 paired SQLite/TestClient observations
+
+Three fit and three artifact workers passed all 96 frozen requests each. Startup medians were 1.296 s fit and 0.953 s artifact (26.4% lower); one pair favored fit. Pooled rated P95 was 11.568 ms fit and 13.832 ms artifact. These are local, sequential observations with unspecified OS cache warmth. [Full observations](benchmark_results/stage3g8_rollback_benchmark.json)
+
+### Stage 3G-9 independent benchmark reconciliation
+
+Recomputed statistics from six raw workers and 576 responses without repeating measurements. Artifact startup median was 26.4% lower and maximum sampled RSS was 25.6% lower in this SQLite/TestClient workload. Artifact was slower in one startup pair and had higher pooled rated median and P95. [Recomputation](benchmark_results/stage3g9_closeout.json)

@@ -66,3 +66,40 @@ The complete Linux core suite recorded **165 passed, three expected PostgreSQL s
 | Linux core regression | 19.007 s | 357,484 KiB |
 
 The sampled run scratch maximum was **2,084,864 bytes**. The sampler covered the run directory and new legacy synthetic roots, excluding the retained parent and small synthetic v2 fixture directories. In the full worker, SQLite fixture preparation took 5.761 s. The measured lifespan entries took 0.802 s for fit and 0.778 s for artifact mode. These are single test observations and do not establish a production speedup. Both packages remain private disposable artifacts. No registry alias, deployment, external service or production activation was involved. [Compact receipt](benchmark_results/stage3g6_serving_integration.json)
+
+For the verified persistent workspace package location and explicit A → B → A restart procedure, see the [Stage 3G-8 runbook](stage3g8_rollback_benchmark.md).
+
+## Operator procedure
+
+These commands are for a separately authorized local run against a reconciled disposable database. Closeout reviewed them without opening a database, starting a server or running migrations. Prefer the guarded SQLite/TestClient suite for isolated verification.
+
+From the repository root activate the pinned environment. With `DATABASE_URL` securely set to the independently verified disposable target, run the default path explicitly.
+
+```bash
+source .venv/core-py312/bin/activate
+python -B -m pip --disable-pip-version-check check
+export MOVIEVERSE_MODEL_MODE=fit
+unset MOVIEVERSE_ARTIFACT_ROOT MOVIEVERSE_ARTIFACT_SHA256
+python -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+For an approved artifact-mode test, obtain the v2 digest from the trusted [migration and restoration evidence](benchmark_results/stage3g8_rollback_benchmark.json). Check that the private package's manifest and all payload hashes and sizes match that evidence. When a standalone validation is specifically approved, call `serving_artifact.load(root, trusted_digest)` in the raw-CSV- and network-guarded artifact-only context. This reconstructs the estimator. Actual startup additionally verifies the persisted interaction population.
+
+```bash
+export MOVIEVERSE_MODEL_MODE=artifact
+export MOVIEVERSE_ARTIFACT_ROOT="$PWD/.venv/serving-artifacts"
+export MOVIEVERSE_ARTIFACT_SHA256="${trusted_digest:?set the independently approved digest}"
+python -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second shell inspect status codes and bodies.
+
+```bash
+curl --fail-with-body http://127.0.0.1:8000/health
+curl --fail-with-body http://127.0.0.1:8000/ready
+curl --fail-with-body 'http://127.0.0.1:8000/api/v1/recommendations/similar/49?k=5'
+```
+
+If startup aborts, the process may exit before an HTTP path can respond. Check mode and variables, owner-only directories and symlink boundaries, trusted inventory and payloads, exact runtime and source hashes, and the disposable rating-population digest. On a running process, readiness 503 indicates that the database or model check is unavailable. Keep diagnostic logs free of credentials and private rating data.
+
+If files are missing or altered, restore an exact verified copy into a separate private root. Reconstruction and publication require separate approval. To roll back to a previous compatible standalone version, explicitly select its trusted digest and restart, then verify readiness and representative requests. Fit rollback uses the default-mode command above and an explicit restart. The opt-in never falls back automatically. Stop processes using disposable resources and confirm exact owned paths before removing approved files. Persistent workspace packages are not an independent backup. [Rollback](stage3g8_rollback_benchmark.md#restart-based-version-rollback) · [Fault and recovery checks](stage3g7_serving_reliability.md)

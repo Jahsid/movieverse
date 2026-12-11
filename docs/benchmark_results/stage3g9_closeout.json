@@ -1,0 +1,170 @@
+{
+  "artifact_package_bytes": {
+    "830028f8ca975d4f6cd317a04fcfaf26c198c3b5a604409a7c69f4b680767089": 1333709,
+    "bfe9914f0bc43ce88a620dae440200b5dbb7676cf5d840cfc6e2b6b012bfd2d7": 1333959
+  },
+  "artifact_storage": ".venv/serving-artifacts",
+  "dependency_pins": 64,
+  "evidence_sha256": {
+    "stage3g1r_portal_diagnosis.json": "825288ff14a2c1afdfa0159a44821331a3d93da4c037753bc167c68185898a00",
+    "stage3g2_linux312_regression.json": "198b4bed26d36c71f90d27a799cf8dce05437c60ab5b965549b378e18a790d4e",
+    "stage3g4_item_artifact_full.json": "727a0d0033e46be0f5544fa88d08ffed69f1e945f1fec91f840be699eea3693e",
+    "stage3g4_item_artifact_synthetic.json": "5aaa5181e99c8126a17578b3f01945a835fd5347e4798888ef223fdc249148fb",
+    "stage3g5_item_http_parity.json": "80df42f0471259a2f84ce96c04113352e36b4a98f338780fa8294bd9eaf52c85",
+    "stage3g6_serving_integration.json": "a49bc377ac1a02380c45dd896ea373822aebcf25720dd04b6895bba22fc1cecd",
+    "stage3g7_serving_reliability.json": "7300d4146086e85052fa3b01f2a33cff2508ac61f86b72f8dbde4b3aa7f42ce5",
+    "stage3g8_rollback_benchmark.json": "1dde98c2ec2417f875002534db6b0257d3d2a37d48a464fb8959d55c94b8289c",
+    "stage3g_linux312_attempt.json": "849a7af32dcd660794038cbde170e2d420982619f1f07539ea201f165baa6f61",
+    "stage3g_linux312_proposal.json": "6493963f4d5b0ff2713f0c2390c37e7accea9b3371e4aa6b88e70a3e0c47726f"
+  },
+  "fit_execution": "859939e2d6e145a491389fe14f210a62",
+  "git_index_sha256": "fc7f7c839f5c4033992c92835d18f1ab437ffcf5a7827c1cd348ebceea8fc0bd",
+  "max_additional_sampled_scratch_bytes": 7208960,
+  "maximum_sampled_rss_reduction_percent": 25.610511458830455,
+  "median_startup_reduction_percent": 26.445363280357515,
+  "median_startup_reduction_seconds": 0.34269064699947194,
+  "migration_execution": "4ca727d496ac41c69b899000acdbb5c1",
+  "model_state_sha256": "fefb846818ae6060ee619766ea8735b470639970f24ecdf4d1fd8937f81a2bd9",
+  "paired_artifact_minus_fit_seconds": [
+    0.13642951899964828,
+    -0.3844142269990698,
+    -0.9505707480002457
+  ],
+  "pip_check": "passed",
+  "python": "3.12.3",
+  "reconciled_responses": 576,
+  "restoration_execution": "3e63d6f8eb564a9f8eb332e213dbb244",
+  "status": "passed",
+  "summary": {
+    "artifact": {
+      "first_request_seconds": {
+        "max": 0.014982512999267783,
+        "mean": 0.013457812333096323,
+        "median": 0.013198100999943563,
+        "min": 0.012192823000077624,
+        "n": 3,
+        "p95": 0.014982512999267783
+      },
+      "max_sampled_rss_kib": 293044,
+      "rated_request_seconds": {
+        "max": 0.02262587900077051,
+        "mean": 0.008106230558055342,
+        "median": 0.007306696999876294,
+        "min": 0.005290548999255407,
+        "n": 267,
+        "p95": 0.01383175599949027
+      },
+      "startup_inclusive_subphase_medians_seconds": {
+        "artifact_bounded_file_reads": 0.0010444110030221054,
+        "artifact_load_inclusive": 0.29592447399954835,
+        "artifact_read_and_validate_inclusive": 0.2822575660011353,
+        "estimator_fit_or_rebuild": 0.007758028999887756,
+        "npy_decode": 0.0003148680025333306,
+        "population_fingerprint": 0.3644158940005582,
+        "rating_query_and_materialization": 0.225569328000347,
+        "startup_session_factory": 4.7960000301827677e-05,
+        "validate_artifact_state": 0.23423354999977164
+      },
+      "startup_seconds": {
+        "max": 1.4168331769997167,
+        "mean": 1.0938054183328252,
+        "median": 0.9531533289991785,
+        "min": 0.9114297489995806,
+        "n": 3,
+        "p95": 1.4168331769997167
+      },
+      "time_to_ready_seconds": {
+        "max": 1.4358063359995867,
+        "mean": 1.1147262999996503,
+        "median": 0.9781220229997416,
+        "min": 0.9302505409996229,
+        "n": 3,
+        "p95": 1.4358063359995867
+      },
+      "unknown_404_seconds": {
+        "max": 0.004431457000464434,
+        "mean": 0.0037440358891116274,
+        "median": 0.003888956000082544,
+        "min": 0.0030375130008906126,
+        "n": 9,
+        "p95": 0.004431457000464434
+      },
+      "unrated_200_seconds": {
+        "max": 0.004870396998740034,
+        "mean": 0.003712198777268188,
+        "median": 0.003643166999609093,
+        "min": 0.003209143998901709,
+        "n": 9,
+        "p95": 0.004870396998740034
+      }
+    },
+    "fit": {
+      "first_request_seconds": {
+        "max": 0.013750631998846075,
+        "mean": 0.01281194866654308,
+        "median": 0.012767025000357535,
+        "min": 0.011918189000425627,
+        "n": 3,
+        "p95": 0.013750631998846075
+      },
+      "max_sampled_rss_kib": 393932,
+      "rated_request_seconds": {
+        "max": 0.013979649998873356,
+        "mean": 0.007321631621700417,
+        "median": 0.006830991000242648,
+        "min": 0.0053160289990046294,
+        "n": 267,
+        "p95": 0.011567565001314506
+      },
+      "startup_inclusive_subphase_medians_seconds": {
+        "dense_pivot": 0.1056790180009557,
+        "estimator_fit_or_rebuild": 0.006845575000625104,
+        "fit_csr": 0.040771027001028415,
+        "rating_query_and_materialization": 0.23370138700011012,
+        "reference_train_inclusive": 0.24559328500072297,
+        "startup_session_factory": 4.499399983615149e-05
+      },
+      "startup_seconds": {
+        "max": 1.9037240769994241,
+        "mean": 1.4933239036660477,
+        "median": 1.2958439759986504,
+        "min": 1.2804036580000684,
+        "n": 3,
+        "p95": 1.9037240769994241
+      },
+      "time_to_ready_seconds": {
+        "max": 1.9198934889991506,
+        "mean": 1.5108303263332346,
+        "median": 1.3137601559992618,
+        "min": 1.2988373340012913,
+        "n": 3,
+        "p95": 1.9198934889991506
+      },
+      "unknown_404_seconds": {
+        "max": 0.006419757999537978,
+        "mean": 0.003911792333181236,
+        "median": 0.003551201998561737,
+        "min": 0.002967111999168992,
+        "n": 9,
+        "p95": 0.006419757999537978
+      },
+      "unrated_200_seconds": {
+        "max": 0.01174440499926277,
+        "mean": 0.006117895333065664,
+        "median": 0.004659361999074463,
+        "min": 0.0032599980004306417,
+        "n": 9,
+        "p95": 0.01174440499926277
+      }
+    }
+  },
+  "verification_scope": "byte and record reconciliation only; no tests, app startup, model loads or benchmark workers repeated",
+  "worker_order": [
+    "fit",
+    "artifact",
+    "artifact",
+    "fit",
+    "fit",
+    "artifact"
+  ]
+}

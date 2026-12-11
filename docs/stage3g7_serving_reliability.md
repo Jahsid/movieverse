@@ -59,3 +59,21 @@ The four restart checks recovered the baseline responses after missing package, 
 | Existing core health and startup | 10.904 s | 265,156 KiB | 1,945,600 bytes |
 
 The experiment collection found 59 cases. The fault phase passed 53 (42 new and 11 prior), the recovery phase passed five new cases and the targeted core phase passed nine. There were no failures, skips or errors. Test partitioning deliberately left the existing full-data integration case unexecuted. Each pytest phase had the known Starlette TestClient HTTPX adapter deprecation warning. No application source change triggered a complete core rerun, so the Stage 3G-6 165-pass regression remains the latest complete result. The workers finished within their bounds using SQLite or mocks, with local socket-pair access and verified socket/connect and psycopg denial. [Compact evidence](benchmark_results/stage3g7_serving_reliability.json)
+
+### Frozen Stage 3G-8 benchmark protocol
+
+No benchmark workers have run. Use one disposable full-source SQLite fixture for both modes. Prepare and reconcile it outside the timed workers against the original fingerprints and the 9,742 catalog movies, 100,836 ratings, 610 users, 9,724 rated movies, 18 unrated movies and 353,083 total stars. Recheck the stored interaction digest against the verified migrated manifest. Pin the Python 3.12.3 environment, all dependency versions, numerical thread counts to one and the local socket-pair and database guards.
+
+Run exactly six sequential fresh workers in this paired order.
+
+| Pair | First mode | Second mode |
+|---|---|---|
+| 1 | Fit | Artifact |
+| 2 | Artifact | Fit |
+| 3 | Fit | Artifact |
+
+Each worker starts one actual application lifespan and sends the 96 existing frozen requests in receipt order. The first request counts toward the 96. Report it separately and exclude it from the subsequent in-process latency summaries. Keep raw request timings and status codes, and summarize rated 200, unrated 200 and unknown 404 groups separately with count, minimum, median, maximum, mean and nearest-rank P95 at position `ceil(0.95 × n)` in the sorted sample. Report small sample counts alongside tail estimates. Cross-check response bodies and the Stage 3G-5 response digest, readiness and clean shutdown before a worker enters a successful timing summary. Keep failed worker records even if their timings are excluded. No system caches will be cleared. Fresh worker runs have unspecified cache warmth.
+
+Record external process wall time and sampled RSS. Measure import/setup, lifespan entry, first successful readiness, requests and shutdown with explicit boundaries. Within lifespan startup, label database/session and mode-specific subphase timings by their enclosing interval. Report inclusive timings where existing seams overlap and never add overlapping values. Record package bytes, fixture bytes, maximum additional scratch and process exit status. Retain all individual runs and paired startup differences. Treat these as SQLite/TestClient observations.
+
+At the initial preflight, execution was gated on restoration of the exact trusted packages and allowance confirmation. The subsequently approved restoration and matched run passed. [Stage 3G-8 results](stage3g8_rollback_benchmark.md) The prior private scratch locations and a local search did not contain either verified package at preflight. The Stage 3G-4 and Stage 3G-6 receipts remain available. Restore from a trusted copy if available. Deterministic reconstruction from retained manifests and original inputs requires separate approval and fresh byte-level verification. A new manifest would require a separately approved benchmark input.
