@@ -289,3 +289,15 @@ Permit local socket-pair wakeups in the specifically authorized test process whi
 ### Stage 3G-3 · Preserve startup fitting while assessing artifact parity
 
 Keep current startup fitting as the reference and operating design. A proposed isolated Python 3.12 item-similarity package needs a distinct contract, source execution, manifest identity and parity receipt. The offline personalized ranking artifact and registry alias remain scoped to offline reproducibility. Startup failure policy, fallback and serving activation require separate approval. [Serving audit and decision gate](stage3g3_serving_audit.md)
+
+### Stage 3G-4 · Dedicated item artifact and persistent development environment
+
+The isolated item-similarity prototype persists raw CSR and exact mappings under its own versioned contract. A numeric restore explicitly rebuilds the original estimator. The pinned development environment persists in a dedicated ignored directory to avoid repeated wheel downloads. [Runbook](stage3g4_item_artifact.md)
+
+### Stage 3G-4 · Full-source model parity accepted
+
+The Python 3.12 item-similarity package reproduced the existing estimator’s full-source predictions on the frozen selection. Keep startup fitting as the operational design pending HTTP and lifespan parity, controlled serving measurements and explicit integration approval. [Runbook](stage3g4_item_artifact.md)
+
+### Stage 3G-5 · Endpoint parity accepted in isolation
+
+Identical SQLite fixtures verified both model paths through the existing HTTP route. The tested artifact injection and original startup lifespan were exercised separately. An explicit serving opt-in, trusted manifest configuration and rollback require Stage 3G-6 approval. [Runbook](stage3g5_item_http_parity.md)

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-10",
+  "fixture_sha256": "7965254417b3b552b6b87e32856f1ad5dd7d287ffb90375af0f6193fe4bd061a",
+  "full": {
+    "artifact_loading": {
+      "estimator_reconstruction": 0.011057431000153883,
+      "integrity": 0.00888968399976875,
+      "numeric_loading_and_validation": 0.2578527059999942
+    },
+    "artifact_phase_seconds": 0.27802447999965807,
+    "artifact_sha256": "830028f8ca975d4f6cd317a04fcfaf26c198c3b5a604409a7c69f4b680767089",
+    "comparison_phase_seconds": 2.7074497560001873,
+    "cutoff_tie_observations": 33,
+    "distinct_seeds": 32,
+    "http_pairs": 96,
+    "http_response_sha256": "83e21536d9bbd542d8fa5968bf9b4a6d2a39bf516b98be8636d1842fb2e5add3",
+    "model_state_sha256": "fefb846818ae6060ee619766ea8735b470639970f24ecdf4d1fd8937f81a2bd9",
+    "originating_execution": "859939e2d6e145a491389fe14f210a62",
+    "rated_successes": 90,
+    "reference_phase_seconds": 1.189438680999956,
+    "reference_preparation": {
+      "input_preparation": 0.24982642100030716,
+      "reference_train_pivot_csr_and_fit": 0.17503455499991105
+    },
+    "service_pairs": 96,
+    "tie_group_observations": 76,
+    "unknown_not_found": 3,
+    "unrated_successes": 3
+  },
+  "full_artifact_reconstructions": 1,
+  "full_reference_fits": 1,
+  "full_republications": 0,
+  "guard_source_sha256": "64c7ec5648e19fec5d282d272e851d49104c20ac53a56bf17f7629d5488d9034",
+  "guards": [
+    "clean environment with SQLite placeholder and PostgreSQL opt-in disabled",
+    "local socket-pair send and receive and TestClient lifespan smoke passed",
+    "seccomp blocked IP and Unix socket creation, native connect and io_uring_setup",
+    "psycopg connect, Connection.connect and AsyncConnection.connect rejected"
+  ],
+  "historical_suites_not_rerun": [
+    "22 Stage 3G-4 synthetic checks",
+    "Linux core regression",
+    "Python 3.14 ML suite"
+  ],
+  "initial_attempts": [
+    "Smoke guard failed before application import because it treated the socket pair tuple as a context manager; corrected before successful smoke.",
+    "Two tests initially failed after shutdown because the test fixture had already undone app.state. Moved the exact assertion to immediately after TestClient exit, before fixture teardown. No application code changed."
+  ],
+  "measurement_scope": "20 ms target sampling of direct subprocess RSS and additional scratch including launcher and logs; retained artifact excluded",
+  "original_lifespan_cases": [
+    "trained ratings with ready and recommendation HTTP 200",
+    "empty ratings with readiness and recommendation HTTP 503"
+  ],
+  "phases": {
+    "collection": {
+      "peak_sampled_rss_kib": 249456,
+      "peak_sampled_scratch_bytes": 32768,
+      "returncode": 0,
+      "wall_seconds": 8.055206477999945
+    },
+    "full": {
+      "peak_sampled_rss_kib": 412304,
+      "peak_sampled_scratch_bytes": 65536,
+      "returncode": 0,
+      "wall_seconds": 12.57821432799983
+    },
+    "smoke": {
+      "peak_sampled_rss_kib": 66248,
+      "peak_sampled_scratch_bytes": 28672,
+      "returncode": 0,
+      "wall_seconds": 1.353478148999784
+    },
+    "synthetic": {
+      "peak_sampled_rss_kib": 266548,
+      "peak_sampled_scratch_bytes": 90112,
+      "returncode": 0,
+      "wall_seconds": 8.25415031700004
+    }
+  },
+  "python": "3.12.3",
+  "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e",
+  "status": "passed",
+  "synthetic": {
+    "lookup_on_unavailable": false,
+    "paired_requests": 11,
+    "unavailable_requests": 2
+  },
+  "test_counts": {
+    "collected": 6,
+    "failed": 0,
+    "full_passed": 1,
+    "full_pytest_seconds": 11.29,
+    "partition_deselections": 1,
+    "skipped": 0,
+    "synthetic_passed": 5,
+    "synthetic_pytest_seconds": 6.94,
+    "warnings_per_pytest_phase": 1
+  },
+  "verified_pins": 64
+}

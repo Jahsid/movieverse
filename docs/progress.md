@@ -482,3 +482,15 @@ The narrowly authorized local context passed the guarded TestClient lifespan smo
 ### 2026-12-09 · Stage 3G-3 serving contract audit
 
 Completed the read-only source and retained-evidence review of the current FastAPI startup and similar-item endpoint. Recorded the offline ranking differences, exact-runtime incompatibility and the proposed parity, rollback and benchmark contracts. The prior Linux SQLite/mock gate remains passed within its scope. Stage 3G-4 requires separate approval for an isolated item-similarity prototype. R01–R11 and personal mastery status are unchanged. [Serving audit](stage3g3_serving_audit.md)
+
+### 2026-12-10 · Stage 3G-4 synthetic item artifact
+
+Restored the pinned private Linux environment and passed 22 focused synthetic tests, including fresh-process item prediction parity. Full MovieLens and endpoint parity remain separately gated. [Runbook](stage3g4_item_artifact.md)
+
+### 2026-12-10 · Stage 3G-4 full MovieLens artifact verification
+
+Completed one full-source reference fit and publication and one guarded fresh-process load. All 96 ordered comparisons matched exactly across 32 IDs. Stage 3G-4 is complete at model scope. Stage 3G-5 endpoint parity remains pending separate approval. [Full receipt](benchmark_results/stage3g4_item_artifact_full.json)
+
+### 2026-12-10 · Stage 3G-5 isolated endpoint parity
+
+Six focused tests passed across synthetic/lifecycle and full-source runs. The unchanged route and service matched all 96 full-data pairs on the original and restored models. Stage 3G-6 production integration requires separate approval. [Runbook](stage3g5_item_http_parity.md)

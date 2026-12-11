@@ -1,0 +1,213 @@
+{
+  "artifact_sha256": "9fc1b8bbad0e4c00a0b251e3e6e5859f6dafdb6154f1b1ca88e506208434b114",
+  "child_peak_rss_kib": 209096,
+  "file_bytes": {
+    "data.npy": 200,
+    "indices.npy": 164,
+    "indptr.npy": 152,
+    "manifest.json": 1445,
+    "movies.npy": 168,
+    "users.npy": 144
+  },
+  "manifest": {
+    "configuration": {
+      "algorithm": "brute",
+      "metric": "cosine"
+    },
+    "contract": "movieverse-item-similarity-v1",
+    "files": {
+      "data.npy": {
+        "bytes": 200,
+        "sha256": "1810b43ebcd04355e651e2bb24875268ef85dfefc9ef89530eed2dff419cbe0e"
+      },
+      "indices.npy": {
+        "bytes": 164,
+        "sha256": "1a7fae2424677afa08af765408ae9f0c376c1bd93186639f2bdd3d5af602aaf4"
+      },
+      "indptr.npy": {
+        "bytes": 152,
+        "sha256": "0976edb2e54712432299896ed616cefef753d225a22cf6bfdd427d40b91be24c"
+      },
+      "movies.npy": {
+        "bytes": 168,
+        "sha256": "b6da00f5b1f4a3c13f02a92dc87472f4db80651633431ac8400f88ce45ed27ec"
+      },
+      "users.npy": {
+        "bytes": 144,
+        "sha256": "16ce3579de63bc66efaea992be8b419b07b98cf1f558941f2c5f4b0abd50fe78"
+      }
+    },
+    "format": "item-csr-npy-v1",
+    "interaction_sha256": "8cbd286c347b61ec20e7b9e413870147d8993dc966befb116a8a168ee001225b",
+    "nonzero": 9,
+    "runtime": {
+      "machine": "x86_64",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      },
+      "python": "3.12.3",
+      "source_sha256": {
+        "artifacts.py": "bcdbd6d475dacc752382cfb569788bcd010a128595ddc9e7deddb9ccf306086d",
+        "item_artifact.py": "03bfd8fd546b47f58682c0e64a800969a85a51d1234b803bdf09b95774f57f6a",
+        "model.py": "7e52b0934c72ca6f5c6c2b01cb516f1db474036e2a99de39b6d8e529f8ec15d6"
+      },
+      "system": "Linux"
+    },
+    "shape": [
+      5,
+      2
+    ],
+    "source": {
+      "dataset": "synthetic-item-ties-v1",
+      "execution": "970d80f671e04fdcb835ba945d5f93c0",
+      "revision": "c37dcf0a5c0cad09a050512c42f8a9ed7898ff5e"
+    },
+    "state_sha256": "dcecaf0f67e1f3b10dd92f74c55c3ba3ba545979e8e4f3a5a22b47675f81cd27",
+    "version": 1
+  },
+  "rankings": [
+    [
+      {
+        "movie_id": 30,
+        "similarity": 1.0
+      }
+    ],
+    [
+      {
+        "movie_id": 30,
+        "similarity": 1.0
+      },
+      {
+        "movie_id": 20,
+        "similarity": 0.9999999999999998
+      }
+    ],
+    [
+      {
+        "movie_id": 30,
+        "similarity": 1.0
+      },
+      {
+        "movie_id": 20,
+        "similarity": 0.9999999999999998
+      },
+      {
+        "movie_id": 40,
+        "similarity": 0.9986178293325096
+      },
+      {
+        "movie_id": 50,
+        "similarity": 0.7071067811865475
+      }
+    ],
+    [
+      {
+        "movie_id": 30,
+        "similarity": 1.0
+      },
+      {
+        "movie_id": 20,
+        "similarity": 0.9999999999999998
+      },
+      {
+        "movie_id": 40,
+        "similarity": 0.9986178293325096
+      },
+      {
+        "movie_id": 50,
+        "similarity": 0.7071067811865475
+      }
+    ],
+    [
+      {
+        "movie_id": 30,
+        "similarity": 0.9986178293325099
+      },
+      {
+        "movie_id": 20,
+        "similarity": 0.9986178293325096
+      },
+      {
+        "movie_id": 10,
+        "similarity": 0.9986178293325096
+      },
+      {
+        "movie_id": 50,
+        "similarity": 0.6689647316224497
+      }
+    ],
+    []
+  ],
+  "requests": [
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      20
+    ],
+    [
+      40,
+      5
+    ],
+    [
+      999,
+      5
+    ]
+  ],
+  "restoration": {
+    "alembic": "1.20.1",
+    "combined_pre_cleanup_allocated_bytes": 1064583168,
+    "download_duration": "not separately recorded",
+    "downloaded_wheel_payload_bytes": 194308208,
+    "installation_child_peak_rss_kib": 109424,
+    "installation_seconds": 57.296070556,
+    "pins": 64,
+    "pip_check": "passed",
+    "pre_cleanup_environment_allocated_bytes": 870125568,
+    "retained_directory": ".venv/core-py312",
+    "retained_environment_allocated_bytes": 682336256,
+    "wheel_files_removed": true,
+    "wheelhouse_and_requirements_allocated_bytes": 194457600
+  },
+  "seconds": {
+    "estimator_reconstruction": 0.01722057299991775,
+    "fresh_process_wall": 5.328682757000024,
+    "input_preparation": 0.0005696240000361286,
+    "integrity": 0.010138535999999476,
+    "numeric_loading_and_validation": 0.0007671629999776997,
+    "publication": 0.01000289299997803,
+    "recommendation_generation": 0.005549094999992121,
+    "reference_train_pivot_csr_and_fit": 0.0024154810000709404,
+    "serialization": 0.0033708449999494405
+  },
+  "verification": {
+    "distance_atol": 1e-12,
+    "distance_rtol": 0,
+    "failed": 0,
+    "ordered_match_requests": 6,
+    "package_bytes": 2273,
+    "passed": 22,
+    "pytest_seconds": 12.73,
+    "scope": "synthetic item model plus direct unrated service case, no HTTP",
+    "skipped": 0,
+    "tie_boundary_membership": "matched; eligible 20 or 30",
+    "tied_set": [
+      20,
+      30
+    ]
+  }
+}

@@ -645,3 +645,15 @@ The verified Linux wheel payload was 194,308,208 bytes. Offline resolution took 
 ### Stage 3G-2 Linux core regression
 
 The TestClient smoke took 1.403 s wall time. Complete collection took 11.006 s for 168 items, and the regression took 20.472 s wall time (10.01 s reported by pytest) for 165 passes and three expected PostgreSQL opt-in skips. Peak sampled process-group RSS was 380.26 MiB and peak observed scratch allocation was 877,916,160 bytes. [Measurements and module counts](benchmark_results/stage3g2_linux312_regression.json)
+
+### Stage 3G-4 synthetic item artifact
+
+The 2,273-byte package reproduced exact ordered predictions on six synthetic requests. Fresh-process wall time was 5.329 seconds and child peak RSS was 209,096 KiB. These are local synthetic observations. [Phase measurements and restoration receipt](benchmark_results/stage3g4_item_artifact_synthetic.json)
+
+### Stage 3G-4 full-source item artifact
+
+One 1,333,709-byte package reproduced 96 exact ordered results across 32 IDs, with zero distance difference. Reference verification took 12.341 s wall time and the guarded fresh process took 6.458 s. Peak sampled RSS was 354,940 KiB and 212,600 KiB respectively. These process boundaries include different work and cannot establish startup savings. [Full receipt](benchmark_results/stage3g4_item_artifact_full.json)
+
+### Stage 3G-5 service and HTTP parity
+
+All 96 full-data service pairs and all 96 HTTP pairs matched. The full verification worker took 12.578 s with 412,304 KiB peak sampled RSS. This is a verification workload with fixture, service and HTTP work, without production latency claims. [Receipt](benchmark_results/stage3g5_item_http_parity.json)

@@ -118,3 +118,11 @@ Collection and regression took 1.23 s and 10.01 s as reported by pytest itself. 
 ### Stage 3G-3 serving audit
 
 The [read-only serving audit](stage3g3_serving_audit.md) records the current startup, HTTP and readiness contracts, compares the offline ranking and item-similarity paths, and proposes the isolated parity and benchmark protocol for Stage 3G-4. No additional regression or artifact verification ran. Stage 3G remains pending.
+
+### Stage 3G-4 persistent restoration
+
+The 64-wheel environment was restored privately under Git-ignored `.venv/core-py312`. Wheel and install verification passed. The retained environment allocated 682,336,256 bytes after removal of installation caches and downloaded wheels. The historical core regression was preserved without rerunning it. [Restoration and prototype runbook](stage3g4_item_artifact.md)
+
+### Stage 3G-5 guarded endpoint checks
+
+The original lifespan and both isolated model paths passed the [bounded service and HTTP suite](stage3g5_item_http_parity.md) with the existing pinned Linux environment and local-only TestClient execution. The historical core regression was preserved without rerunning it.
