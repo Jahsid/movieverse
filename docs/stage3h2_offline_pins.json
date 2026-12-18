@@ -1,0 +1,223 @@
+{
+  "direct_suite": [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "threadpoolctl",
+    "pytest"
+  ],
+  "observed_installed_file_bytes": 377284118,
+  "observed_metadata": {
+    "cloudpickle": {
+      "dependencies": [],
+      "installed_file_bytes": 127274,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "3.1.3"
+    },
+    "iniconfig": {
+      "dependencies": [],
+      "installed_file_bytes": 43818,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "2.3.1"
+    },
+    "joblib": {
+      "dependencies": [
+        "cloudpickle"
+      ],
+      "installed_file_bytes": 1969780,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "1.6.0"
+    },
+    "narwhals": {
+      "dependencies": [],
+      "installed_file_bytes": 5491669,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "2.30.0"
+    },
+    "numpy": {
+      "dependencies": [],
+      "installed_file_bytes": 65079805,
+      "observed_wheel_tags": [
+        "cp314-cp314-manylinux_2_27_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "version": "2.5.5"
+    },
+    "packaging": {
+      "dependencies": [],
+      "installed_file_bytes": 1073541,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "26.3"
+    },
+    "pandas": {
+      "dependencies": [
+        "numpy",
+        "python-dateutil"
+      ],
+      "installed_file_bytes": 78857393,
+      "observed_wheel_tags": [
+        "cp314-cp314-manylinux_2_24_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "version": "3.1.2"
+    },
+    "pip": {
+      "dependencies": [],
+      "installed_file_bytes": 11489465,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "26.2.2"
+    },
+    "pluggy": {
+      "dependencies": [],
+      "installed_file_bytes": 187615,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "1.7.0"
+    },
+    "psycopg": {
+      "dependencies": [],
+      "installed_file_bytes": 2026623,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "3.3.9"
+    },
+    "psycopg-binary": {
+      "dependencies": [],
+      "installed_file_bytes": 10802678,
+      "observed_wheel_tags": [
+        "cp314-cp314-manylinux_2_17_x86_64",
+        "cp314-cp314-manylinux2014_x86_64"
+      ],
+      "version": "3.3.9"
+    },
+    "pygments": {
+      "dependencies": [],
+      "installed_file_bytes": 9039162,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "2.21.0"
+    },
+    "pytest": {
+      "dependencies": [
+        "iniconfig",
+        "packaging",
+        "pluggy",
+        "pygments"
+      ],
+      "installed_file_bytes": 3470630,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "9.2.0"
+    },
+    "python-dateutil": {
+      "dependencies": [
+        "six",
+        "tzdata"
+      ],
+      "installed_file_bytes": 668274,
+      "observed_wheel_tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "3.0.0"
+    },
+    "scikit-learn": {
+      "dependencies": [
+        "joblib",
+        "narwhals",
+        "numpy",
+        "scipy",
+        "threadpoolctl"
+      ],
+      "installed_file_bytes": 46640410,
+      "observed_wheel_tags": [
+        "cp314-cp314-manylinux_2_27_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "version": "1.9.1"
+    },
+    "scipy": {
+      "dependencies": [
+        "numpy"
+      ],
+      "installed_file_bytes": 139487285,
+      "observed_wheel_tags": [
+        "cp314-cp314-manylinux_2_27_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "version": "1.18.1"
+    },
+    "six": {
+      "dependencies": [],
+      "installed_file_bytes": 38105,
+      "observed_wheel_tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "1.17.0"
+    },
+    "threadpoolctl": {
+      "dependencies": [],
+      "installed_file_bytes": 202219,
+      "observed_wheel_tags": [
+        "py3-none-any"
+      ],
+      "version": "3.8.0"
+    },
+    "tzdata": {
+      "dependencies": [],
+      "installed_file_bytes": 588372,
+      "observed_wheel_tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "2026.6"
+    }
+  },
+  "packages": {
+    "cloudpickle": "3.1.3",
+    "iniconfig": "2.3.1",
+    "joblib": "1.6.0",
+    "narwhals": "2.30.0",
+    "numpy": "2.5.5",
+    "packaging": "26.3",
+    "pandas": "3.1.2",
+    "pip": "26.2.2",
+    "pluggy": "1.7.0",
+    "psycopg": "3.3.9",
+    "psycopg-binary": "3.3.9",
+    "pygments": "2.21.0",
+    "pytest": "9.2.0",
+    "python-dateutil": "3.0.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "six": "1.17.0",
+    "threadpoolctl": "3.8.0",
+    "tzdata": "2026.6"
+  },
+  "platform": "Linux x86_64",
+  "python": "3.14.2",
+  "runner_tooling": [
+    "psycopg",
+    "psycopg-binary",
+    "pip"
+  ],
+  "status": "proposed metadata-derived resolution; remote wheel identities and clean installation unverified"
+}

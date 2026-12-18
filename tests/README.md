@@ -119,3 +119,9 @@ needed. `DROP DATABASE` requires all test connections to be closed:
 DROP DATABASE movieverse_itest;
 DROP ROLE movieverse_itest;
 ```
+
+## Planned test lanes
+
+See the [Stage 3H-1 assessment](../docs/stage3h1_testing_ci_plan.md) for existing test families, guarded selectors and proposed CI boundaries. The assessment added no runners or workflow files.
+
+The [Stage 3H-2 local runner](../docs/stage3h2_local_runner.md) defines core, offline ML and synthetic serving selections. Bounded local verification passed, with live PostgreSQL outside the routine scope.

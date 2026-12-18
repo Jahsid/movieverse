@@ -317,3 +317,23 @@ Keep the default fit path and explicit artifact configuration. The matched SQLit
 ### Stage 3G-9 · Serving closeout
 
 Preserve default fit, opt-in artifact verification, fail-closed startup, database readiness and explicit restart rollback. Accept isolated application verification and keep deployment approval separate. The three local benchmark pairs do not justify changing defaults or relaxing integrity checks. [Closeout and rollout gates](stage3g_serving_closeout.md)
+
+### Stage 3H-1 · Separate regression lanes by runtime and trust
+
+Plan guarded core and synthetic serving lanes on shared 3.12 pins with separate subprocesses. Keep offline ML on its own runtime and require explicit approval for full-data, live PostgreSQL and lab execution. CI execution remains gated. [Design](stage3h1_testing_ci_plan.md)
+
+### Stage 3H-2 · Reuse local testing policy in future CI
+
+Keep selection, dependency identity, skip policy and sanitized reports in the same local runner. Confirm the supported execution context before using it for TestClient. [Runner](stage3h2_local_runner.md)
+
+### Stage 3H-2R · Dedicated offline ML runtime
+
+Use the dedicated offline ML venv with the verified Linux wheel lock. Keep site-package inheritance disabled and retain the independent core and serving environment. Hosted CI requires separate verification. [Provisioning](stage3h2_local_runner.md#reproduce-provisioning-after-separate-approval)
+
+### Stage 3H-3 · Protect offline contract boundaries with synthetic cases
+
+Keep existing evaluator, artifact, registry and serving behavior. Add only cases that distinguish currently uncovered valid and rejected boundaries. Retain core and serving evidence and test the affected offline lane after allowance confirmation. [Coverage audit](stage3h3_ml_regression.md)
+
+### Stage 3H-3 · Reconcile regression membership
+
+Compare the new offline selection against the retained 112 node labels plus the exact five focused labels. A substituted case could preserve the total while losing coverage. Keep the focused selection process-local and preserve the standard offline selector, guard and prior reports. Core and synthetic serving paths are unchanged. [Procedure](stage3h3_ml_regression.md#guarded-focused-reproduction)

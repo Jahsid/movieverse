@@ -88,6 +88,10 @@ This is the approved **sequence and learning scope**, not a claim that future fe
 - **Roles:** ML Engineer, MLOps Engineer.
 - **Resume target, unverified:** “Improved recommendation precision@K by X% over Y baseline while cutting API startup time by Z% through reproducible offline training and versioned artifacts.”
 
+### Stage 3H — ML regression testing and CI
+
+[3H-1 static assessment](docs/stage3h1_testing_ci_plan.md) is complete. [Stage 3H-2 local runners](docs/stage3h2_local_runner.md) passed local acceptance after 3H-2R isolated offline provisioning. Hosted CI remains unverified. [Stage 3H-3 targeted coverage](docs/stage3h3_ml_regression.md) is implemented. [Static preflight](docs/stage3h3_ml_regression.md#resumption-preflight-and-exact-selection) matched the expected pins and retained artifacts. Runtime acceptance awaits included allowance confirmation. Stage 3H-4 workflows, 3H-5 approved CI validation and 3H-6 closeout remain individually gated. Stage 3 remains seven of ten milestones complete.
+
 ## Stage 4 — Advanced recommendation algorithms and APIs
 
 - **Objective:** Expose and compare useful personalized recommendations safely.

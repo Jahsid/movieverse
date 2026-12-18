@@ -30,3 +30,11 @@ Reviewed December 9, 2026 against the baseline at `af4694a` and current workspac
 **MV-03 follow-up · Stage 3G-4.** The [isolated item artifact prototype](stage3g4_item_artifact.md) passed synthetic and full MovieLens model-level parity. The [isolated service and HTTP verification](stage3g5_item_http_parity.md) passed all 96 full-source pairs and verified the original SQLite-backed lifespan. The core default still fits at startup. [Stage 3G-6](stage3g6_serving_integration.md) verified explicit v2 artifact initialization with SQLite. [Stage 3G-7](stage3g7_serving_reliability.md) verified isolated failure handling and explicit restart recovery. Live deployment remains unverified.
 
 **MV-03 follow-up · Stage 3G-8.** [Verified restart rollback and paired benchmarks](stage3g8_rollback_benchmark.md) add local operational evidence. The verified packages are in private ignored storage. The default still fits from persisted ratings.
+
+**Stage 3H-1 assessment.** The [test inventory and proposed CI lanes](stage3h1_testing_ci_plan.md) map existing coverage to MV-01–MV-11. Runner and workflow implementation remain pending.
+
+**Stage 3H-2 implementation pending verification.** The [local test runner](stage3h2_local_runner.md) defines three routine lanes without enabling live or full-data checks.
+
+**Stage 3H-2 local verification complete.** The [accepted local runner](stage3h2_local_runner.md#stage-3h-2r-recovered-local-acceptance) covers guarded core, synthetic serving and dedicated offline ML. Hosted CI remains unverified.
+
+**Stage 3H-3 coverage work pending verification.** Five cases target evaluation, lineage and rollback. Static preflight matched installed pins and serving fingerprints. Focused and full offline acceptance remain pending. [Audit and verification plan](stage3h3_ml_regression.md)

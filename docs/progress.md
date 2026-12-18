@@ -510,3 +510,27 @@ Restored both exact historical packages to private Git-ignored workspace storage
 ### 2026-12-10 · Stage 3G-9 model serving closeout
 
 Reconciled retained acceptance records, both persistent package identities and all 576 benchmark responses with no new execution. Stage 3G is complete at isolated scope, bringing Stage 3 to seven of ten milestones. MV-11 and R12 record the supported capability. Stage 3H remains pending separate approval. [Closeout](stage3g_serving_closeout.md)
+
+### 2026-12-11 · Stage 3H-1 test and CI assessment
+
+Completed static inventory, environment review and CI design. No pytest collection, tests or workflow executions ran. Stage 3 remains 7/10 complete. Stage 3H-2 requires separate approval. [Assessment](stage3h1_testing_ci_plan.md)
+
+### Stage 3H-2 · Local runner implementation pending verification
+
+Added explicit core, offline ML and synthetic serving lanes with isolation, reporting and aggregate status. Prepared an offline pin proposal. Acceptance awaits allowance confirmation and bounded verification. [Runner runbook](stage3h2_local_runner.md)
+
+### Stage 3H-2 · Bounded verification, offline environment blocked
+
+Seven runner checks passed. Core passed 165 of 168 with three expected skips. Synthetic serving passed all 88 selected cases with two full-data deselections. Offline preflight detected 14 required packages available only through ambient user-site metadata and failed closed. Combined acceptance returned nonzero. Preserve the sanitized environment and separately approve exact 3.14.2 provisioning before accepting this stage. [Local runner evidence](stage3h2_local_runner.md#bounded-acceptance-results)
+
+### Stage 3H-2R · Isolated offline recovery accepted
+
+Verified and installed 19 hash-pinned wheels offline into the dedicated Python 3.14.2 venv. All 112 offline tests passed and the recovered aggregate passed with the retained core and serving records. The original blocked aggregate remains preserved. Stage 3H-2 is complete locally. [Recovery evidence](stage3h2_local_runner.md#stage-3h-2r-recovered-local-acceptance)
+
+### Stage 3H-3 · Targeted offline tests pending execution
+
+Documented four coverage gaps and added five synthetic offline cases for top-k metrics, unreachable-relevance eligibility, feature-manifest lineage and alias-scoped rollback. Existing core and serving evidence remains applicable. Bounded focused and offline lane execution awaits allowance confirmation. [Coverage audit](stage3h3_ml_regression.md)
+
+### Stage 3H-3 · Resumption preflight
+
+Confirmed the five pending cases, both installed dependency inventories, original CSV hashes and two retained serving packages. Preserved the paused BI work including the unverified BI-3 sources. Runtime preflight, focused verification and the single offline lane remain pending confirmation of included Codespaces allowance. [Selection and reproduction](stage3h3_ml_regression.md#resumption-preflight-and-exact-selection)

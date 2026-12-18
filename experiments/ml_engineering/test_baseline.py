@@ -46,6 +46,13 @@ def test_metrics_worked_example():
     })
 
 
+def test_ranking_metrics_ignore_relevant_items_below_k():
+    assert ranking_metrics([9, 2, 3], {2, 3}, 2) == pytest.approx({
+        "precision": .5, "recall": .5, "hit_rate": 1, "mrr": .5, "map": .25,
+        "ndcg": 1 / (math.log2(3) + 1),
+    })
+
+
 @pytest.mark.parametrize("ranking,relevant,k", [([2, 2], {2}, 2), ([], set(), 2),
                                                 ([2], {2}, 0)])
 def test_invalid_metrics(ranking, relevant, k):
@@ -89,6 +96,26 @@ def test_training_only_models_and_ties():
     evaluate(baseline, [Rating(1, 999, 5, 2), Rating(1, 4, 5, 2)], config)
     assert baseline.rankings(1) == original
     assert Baselines(training[::-1], config).rankings(1) == original
+
+
+def test_warm_user_without_reachable_relevance_is_not_ranked():
+    def unexpected_ranking(user):
+        pytest.fail(f"User {user} has no reachable relevant item")
+
+    baseline = SimpleNamespace(catalog=[10, 20], history={1: {10: 4}},
+                               rankings=unexpected_ranking)
+    held_out = [Rating(1, 10, 5, 2), Rating(1, 99, 5, 2), Rating(1, 20, 3, 2)]
+    report = evaluate(baseline, held_out, {"relevant_rating": 4, "minimum_history": 1, "k": [1]})
+    assert report["held_out_users"] == 1
+    assert report["evaluated_users"] == report["user_coverage"] == 0
+    assert report["exclusions"] == {"no_reachable_relevance": 1}
+    assert report["unreachable_relevant_interactions"] == {"seen_items": 1, "cold_items": 1}
+    assert report["ranking_sha256"] == digest([])
+    for cutoffs in report["models"].values():
+        assert cutoffs["1"] == {
+            "precision": None, "recall": None, "hit_rate": None, "ndcg": None,
+            "map": None, "mrr": None, "catalog_coverage": 0,
+        }
 
 
 @pytest.mark.parametrize("record", [

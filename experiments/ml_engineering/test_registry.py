@@ -134,6 +134,28 @@ def test_lifecycle_and_fresh_process_rollback(paths, packages):
         assert ledger.canonical(registry.listing(db, "baseline")) == logical
 
 
+def test_rollback_cannot_borrow_another_alias_history(paths):
+    one = publish_fixture(paths, 1)
+    two = publish_fixture(paths, 2)
+    with registry.open_registry(paths[2]) as db:
+        for version, package in (("v1", one), ("v2", two)):
+            assert register(db, version, package)
+            approve(db, version)
+        other = registry.transition(db, "baseline", "preview", "v1", 0, "promote", "fixture")
+        assert other["outcome"] == select(db, "v2", 0)["outcome"] == "success"
+        result = select(db, "v1", 1, "rollback")
+        assert result["outcome"] == "rejected"
+        assert result["revision"] == 1 and result["active_version"] == "v2"
+        assert result["checks"]["rejection"] == "rollback requires a previously active version for this alias"
+    with registry.open_registry(paths[2]) as db:
+        assert registry.resolve(db, "baseline", "offline")["version"] == "v2"
+        assert registry.resolve(db, "baseline", "offline")["revision"] == 1
+        assert registry.resolve(db, "baseline", "preview")["version"] == "v1"
+        assert [entry["outcome"] for entry in registry.history(db, "baseline", "offline")] == [
+            "success", "rejected",
+        ]
+
+
 @pytest.mark.parametrize("damage", ["missing", "corrupt", "runtime"])
 def test_artifact_revalidation_blocks_rollback(paths, packages, monkeypatch, damage):
     one, two, _ = packages

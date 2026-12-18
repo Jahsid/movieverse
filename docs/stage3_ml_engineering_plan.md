@@ -29,3 +29,9 @@ Offline training builds a model from an approved snapshot. Online inference serv
 Stage 1 provides CSV extraction, quality reports and dataset fingerprints. Stage 2A schemas and exact typed comparisons and Stage 2B fact grain and lineage ideas can support offline data contracts, but the initial experiment can run with pandas/NumPy/SciPy/scikit-learn and JSON. Airflow, Kafka, and Spark remain optional labs. Use one sequential CPU job and limit numerical threads initially. Measure a small sample first, then use the existing 100,836-rating snapshot if within allowance. As planning investigation limits, start with **2 GiB process RSS and 1 GiB disposable artifact storage**. These are proposed limits, not measured model requirements. No GPU, hosted registry, paid inference or new infrastructure is proposed.
 
 [Project roadmap](../ROADMAP.md) · [Linux core gate](stage2_reproducibility.md#linux-core-gate) · [Stage 2 evidence](benchmark_results/stage2_evidence.md)
+
+### Stage 3H-1 · Static test and CI assessment
+
+The [test inventory and CI proposal](stage3h1_testing_ci_plan.md) defines Stage 3H-2 through 3H-6 gates. Stage 3H-2 local runners require separate approval.
+
+[Stage 3H-2 runner implementation](stage3h2_local_runner.md) passed local acceptance after the dedicated offline environment recovery. Stage 3H-3 remains separately gated.

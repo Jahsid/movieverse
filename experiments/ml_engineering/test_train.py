@@ -65,6 +65,20 @@ def test_reject_changed_training_fingerprint():
         train.verify_partitions({}, rows, dataset, config, protocol)
 
 
+@pytest.mark.parametrize("binding", ["dataset_manifest_sha256", "training_split_sha256"],
+                         ids=["wrong-dataset", "wrong-training-split"])
+def test_rehashed_feature_manifest_must_bind_expected_population(tmp_path, evidence, binding):
+    config, _, _, manifest = evidence
+    feature = manifest["features"]
+    inputs = config["inputs"].copy()
+    assert feature[binding] == inputs[binding] != "0" * 64
+    feature[binding] = "0" * 64
+    inputs["feature_manifest_sha256"] = digest(feature)
+    # No artifact files exist. The manifest's lineage must fail before any file read.
+    with pytest.raises(ValueError, match="feature manifest fingerprint or provenance"):
+        train.verify_features(manifest, inputs, feature["reference_epoch"], tmp_path)
+
+
 @pytest.mark.parametrize("invalid", [
     [Rating(1, 2, 5, 10)], [Rating(1, 2, 5, 11)],
     [Rating(1, 2, 2, 1), Rating(1, 2, 3, 2)], [Rating(1, 2, 4.1, 1)],

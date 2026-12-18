@@ -88,3 +88,9 @@ The artifact lab writes numeric CSR arrays and canonical metadata to private scr
 The private SQLite registry connects immutable artifact versions to verified run lineage, separates local approval from alias selection, and keeps promotion and rollback decisions in the same transaction as pointer changes. [Registry runbook and Stage 3G readiness assessment](../../docs/stage3f_registry.md)
 
 The original Stage 3E artifact was registered, approved and resolved from a fresh process under a disposable offline alias. [Full registry evidence](../../docs/benchmark_results/stage3f_registry_full.json)
+
+## Test lane selection
+
+See the [Stage 3H-1 inventory](../../docs/stage3h1_testing_ci_plan.md) for explicit offline 3.14 selectors and the separate guarded 3.12 serving lane. Recursive experiment collection can import serving modules before their skip checks.
+
+See the [Stage 3H-2 runner and provisioning notes](../../docs/stage3h2_local_runner.md) for exact routine selections. The offline wheel resolution was installed and verified locally in a dedicated Python 3.14.2 venv. Hosted CI and live execution remain separate.
